@@ -34,6 +34,23 @@ export const reporter = (title) => {
 }
 
 /**
+ * A copy of a print template that asks for a font set, the way the documentation says: its stylesheet after tokens.css and the
+ * attribute on <html>. Links are made absolute so the copy can live in a temporary folder.
+ */
+export function withFontSet(template, set) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kafka-set-'))
+  process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }))
+  const styles = pathToFileURL(path.join(root, 'src/styles')).href
+  const html = fs.readFileSync(template, 'utf8')
+    .replaceAll('../../src/styles', styles)
+    .replace('</head>', `<link rel="stylesheet" href="${styles}/font-sets/${set}.css">\n</head>`)
+    .replace('<html ', `<html data-kafka-font-set="${set}" `)
+  const file = path.join(dir, path.basename(template))
+  fs.writeFileSync(file, html)
+  return file
+}
+
+/**
  * Opens `file` in print media, runs `inspect` in the page, writes the PDF and returns the PDF reader.
  * `keepEnv` names an environment variable that, when set, receives a copy of the PDF.
  */
@@ -110,15 +127,15 @@ export const linesOf = (words) => {
   return out.map((l) => ({ ...l, x0: Math.min(...l.words.map((w) => w.x0)), text: l.words.map((w) => w.t).join(' ') }))
 }
 
-// Every character a print template shows must be one Literata ships (its @font-face unicode-range). A character outside it
+// Every character a print template shows must be one the page's fonts ship (Literata by default; see the unicode-range of @font-face). A character outside it
 // is drawn by whatever font the machine has — DejaVu on a CI runner, something else on a Mac — so the PDF changes with the machine.
-export function checkTemplateGlyphs(check, htmlFiles) {
-  const css = fs.readFileSync(path.join(root, 'src/styles/fonts.css'), 'utf8')
-  const ranges = [...css.matchAll(/unicode-range:\s*([^;]+);/g)].flatMap((m) => [...m[1].matchAll(/U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?/g)].map((r) => [parseInt(r[1], 16), parseInt(r[2] ?? r[1], 16)]))
+export function checkTemplateGlyphs(check, htmlFiles, { css = 'src/styles/fonts.css', family = 'Literata' } = {}) {
+  const faces = [...fs.readFileSync(path.join(root, css), 'utf8').matchAll(/@font-face \{[^}]*\}/g)].map((m) => m[0]).filter((f) => f.includes(`'${family}'`)).join('\n')
+  const ranges = [...faces.matchAll(/unicode-range:\s*([^;]+);/g)].flatMap((m) => [...m[1].matchAll(/U\+([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?/g)].map((r) => [parseInt(r[1], 16), parseInt(r[2] ?? r[1], 16)]))
   const covered = (cp) => ranges.some(([a, b]) => cp >= a && cp <= b)
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '') // visible text only
     const missing = [...new Set([...html].filter((c) => c.codePointAt(0) > 0x7f && !covered(c.codePointAt(0))))]
-    check(missing.length === 0, `${path.relative(root, file)} shows characters Literata does not ship: ${missing.map((c) => `${c} (U+${c.codePointAt(0).toString(16).toUpperCase()})`).join(', ')}`)
+    check(missing.length === 0, `${path.relative(root, file)} shows characters ${family} does not ship: ${missing.map((c) => `${c} (U+${c.codePointAt(0).toString(16).toUpperCase()})`).join(', ')}`)
   }
 }

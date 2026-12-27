@@ -1,0 +1,53 @@
+{
+  "$description": "Set tipográfico Fraunces: Fraunces en títulos, citas y capitular; Inter en el texto y la interfaz; Geist Mono en las etiquetas pequeñas y el código. Un set solo cambia familias, medidas y roles tipográficos; nunca color, espacio ni forma. En los roles de `typography` se escriben solo las partes que cambian.",
+  "fontFamily": {
+    "$type": "fontFamily",
+    "display": { "$value": ["Fraunces", "Georgia", "serif"] },
+    "reading": { "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+    "ui": { "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
+    "mono": { "$value": ["Geist Mono", "ui-monospace", "Menlo", "Consolas", "monospace"] }
+  },
+  "measure": {
+    "$type": "dimension",
+    "$description": "Inter es más ancha que Literata: con menos `ch` caben los mismos caracteres por línea.",
+    "min": { "$value": "42ch" },
+    "reading": { "$value": "61ch" },
+    "max": { "$value": "69ch" }
+  },
+  "typography": {
+    "$type": "typography",
+    "reading": {
+      "title": {
+        "$value": { "fontWeight": "{fontWeight.medium}", "lineHeight": 1.1 },
+        "$extensions": { "kafka.opticalSize": 144 }
+      },
+      "heading-lg": { "$value": { "fontWeight": "{fontWeight.medium}" } },
+      "heading-md": { "$value": { "fontWeight": "{fontWeight.medium}" } },
+      "heading-sm": { "$value": { "fontWeight": "{fontWeight.medium}" } },
+      "dropcap": {
+        "$value": { "fontWeight": "{fontWeight.medium}" },
+        "$extensions": { "kafka.opticalSize": 144 }
+      }
+    },
+    "ui": {
+      "overline": {
+        "$value": { "fontFamily": "{fontFamily.mono}", "fontWeight": "{fontWeight.medium}", "letterSpacing": "0.14em" },
+        "$extensions": { "kafka.textTransform": "uppercase" }
+      }
+    },
+    "print": {
+      "body": { "$value": { "fontSize": "{physical.type.body-sans}" } },
+      "title": {
+        "$value": { "fontWeight": "{fontWeight.medium}" },
+        "$extensions": { "kafka.opticalSize": 144 }
+      },
+      "heading-lg": { "$value": { "fontWeight": "{fontWeight.medium}" } },
+      "heading": { "$value": { "fontWeight": "{fontWeight.medium}" } }
+    }
+  },
+  "reading": {
+    "$description": "Dos variables para los ajustes del lector: «Con serifa» pide Literata y los títulos y citas de Prose conservan su fuente.",
+    "serif-family": { "$type": "fontFamily", "$value": ["Literata", "Georgia", "serif"] },
+    "display-family": { "$type": "fontFamily", "$value": "{fontFamily.display}" }
+  }
+}

@@ -26,9 +26,10 @@ export const READING_SIZE_STEPS = SCALES.length
  *  The theme is not included: apply it with `document.documentElement.dataset.theme` (or your own toggle), because it changes the whole page. */
 export function readingStyle(p: ReadingPreferences): CSSProperties {
   const measure = { narrow: 'var(--kafka-measure-min)', medium: 'var(--kafka-measure-reading)', wide: 'var(--kafka-measure-max)' }[p.width]
-  const style: Record<string, string | number> = { '--kafka-reading-scale': SCALES[p.size], '--kafka-reading-measure': measure }
-  if (p.font === 'sans') style['--kafka-reading-family'] = 'var(--kafka-typography-ui-label-font-family)'
-  return style as CSSProperties
+  // "serif": a font set whose text is a sans names its serif in --kafka-reading-serif-family. Without one the variable is
+  // undefined, `Prose` falls back to the family of each role, and that is already the serif.
+  const family = p.font === 'sans' ? 'var(--kafka-typography-ui-label-font-family)' : 'var(--kafka-reading-serif-family)'
+  return { '--kafka-reading-scale': SCALES[p.size], '--kafka-reading-measure': measure, '--kafka-reading-family': family } as CSSProperties
 }
 
 export interface ReadingSettingsProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {

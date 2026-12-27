@@ -20,6 +20,8 @@ const PAGE_TOLERANCE_PT = 1
 
 const primitives = JSON.parse(fs.readFileSync(path.join(root, 'tokens/primitives.json'), 'utf8'))
 const mm = (token) => parseFloat(token.$value)
+const pt = (token) => parseFloat(token.$value)
+const LEADING = pt(primitives.physical.leading.body) // 17 pt since 1.1.0: every measure below follows the token
 const a5 = { w: mm(primitives.physical.page.a5.width), h: mm(primitives.physical.page.a5.height) }
 
 const failures = []
@@ -148,19 +150,21 @@ for (let n = 1; n <= pages; n++) {
   check(new RegExp(`^\\s*${n}\\s*$`, 'm').test(pageText), `page ${n} has no folio "${n}"`)
   check(n === 1 || pageText.includes(RUNNING_HEAD), `page ${n} has no running head "${RUNNING_HEAD}"`)
 }
-// Book margins (tokens): inner 20 mm, outer 15 mm. Body text may not come closer to the trim edge than the outer margin.
-const outer = mm(primitives.physical.margin['15']) * MM_TO_PT
+// Book margins (tokens): inner 20 mm, outer 18 mm. Body text may not come closer to the trim edge than the outer margin.
+const semantic = JSON.parse(fs.readFileSync(path.join(root, 'tokens/semantic.json'), 'utf8'))
+const outerMm = parseFloat(semantic.print.book['margin-outer'].$value.match(/margin\.(\d+)/)[1])
+const outer = outerMm * MM_TO_PT
 for (const pg of bbox.split('<page ').slice(1)) {
   const [, w, h] = /width="([\d.]+)" height="([\d.]+)"/.exec(pg).map(Number)
   const words = [...pg.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</g)]
     .map((m) => ({ x0: +m[1], y0: +m[2], x1: +m[3], y1: +m[4], t: m[5] }))
     .filter((x) => x.y0 > 0.1 * h && x.y1 < 0.9 * h) // body block, excluding head and folio
   const left = Math.min(...words.map((x) => x.x0)), right = Math.max(...words.map((x) => x.x1))
-  check(Math.min(left, w - right) >= outer - 1, `body text closer than 15 mm to the edge (left ${(left / MM_TO_PT).toFixed(1)} mm, right ${((w - right) / MM_TO_PT).toFixed(1)} mm)`)
+  check(Math.min(left, w - right) >= outer - 1, `body text closer than ${outerMm} mm to the edge (left ${(left / MM_TO_PT).toFixed(1)} mm, right ${((w - right) / MM_TO_PT).toFixed(1)} mm)`)
 }
 
 // 6 · Footnotes, drop cap and verse (corte 3). Notes go at the end of the chapter (DDR-KF-013: Chromium has no float: footnote).
-check(Math.abs(measured.lineHeightPt - 14) < 0.01, `body leading should be 14 pt, got ${measured.lineHeightPt} pt`)
+check(Math.abs(measured.lineHeightPt - LEADING) < 0.01, `body leading should be ${LEADING} pt, got ${measured.lineHeightPt} pt`)
 check(Math.abs(measured.notedLines - Math.round(measured.notedLines)) < 0.01, `paragraph with note calls leaves the baseline grid (${measured.notedLines} lines): the call must not stretch its line`)
 check(measured.pageBackground.every((c) => c === 'rgba(0, 0, 0, 0)'), `paper is the page: no screen background may print (${measured.pageBackground.join(' | ')})`)
 check(measured.backLinkDisplay === 'none', 'the "back to text" link is useless on paper and must be hidden')
@@ -192,14 +196,14 @@ const bodyLines = firstPage // the title and the cap were left out above
 const flushX = bodyLines[3].x0
 check(bodyLines[1].x0 > flushX + 8 && bodyLines[2].x0 > flushX + 8 && Math.abs(bodyLines[3].x0 - bodyLines[4].x0) < 1,
   `lines 2–3 of the first paragraph should wrap around the drop cap and line 4 be flush (x: ${bodyLines.slice(0, 5).map((l) => l.x0.toFixed(1)).join(' / ')})`)
-// Verse: its lines keep the 14 pt leading and a stanza break is exactly one extra line.
+// Verse: its lines keep the body leading and a stanza break is exactly one extra line.
 const verseAt = (pg) => linesOf(wordsOf(pg)).filter((l) => l.text.includes('Dentro de la sal') || l.text.includes('una casa pequeña') || l.text.includes('y la sombra') || l.text.includes('Nadie vuelve') || l.text.includes('pero el nombre'))
 const versePage = bbox.split('<page ').slice(1).map(verseAt).find((l) => l.length === 5)
 check(Boolean(versePage), 'the poem is split across pages or missing: all five verses must sit on one page')
 if (versePage) {
   const pitches = versePage.slice(1).map((l, i) => +(l.y1 - versePage[i].y1).toFixed(1))
   const near = (v, t) => Math.abs(v - t) <= 1 // the PDF box heights wobble with glyph shapes; exact leading is asserted from CSS above
-  check(near(pitches[0], 14) && near(pitches[1], 14) && near(pitches[2], 28) && near(pitches[3], 14), `verse leading should be 14 / 14 / 28 / 14 pt, got ${pitches.join(' / ')}`)
+  check(near(pitches[0], LEADING) && near(pitches[1], LEADING) && near(pitches[2], LEADING * 2) && near(pitches[3], LEADING), `verse leading should be ${LEADING} / ${LEADING} / ${LEADING * 2} / ${LEADING} pt, got ${pitches.join(' / ')}`)
 }
 
 if (failures.length) {

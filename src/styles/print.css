@@ -1,7 +1,8 @@
 /* Kafka · print stylesheet (DDR-KF-005). Reads only tokens from tokens.css; load it after tokens.css.
    Ink colours are primitives, not semantic tokens: paper is always light, whatever theme the screen is in.
    Formats: book (A5, default), .kafka-print--magazine (A4) and .kafka-print--sheet (A4, one page, no head or folio).
-   Running head: set --kafka-running-head on :root, e.g. :root { --kafka-running-head: "Título del libro"; } */
+   Running head: set --kafka-running-head on :root, e.g. :root { --kafka-running-head: "Título del libro"; }
+   Font set: put data-kafka-font-set on <html>, not on <body>: the head and the folio are read from :root. */
 
 /* Paper is the page: the screen background (and the dark theme) must never print. */
 html {
@@ -458,6 +459,7 @@ html {
 .kafka-print .kafka-pull-quote blockquote {
   margin: 0;
   padding: 0;
+  font-family: var(--kafka-typography-reading-quote-font-family);
   font-size: var(--kafka-typography-print-lead-font-size);
   line-height: var(--kafka-typography-print-lead-line-height);
   font-style: italic;

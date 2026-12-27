@@ -1,5 +1,5 @@
 // Builds the three publishable packages from the repo sources:
-//   packages/tokens → @kafka-ds/tokens  (CSS variables, Tailwind theme, typography classes, typed JS object, JSON)
+//   packages/tokens → @kafka-ds/tokens  (CSS variables, Tailwind theme, typography classes, font sets, typed JS object, JSON)
 //   packages/react  → @kafka-ds/react   (components + icons, precompiled CSS, Tailwind entry, types)
 //   packages/theme-altazor → @kafka-ds/theme-altazor (CSS only: the Altazor theme)
 // Run with `pnpm build:packages` (tokens are rebuilt first).
@@ -19,6 +19,12 @@ const write = (p, s) => { fs.mkdirSync(path.dirname(rel(p)), { recursive: true }
 fs.rmSync(rel('packages/tokens/dist'), { recursive: true, force: true })
 for (const f of ['tokens.css', 'theme.css', 'typography.css', 'fonts.css', 'print.css']) copy(`src/styles/${f}`, `packages/tokens/dist/${f}`)
 copyDir('src/styles/fonts', 'packages/tokens/dist/fonts')
+// Font sets (DDR-KF-020): optional stylesheets; their fonts sit in the same fonts/ folder and only load on a page that asks for the set.
+const fontSets = fs.readdirSync(rel('tokens/font-sets')).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''))
+for (const s of fontSets) {
+  copy(`src/styles/font-sets/${s}.css`, `packages/tokens/dist/font-sets/${s}.css`)
+  copy(`tokens/font-sets/${s}.json`, `packages/tokens/dist/json/font-sets/${s}.json`)
+}
 copy('tokens/dist/tokens.json', 'packages/tokens/dist/tokens.json')
 for (const f of ['primitives', 'semantic', 'components']) copy(`tokens/${f}.json`, `packages/tokens/dist/json/${f}.json`)
 run('pnpm exec tsc src/tokens.ts --declaration --module esnext --target es2020 --skipLibCheck --outDir packages/tokens/dist')
@@ -30,6 +36,7 @@ run('pnpm exec tsc -p tsconfig.lib.json')
 write('packages/react/dist/types/lib.d.ts', read('packages/react/dist/types/lib.d.ts').replace(/^import '\.\/styles\/kafka\.css';\n/m, ''))
 // Literata travels with the library: the @font-face rules go first in the stylesheet and the files sit beside it (fonts/).
 copyDir('src/styles/fonts', 'packages/react/dist/fonts')
+for (const s of fontSets) copy(`src/styles/font-sets/${s}.css`, `packages/react/dist/font-sets/${s}.css`)
 write('packages/react/dist/styles.css', read('src/styles/fonts.css') + read('packages/react/dist/styles.css'))
 // Tailwind entry: tokens + theme + typography + component rules, and tell Tailwind to scan the package.
 write('packages/react/dist/tailwind.css', [
