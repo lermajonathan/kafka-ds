@@ -6,9 +6,9 @@ Las variables, los estilos y los íconos del archivo de Figma se **generan desde
 2. `pnpm figma:check` — falla si los archivos generados no coinciden con los tokens/íconos actuales (corre dentro de `pnpm verify`).
 3. Aplicar en Figma con `use_figma`: pegar cada bloque en `figma/apply-variables.js` (variables, idempotente: crea o actualiza, reporta `created/updated/missing/conflicts`). Los íconos se construyen con `figma/chunks/4-icons-*.json` como componentes `Icon/<Nombre>` con variante `Weight=Regular|Bold|Light|Fill|Duotone`, relleno enlazado a `Semantic/color/fg/default`.
 
-Modelo: `Primitives` (modo Value, ocultas), `Semantic` (Light/Dark), `Components` (alias a Semantic). Tipografía, sombras y degradados son *estilos*, no variables. Unidades: rem→px, em→porcentaje, ms→número; `ch/mm/pt` se conservan como texto.
+Modelo: `Primitives` (modo Value, ocultas), `Semantic` (Light/Dark), `Components` (alias a Semantic), `Typography` (un modo por set tipográfico: Literata, Fraunces; familia, tamaño, peso, interlineado y tracking de cada rol). Los estilos de texto se enlazan a `Typography`; sombras y degradados son *estilos*, no variables. Unidades: rem→px, em→porcentaje, ms→número; `ch/mm/pt` se conservan como texto.
 
-Tests: `pnpm test:figma` (alias, scopes, code syntax, 984 variables, 33 íconos × 5 pesos).
+Tests: `pnpm test:figma` (alias, scopes, code syntax, 1118 variables, 33 íconos × 5 pesos).
 
 ## Páginas de documentación, patrones y QA
 
@@ -16,7 +16,7 @@ Tests: `pnpm test:figma` (alias, scopes, code syntax, 984 variables, 33 íconos 
 - **Patrones** (4: Reading, Enrollment, Catalog, Forms & navigation): datos en `scripts/figma/patterns.mjs`, composición en `figma/patterns/<id>.js` con instancias reales (`{ inst: 'Button', variant: '…' }`); `node scripts/figma/print-pattern.mjs <id>` imprime la llamada. Cada composición solo puede usar componentes declarados en `uses` (lo comprueba `tests/figma-patterns.mjs`).
 - **QA**: `node scripts/figma/audit.mjs` imprime una llamada de solo lectura; `judge()` (en el mismo módulo, con test) decide si pasa: 0 marcos vacíos, 0 colores sin variable, 0 glifos de texto, 0 textos sin estilo, sin páginas duplicadas, todo componente con master y secciones, `opacity/45` = 45, fondo de canvas `#635841` en todas las páginas, paridad light/dark (mismo número de especímenes) y ningún conjunto de variantes con `clipsContent` (recortaría las sombras).
 
-**Tracking en estilos de texto**: `letterSpacing/*` se guarda como porcentaje (tight −1, normal 0, wide 1, wider 2) y los estilos de texto lo llevan **sin enlazar** en unidad `PERCENT`. Una variable enlazada se lee como píxeles (4 → 4 px = 33 % en 12 px).
+**Tracking en estilos de texto**: `letterSpacing/*` se guarda como porcentaje (tight −1, normal 0, wide 1, wider 2) y no se enlaza: una variable enlazada se lee como píxeles (4 → 4 px = 33 % en 12 px). Los estilos de texto se enlazan a `Typography/typography/<rol>/letter-spacing`, que ya está en píxeles para el tamaño de cada rol. Las mayúsculas y el eje `opsz` de Fraunces no se pueden enlazar.
 
 **Reglas de la hoja de especímenes** (revisión visual de oct. 2026):
 

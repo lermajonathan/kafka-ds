@@ -11,7 +11,7 @@
 4. **Oro y estados:** el oro de marca sigue siendo solo superficie (o texto sobre tinta). Hover y activo del botón primario son `gold.300` y `gold.500`, con texto de tinta en ambos.
 5. **El progreso de lectura usa `border.brand`** (oro 600, 3:1 sobre el papel) y no `bg.brand` (1,98:1).
 6. **Selección y marca de texto** tienen pares propios y verificados (7:1) en claro y oscuro.
-7. **Impresión:** `physical.*` guarda las medidas físicas (mm y pt) y `print.*` las asigna a plantillas (libro A5, revista A4, ficha A4). Todo interlineado es múltiplo de una rejilla de 3,5 pt; la prueba de estructura lo exige.
+7. **Impresión:** `physical.*` guarda las medidas físicas (mm y pt) y `print.*` las asigna a plantillas (libro A5, revista A4, ficha A4). Todo interlineado es múltiplo de una rejilla de 3,5 pt; la prueba de estructura lo exige. *Actualizado por [DDR-KF-020](DDR-KF-020-sets-tipograficos.md): desde 1.1.0 la rejilla es de 4,25 pt.*
 8. **El degradado VIP pasa a semántico** porque un componente no puede leerlo desde primitivos; así los colores de la tarjeta (`color.vip.*`) quedan junto a él.
 
 ## Consecuencias

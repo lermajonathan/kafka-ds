@@ -17,7 +17,7 @@ Todo valor visual vive en `tokens/*.json`. Para cambiarlo:
 ```bash
 # edita tokens/primitives.json, semantic.json o components.json
 pnpm run verify     # recompila los archivos generados y corre las pruebas
-git add -A          # incluye src/styles/*.css, src/tokens.ts, tokens/dist y docs/tokens.md
+git add -A          # incluye src/styles, src/tokens.ts, tokens/dist y docs/tokens.md
 ```
 
 Los archivos generados (`src/styles`, `src/tokens.ts`, `tokens/dist`, `docs/tokens.md` y `docs/components/`) no se editan a mano: CI falla si no coinciden con su fuente (`pnpm run docs` regenera la documentación de componentes).

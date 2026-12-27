@@ -1,4 +1,4 @@
-// Release readiness for 1.0.0 (DDR-KF-008): scope, lockstep versions and the publish workflow.
+// Release readiness (DDR-KF-008): scope, lockstep versions and the publish workflow.
 //   node tests/release.mjs
 import { execSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -10,7 +10,7 @@ let passed = 0
 const check = (cond, what) => { if (cond) passed++; else failures.push(what) }
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))
 const SCOPE = '@kafka-ds'
-const VERSION = '1.0.0'
+const VERSION = '1.1.0'
 
 // 1 · names and versions: the three packages share one scope and one version
 for (const pkg of ['tokens', 'react', 'theme-altazor']) {
@@ -52,12 +52,12 @@ for (const f of ['README.md', 'GOVERNANCE.md', 'packages/tokens/README.md', 'pac
   check(!/pre-1\.0|no publicado todav|todavía no están en npm|No hay versión en npm|Hasta la 1\.0\.0 no se publica/i.test(fs.readFileSync(path.join(root, f), 'utf8')), `${f} no longer says Kafka is unpublished`)
 }
 const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8')
-check(/^## \[1\.0\.0\]/m.test(changelog), 'CHANGELOG has a 1.0.0 entry')
+for (const v of ['1.0.0', VERSION]) check(changelog.includes(`\n## [${v}] · `), `CHANGELOG has a ${v} entry`)
 // Readers see what changes from 1.0.0 on; the work before it (milestones H0–H8) is not part of the public record.
 const versions = [...changelog.matchAll(/^## \[([^\]]+)\]/gm)].map((m) => m[1])
 check(versions.every((v) => v === 'Sin publicar' || /^[1-9]\d*\./.test(v)), `CHANGELOG only lists 1.0.0 and later (found: ${versions.join(', ')})`)
 check(!/^###\s+(H\d|Antes de H0|Arreglo ·)/m.test(changelog), 'CHANGELOG carries no pre-1.0 milestone history (H0–H8)')
-check(changelog.split('\n').length < 40, `CHANGELOG stays short at 1.0.0 (${changelog.split('\n').length} lines)`)
+check(changelog.split('\n').length < 60, `CHANGELOG stays short (${changelog.split('\n').length} lines)`)
 
 // 5 · the repo's own pages describe 1.0.0, not the road to it
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8')
