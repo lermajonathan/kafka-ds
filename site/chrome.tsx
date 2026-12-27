@@ -1,7 +1,7 @@
 // The frame around every page: header with the main navigation and the theme switch, and the ink footer.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import data from 'virtual:kafka-site'
-import { House, List, RocketLaunch, SquaresFour, Palette } from '@phosphor-icons/react'
+import { House, List, RocketLaunch, SquaresFour, Palette, TextAa } from '@phosphor-icons/react'
 import { IconButton, ThemeToggle } from '../src/components'
 import { href } from './router'
 
@@ -27,12 +27,13 @@ const MAIN_NAV: { label: string; route: string; Icon: typeof House; match: (r: s
   { label: 'Inicio', route: '', Icon: House, match: (r) => r === '' },
   { label: 'Primeros pasos', route: 'getting-started', Icon: RocketLaunch, match: (r) => r === 'getting-started' },
   { label: 'Componentes', route: 'components', Icon: SquaresFour, match: (r) => r === 'components' || r.startsWith('components/') },
+  { label: 'Tipografía', route: 'typography', Icon: TextAa, match: (r) => r === 'typography' },
   { label: 'Tokens', route: 'tokens', Icon: Palette, match: (r) => r === 'tokens' },
 ]
 
 export function Header({ route }: { route: string }) {
   const compact = useMedia('(max-width: 999px)') // a phone or a small tablet: the links move into a side panel
-  const icons = useMedia('(max-width: 1199px)') // not enough room for the theme switch with its words
+  const icons = useMedia('(max-width: 1439px)') // not enough room for five links and the theme switch with its words
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [route])
   useEffect(() => { if (!compact) setOpen(false) }, [compact])
@@ -63,6 +64,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   { title: 'Sistema', links: [
     { label: 'Primeros pasos', href: href('getting-started') },
     { label: 'Componentes', href: href('components') },
+    { label: 'Tipografía', href: href('typography') },
     { label: 'Tokens', href: href('tokens') },
     { label: 'Tema Altazor', href: href('altazor') },
   ] },
@@ -105,7 +107,7 @@ export function Footer({ onTop }: { onTop: () => void }) {
         <li><strong>A5 · A4</strong> impresión</li>
       </ul>
       <div className="foot-base">
-        <p>Versión {data.version} · pre-1.0 · Composición en Literata (OFL) · Iconos Phosphor (MIT)</p>
+        <p>Versión {data.version} · Composición en Literata (OFL) · Iconos Phosphor (MIT)</p>
         <p>Diseñado y construido por <strong><a className="foot-author" href={UX_SITE} target="_blank" rel="noopener noreferrer">Jonathan Lerma</a></strong></p>
         <button type="button" className="foot-top" onClick={onTop}>Volver arriba <span aria-hidden="true">↑</span></button>
       </div>

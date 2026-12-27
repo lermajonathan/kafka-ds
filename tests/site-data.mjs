@@ -54,7 +54,7 @@ for (const p of pages) for (const m of p.html.matchAll(/<a [^>]*href="https?:[^>
 // Code blocks keep their text escaped.
 for (const p of pages) check(!/<code[^>]*>[^<]*<[A-Z]/.test(p.html.replace(/<span[^>]*>|<\/span>/g, '')), `${p.path ?? p.id}: unescaped JSX inside <code>`)
 
-check(/^\d+\.\d+\.\d+/.test(data.version), 'needs the version from package.json')
+check(data.version === JSON.parse(fs.readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')).version, `the site must show the version of the published packages, it shows ${data.version}`)
 check(data.counts.components === ids.length && data.counts.tokens > 1000, 'counts for the home page are missing')
 
 if (failures.length) { console.log(failures.slice(0, 30).map((f) => `  ✗ ${f}`).join('\n') + (failures.length > 30 ? `\n  … and ${failures.length - 30} more` : '')); process.exit(1) }

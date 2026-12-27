@@ -39,8 +39,8 @@ try {
   // Home: header, sections in order, dark band, print module, numbers, catalog and footer
   await go('')
   const banner = page.getByRole('banner')
-  check(await banner.getByRole('navigation', { name: /principal/i }).getByRole('link').count() === 4, 'home: the header needs a "Principal" navigation with 4 links')
-  for (const name of ['Inicio', 'Primeros pasos', 'Componentes', 'Tokens']) {
+  check(await banner.getByRole('navigation', { name: /principal/i }).getByRole('link').count() === 5, 'home: the header needs a "Principal" navigation with 5 links')
+  for (const name of ['Inicio', 'Primeros pasos', 'Componentes', 'Tipografía', 'Tokens']) {
     const link = banner.getByRole('navigation', { name: /principal/i }).getByRole('link', { name, exact: true })
     check(await link.count() === 1, `home: header link "${name}"`)
     const geo = await link.evaluate((a) => { const i = a.querySelector('svg[aria-hidden="true"]'); const t = a.querySelector('span'); return i && t ? { icon: i.getBoundingClientRect().right, label: t.getBoundingClientRect().left } : null })
@@ -58,7 +58,7 @@ try {
   check(at.every((v, i) => i === 0 || v > at[i - 1]), `home: sections out of order ${JSON.stringify(at)}`)
   check(await page.getByRole('button', { name: /ver el módulo de impresión/i }).count() === 1, 'home: needs the "Ver el módulo de impresión" button')
   const main = await page.locator('main').innerText()
-  check(/1\.129/.test(main) && /\b7\s*:\s*1\b/.test(main) && /\b3\b\s+plantillas de impresión/.test(main), 'home: needs the numbers (70, 1.129, 3 print templates, 7:1)')
+  check(/1\.132/.test(main) && /\b7\s*:\s*1\b/.test(main) && /\b3\b\s+plantillas de impresión/.test(main), 'home: needs the numbers (70, 1.132, 3 print templates, 7:1)')
   check(!/DDR|decisiones|roadmap|hoja de ruta/i.test(await page.locator('body').innerText()), 'home: nothing about the decisions or the roadmap is public')
   check(/10,5\s*pt/.test(main) && /3\s*mm/.test(main), 'home: the print module must state its real measures (10,5 pt, sangrado de 3 mm)')
 
@@ -125,7 +125,7 @@ try {
   check(await footer.getByRole('button', { name: /volver arriba/i }).count() === 1, 'footer: needs "Volver arriba"')
   for (const name of [/decisiones/i, /hoja de ruta/i, /sangrado y marcas/i]) check(await footer.getByRole('link', { name }).count() === 0, `footer: no link ${name}`)
   // A link shows a focus ring only while it has focus: never a permanent box
-  for (const r of ['', '/getting-started', '/components', '/components/chip', '/tokens', '/altazor']) {
+  for (const r of ['', '/getting-started', '/components', '/components/chip', '/typography', '/tokens', '/altazor']) {
     await go(r)
     await page.locator('body').click({ position: { x: 2, y: 2 } })
     const boxed = await page.$$eval('main a, footer a, header a', (as) => as.filter((a) => { const c = getComputedStyle(a); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 }).map((a) => a.textContent.trim().slice(0, 30)))
@@ -168,6 +168,30 @@ try {
   check(await page.locator('.az-patterns [data-kafka-theme="altazor"], .az-patterns[data-kafka-theme="altazor"]').count() >= 1, 'altazor: the patterns are always shown with the theme')
   check(await page.locator('table tbody tr').count() >= 3, 'altazor: the "qué cambia" table lists the overridden tokens')
   check(jsErrors.length === 0, `altazor: script errors ${jsErrors.join(' | ')}`)
+  await go('')
+
+  // Typography: the switch changes the set inside the stage only; its fonts come from the site and only when the page asks for them
+  await go('/typography')
+  await page.waitForSelector('.ty-stage[data-on]')
+  check((await page.title()) === 'Tipografía · Kafka', `typography: title was "${await page.title()}"`)
+  check(await page.getByRole('banner').getByRole('link', { name: 'Tipografía', exact: true }).getAttribute('aria-current') === 'page', 'typography: the menu marks the page')
+  const faceOf = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, ''))
+  const stage = async () => ({ title: await faceOf('.ty-stage .kafka-type-reading-title'), text: await faceOf('.ty-stage .kafka-prose > p'), quote: await faceOf('.ty-stage .kafka-type-pull-quote-type'), button: await faceOf('.ty-stage button') })
+  const setB = await stage()
+  check(setB.title === 'Fraunces' && setB.quote === 'Fraunces' && setB.text === 'Inter' && setB.button === 'Inter', `typography: the Fraunces set must reach the components, got ${JSON.stringify(setB)}`)
+  check(await faceOf('main h1') === 'Literata' && await faceOf('.brand-name') === 'Literata', 'typography: the site itself stays in Literata')
+  const setFonts = await page.evaluate(async () => { await document.fonts.ready; return [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))] })
+  check(['Fraunces', 'Inter'].every((f) => setFonts.includes(f)), `typography: Fraunces and Inter must load from the site, loaded: ${setFonts.join(', ')}`)
+  await page.getByRole('radiogroup', { name: 'Set tipográfico' }).getByRole('radio', { name: 'Literata' }).click()
+  check(await page.locator('.ty-stage[data-on="literata"]:not([data-kafka-font-set])').count() === 1, 'typography: choosing Literata removes the set')
+  const setA = await stage()
+  check(setA.title === 'Literata' && setA.text === 'Literata' && setA.quote === 'Literata', `typography: without the set everything reads in Literata, got ${JSON.stringify(setA)}`)
+  check(await page.locator('main table tbody tr').count() >= 6, 'typography: the table lists the face of each kind of text')
+  check(await page.locator('main [data-next]').getByRole('link', { name: /ir a los tokens/i }).count() === 1, 'typography: closes with a band that leads to the tokens')
+  await go('/components')
+  await page.getByRole('combobox', { name: /buscar/i }).fill('tipografia')
+  check(await page.getByRole('option', { name: 'Tipografía' }).count() === 1, 'search: it finds the Typography page')
+  await page.keyboard.press('Escape')
   await go('')
 
   // Catalog: search, families, cards, pagination
@@ -356,7 +380,7 @@ try {
   const phoneBanner = page.getByRole('banner')
   const burger = phoneBanner.getByRole('button', { name: /abrir menú/i })
   check(await burger.count() === 1, 'phone header: needs one "Abrir menú" button')
-  check(await phoneBanner.getByRole('navigation', { name: /principal/i }).count() === 0, 'phone header: the four links must not sit in the header')
+  check(await phoneBanner.getByRole('navigation', { name: /principal/i }).count() === 0, 'phone header: the links must not sit in the header')
   const headerBox = await phoneBanner.boundingBox()
   check(headerBox !== null && headerBox.height <= 80, `phone header: must be one row, it is ${headerBox?.height}px tall`)
   const radios = phoneBanner.getByRole('radio')
@@ -374,7 +398,7 @@ try {
   await menuPanel.waitFor({ state: 'visible' })
   check(await burger.getAttribute('aria-expanded') === 'true', 'phone header: the menu button reports it is open')
   const panelLinks = menuPanel.getByRole('navigation', { name: /principal/i }).getByRole('link')
-  check(await panelLinks.count() === 4, `phone menu: four links in the panel, found ${await panelLinks.count()}`)
+  check(await panelLinks.count() === 5, `phone menu: five links in the panel, found ${await panelLinks.count()}`)
   const pbox = await menuPanel.boundingBox()
   check(pbox !== null && pbox.height >= 700 && pbox.width < 390 && pbox.width >= 240, `phone menu: a side panel that does not cover the whole screen (${pbox?.width}×${pbox?.height})`)
   check(await menuPanel.getByRole('link', { name: 'Inicio', exact: true }).getAttribute('aria-current') === 'page', 'phone menu: marks the current page')
@@ -388,13 +412,23 @@ try {
   await page.setViewportSize({ width: 1280, height: 900 })
   await go('')
   check(await page.getByRole('banner').getByRole('button', { name: /abrir menú/i }).count() === 0, 'desktop header: no hamburger')
-  const labelled = await page.getByRole('banner').getByRole('radio').first().evaluate((e) => e.textContent.trim().length)
-  check(labelled > 0, 'desktop header: the theme switch keeps its text labels')
+  const themeWidth = () => page.getByRole('banner').getByRole('radio').first().evaluate((e) => e.getBoundingClientRect().width)
+  check(await themeWidth() < 56, 'header at 1280 px: with five links the theme switch keeps only its icons')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await go('')
+  check(await themeWidth() > 64, 'header at 1440 px: the theme switch shows its words')
+  check(await centred() <= 24, `header at 1440 px: the navigation is ${await centred()}px off the centre`)
+  for (const width of [1000, 1100, 1200]) {
+    await page.setViewportSize({ width, height: 800 })
+    await go('')
+    const bar = await page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); const links = [...document.querySelectorAll('.main-nav a')].map((a) => a.getBoundingClientRect()); return { h: r('.top').height, brand: r('.brand').right, first: links[0].left, last: links.at(-1).right, tools: r('.top-tools').left, over: document.documentElement.scrollWidth - window.innerWidth } })
+    check(bar.h <= 80 && bar.over <= 0 && bar.brand <= bar.first && bar.last <= bar.tools, `header at ${width} px: five links must fit in one row without touching the brand or the switch (${JSON.stringify(bar)})`)
+  }
   await page.setViewportSize({ width: 1024, height: 800 })
   await go('')
   const tabletBox = await page.getByRole('banner').boundingBox()
   check(tabletBox !== null && tabletBox.height <= 80, `tablet header: one row at 1024 px, it is ${tabletBox?.height}px tall`)
-  check(await page.getByRole('banner').getByRole('navigation', { name: /principal/i }).getByRole('link').count() === 4, 'tablet header: keeps the four links')
+  check(await page.getByRole('banner').getByRole('navigation', { name: /principal/i }).getByRole('link').count() === 5, 'tablet header: keeps the five links')
   await page.setViewportSize({ width: 1280, height: 900 })
 
   // Motion: depth at rest, a response under the pointer, and none of it with reduced motion
@@ -441,7 +475,7 @@ try {
   await page.mouse.move(0, 0)
 
   // axe + mobile overflow, light and dark
-  const audited = ['', '/getting-started', '/components', '/components/chip', '/components/button', '/tokens', '/altazor', '/nope']
+  const audited = ['', '/getting-started', '/components', '/components/chip', '/components/button', '/typography', '/tokens', '/altazor', '/nope']
   for (const size of [{ width: 1280, height: 900 }, { width: 390, height: 800 }]) for (const theme of ['light', 'dark']) {
     await page.setViewportSize(size)
     for (const route of audited) {

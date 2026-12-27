@@ -1,0 +1,10 @@
+/* Typography page: only the frame around the specimen. Everything inside it gets its look from the library and the font set. */
+.ty-switch { margin-top: var(--kafka-space-24); }
+.ty-stage { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--kafka-space-32); align-items: start; margin-block: var(--kafka-space-16) var(--kafka-space-32); padding: var(--kafka-space-32); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-surface); box-shadow: var(--kafka-shadow-sm); font-family: var(--kafka-font-family-ui); }
+.ty-stage .kafka-prose > * + * { margin-top: var(--kafka-prose-paragraph-gap); }
+.ty-side { display: flex; flex-direction: column; gap: var(--kafka-space-24); }
+.ty-note { font-size: 1rem; line-height: 1.5; margin: var(--kafka-space-8) 0 var(--kafka-space-16); }
+@media (max-width: 899px) {
+  .ty-stage { grid-template-columns: minmax(0, 1fr); padding: var(--kafka-space-20); }
+  .ty-stage .kafka-type-reading-title { font-size: 2rem; }
+}

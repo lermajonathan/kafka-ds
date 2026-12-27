@@ -6,7 +6,7 @@ export default function MenuPanel({ open, onOpenChange, children, version }: { o
   return (
     <Drawer open={open} onOpenChange={onOpenChange} side="end" title="Menú" className="menu-panel">
       <nav className="menu-nav" aria-label="Principal">{children}</nav>
-      <p className="menu-version">Kafka v{version} · pre-1.0</p>
+      <p className="menu-version">Kafka v{version}</p>
     </Drawer>
   )
 }

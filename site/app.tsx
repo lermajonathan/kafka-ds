@@ -9,6 +9,7 @@ import { ComponentsIndex, DocPage, NextBand, NotFound } from './inner'
 import { byId, Loading } from './parts'
 
 const AltazorPage = lazy(() => import('./altazor'))
+const TypographyPage = lazy(() => import('./typography'))
 
 const THEME_KEY = 'kafka-site-theme'
 const SITE = 'Kafka'
@@ -18,6 +19,7 @@ function resolve(route: string): Resolved {
   if (route === '') return { title: `${SITE} · Sistema de diseño`, node: <Landing /> }
   if (route === 'components') return { title: `Componentes · ${SITE}`, node: <ComponentsIndex /> }
   if (route === 'altazor') return { title: `Tema Altazor · ${SITE}`, node: <Suspense fallback={<Loading />}><AltazorPage /></Suspense> }
+  if (route === 'typography') return { title: `Tipografía · ${SITE}`, node: <Suspense fallback={<Loading />}><TypographyPage /></Suspense> }
   let m: RegExpMatchArray | null
   if ((m = route.match(/^components\/([a-z0-9-]+)$/)) && byId.has(m[1]!)) return { title: `${byId.get(m[1]!)!.name} · ${SITE}`, node: <ComponentDetail key={route} id={m[1]!} /> }
   const page = data.pages.find((p) => p.path === route)

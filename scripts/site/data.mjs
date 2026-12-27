@@ -83,7 +83,7 @@ const h1 = (html) => stripTags((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1
 const firstParagraph = (html) => stripTags((html.match(/<\/h1>\s*<p>([\s\S]*?)<\/p>/) ?? [])[1] ?? '').trim()
 
 export function buildSiteData({ root }) {
-  const pkg = JSON.parse(read(root, 'package.json'))
+  const pkg = JSON.parse(read(root, 'packages/react/package.json')) // the version people install, not the private repo's
 
   const componentFiles = fs.readdirSync(path.join(root, 'docs/components')).filter((f) => f.endsWith('.md') && f !== 'README.md').sort()
   const components = componentFiles.map((f) => {
