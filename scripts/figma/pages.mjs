@@ -27,6 +27,7 @@ const NEW_DDRS = [
   { id: 'DDR-KF-017', slug: 'drawer-con-radio-y-esqueleto-visible', title: 'Drawer con radio y esqueleto visible', status: 'Aceptada · 2026-10-26', body: 'Drawer redondea las esquinas que miran a la página. El esqueleto usa color.bg.placeholder (≥ 1,4:1 en claro y oscuro). ConfirmDialog alinea icono y mensaje.', note: 'La auditoría de Figma mide las sombras recortadas.' },
   { id: 'DDR-KF-018', slug: 'patrones-tarjeta-completa-y-notificaciones-separadas', title: 'Patrones: tarjeta completa y notificaciones', status: 'Aceptada · 2026-10-26', body: 'ProgramCard en Figma es la tarjeta completa: portada, insignia, precio y acción. Cada notificación sin leer es una pieza propia con inset de 4 px.', note: 'La separación de notificaciones queda abierta a ajuste.' },
   { id: 'DDR-KF-019', slug: 'sitio-de-documentacion', title: 'Sitio de documentación', status: 'Aceptada · 2026-10-26', body: 'El sitio es una app de Vite y React dentro del repositorio, publicada en GitHub Pages. Usa los componentes de Kafka y corre cada ejemplo sobre su código.', note: 'Se publica al fusionar a main.' },
+  { id: 'DDR-KF-020', slug: 'sets-tipograficos', title: 'Sets tipográficos y papel con más aire', status: 'Aceptada · 2026-12-27', body: 'Un segundo set libre (Fraunces, Inter y Geist Mono) se activa con un atributo, sin tocar los componentes. En papel, el cuerpo pasa a 17 pt de interlineado en los dos sets.', note: 'Literata sigue siendo el set de fábrica.' },
 ]
 
 export function buildPageData() {

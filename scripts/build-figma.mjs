@@ -8,7 +8,7 @@
  * figma/chunks/4-icons-*.json  the Phosphor icons, inner SVG paths for each weight
  * figma/chunks/*.json   the same data in compact rows, sized to be applied with figma/apply-variables.js
  *                       in one `use_figma` call each (see docs/figma.md).
- * Row: [name, "C"|"F"|"S", "SCOPE,SCOPE", light-or-only value, dark value | null, description?]; an alias is "@Collection/name".
+ * Row: [name, "C"|"F"|"S", "SCOPE,SCOPE", first or only mode, second mode | null when it is the same, description?]; an alias is "@Collection/name".
  */
 import fs from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -24,7 +24,8 @@ const payload = buildPayload()
 const val = (v) => (v.alias ? `@${v.alias}` : v.value)
 const row = (c, v) => {
   const first = val(v.values[c.modes[0]])
-  const dark = c.modes.length > 1 && JSON.stringify(v.values.Dark) !== JSON.stringify(v.values.Light) ? val(v.values.Dark) : null
+  const second = v.values[c.modes[1]] // Dark in Semantic, the second font set in Typography
+  const dark = c.modes.length > 1 && JSON.stringify(second) !== JSON.stringify(v.values[c.modes[0]]) ? val(second) : null
   const r = [v.name, { COLOR: 'C', FLOAT: 'F', STRING: 'S' }[v.type], v.scopes.join(','), first, dark]
   if (v.description) r.push(v.description)
   return r
