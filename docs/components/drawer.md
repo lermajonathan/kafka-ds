@@ -22,6 +22,20 @@ import { Drawer } from '@kafka-ds/react'
 Same behaviour as a modal, anchored to an edge.
 
 ```tsx
+function Demo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>Filtros</Button>
+      <Drawer open={open} onOpenChange={setOpen} title="Filtros" description="Elige los tipos de programa." actions={<Button onClick={() => setOpen(false)}>Ver resultados</Button>}>
+        <ButtonGroup label="Tipo de programa">
+          <Chip>Talleres</Chip><Chip>Seminarios</Chip><Chip>Masterclass</Chip>
+        </ButtonGroup>
+      </Drawer>
+    </>
+  )
+}
+
 <Demo />
 ```
 

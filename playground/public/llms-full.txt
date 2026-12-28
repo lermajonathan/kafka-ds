@@ -344,6 +344,25 @@ import { SplitButton } from '@kafka-ds/react'
 The main part runs the usual action; the arrow opens a menu of related ones. Both parts are 44 px tall. Use it when one action is clearly the common one; otherwise use a Menu.
 
 ```tsx
+function Demo({ variant }: { variant?: 'primary' | 'soft' | 'outline' }) {
+  const [last, setLast] = useState('ninguna')
+  return (
+    <div className="flex flex-col gap-3">
+      <SplitButton
+        label="Inscribirme"
+        variant={variant}
+        onClick={() => setLast('inscribirme')}
+        items={[
+          { label: 'Inscribirme con un amigo', onSelect: () => setLast('amigo') },
+          { label: 'Añadir al calendario', Icon: IconCalendar, onSelect: () => setLast('calendario') },
+          { label: 'Guardar para después', onSelect: () => setLast('guardar') },
+        ]}
+      />
+      <p className="kafka-type-ui-caption">Última acción: {last}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -411,6 +430,16 @@ import { ToggleButton } from '@kafka-ds/react'
 A button that stays pressed. The label never changes, because the state is announced by `aria-pressed`: "Seguir taller, pulsado". Do not write "Seguir" / "Dejar de seguir" as the label.
 
 ```tsx
+function Demo() {
+  const [on, setOn] = useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <ToggleButton label="Seguir taller" Icon={IconBell} PressedIcon={IconCheck} pressed={on} onPressedChange={setOn} />
+      <p className="kafka-type-ui-caption">{on ? 'Siguiendo' : 'Sin seguir'}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -953,6 +982,18 @@ import { Chip } from '@kafka-ds/react'
 A chip is a toggle button. A selected chip shows a check as well as a darker fill.
 
 ```tsx
+function Filters() {
+  const [on, setOn] = useState<string[]>(['Talleres'])
+  const toggle = (k: string) => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))
+  return (
+    <ButtonGroup label="Filtrar por tipo">
+      {['Talleres', 'Seminarios', 'Masterclass', 'Poesía'].map((k) => (
+        <Chip key={k} selected={on.includes(k)} onClick={() => toggle(k)}>{k}</Chip>
+      ))}
+    </ButtonGroup>
+  )
+}
+
 <Filters />
 ```
 
@@ -1251,6 +1292,22 @@ The whole row is the target. The mark is an icon, so checked does not rely on co
 The mixed state shows a dash. It is cleared by the first toggle.
 
 ```tsx
+function Parent() {
+  const [items, setItems] = useState([true, false, false])
+  const all = items.every(Boolean)
+  const some = items.some(Boolean)
+  return (
+    <div className="flex flex-col">
+      <Checkbox label="Todos los talleres" checked={all} indeterminate={some && !all} onChange={(e) => setItems(items.map(() => e.target.checked))} />
+      <div className="ml-8 flex flex-col">
+        {['Taller 1', 'Taller 2', 'Taller 3'].map((l, i) => (
+          <Checkbox key={l} label={l} checked={items[i]} onChange={(e) => setItems(items.map((v, j) => (j === i ? e.target.checked : v)))} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 <Parent />
 ```
 
@@ -1548,6 +1605,17 @@ import { TagInput } from '@kafka-ds/react'
 Each tag has its own remove button, and additions and removals are announced.
 
 ```tsx
+function Demo() {
+  const [tags, setTags] = useState(['poesía', 'cuento'])
+  return (
+    <div className="max-w-md">
+      <Field label="Géneros que escribes" hint="Escribe y pulsa Intro o coma.">
+        <TagInput value={tags} onChange={setTags} placeholder="Añade un género" />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -1556,6 +1624,17 @@ Each tag has its own remove button, and additions and removals are announced.
 Tags are small (32 px) and sit inside the field, so a few tags never make it taller. When they run out of room they wrap onto a new row and the text box wraps with them, never overflowing.
 
 ```tsx
+function Many() {
+  const [tags, setTags] = useState(['poesía', 'cuento', 'ensayo', 'crónica', 'teatro', 'novela', 'microrrelato'])
+  return (
+    <div className="max-w-md">
+      <Field label="Todos tus géneros" hint="La caja crece por filas completas.">
+        <TagInput value={tags} onChange={setTags} placeholder="Añadir" />
+      </Field>
+    </div>
+  )
+}
+
 <Many />
 ```
 
@@ -1613,6 +1692,17 @@ import { FileUpload } from '@kafka-ds/react'
 Files outside the accepted types or size are refused with a message that says why.
 
 ```tsx
+function Demo() {
+  const [files, setFiles] = useState<File[]>([])
+  return (
+    <div className="max-w-md">
+      <Field label="Tu relato">
+        <FileUpload files={files} onFilesChange={setFiles} accept=".pdf,.docx" maxSize={5 * 1024 * 1024} hint="PDF o Word, hasta 5 MB." />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -1674,6 +1764,16 @@ import { CheckboxGroup } from '@kafka-ds/react'
 A `fieldset` named by its legend. "Seleccionar todos" shows the mixed state when only some are chosen, and it skips disabled options. The page owns the list of chosen values.
 
 ```tsx
+function Demo() {
+  const [v, setV] = useState<string[]>(['poesia'])
+  return (
+    <div className="flex flex-col gap-3">
+      <CheckboxGroup label="Talleres de interés" selectAll options={TALLERES} value={v} onChange={setV} />
+      <p className="kafka-type-ui-caption">{v.length} seleccionados</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -1682,6 +1782,21 @@ A `fieldset` named by its legend. "Seleccionar todos" shows the mixed state when
 The hint and the message are read with the group. The message disappears as soon as one option is chosen.
 
 ```tsx
+function WithError() {
+  const [v, setV] = useState<string[]>([])
+  return (
+    <CheckboxGroup
+      label="Días disponibles"
+      required
+      hint="Marca todos los que te sirvan."
+      error={v.length === 0 ? 'Elige al menos un día.' : undefined}
+      options={[{ value: 'lun', label: 'Lunes' }, { value: 'mie', label: 'Miércoles' }, { value: 'vie', label: 'Viernes' }]}
+      value={v}
+      onChange={setV}
+    />
+  )
+}
+
 <WithError />
 ```
 
@@ -1743,6 +1858,16 @@ import { RadioCardGroup } from '@kafka-ds/react'
 Native radios shown as cards: arrow keys move and select, Tab leaves the group. The selected card has a stronger border and a filled dot, so colour is not the only signal. Use it when each option needs a title, a description or an icon; for plain options use RadioGroup.
 
 ```tsx
+function Demo() {
+  const [v, setV] = useState('temporada')
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <RadioCardGroup label="Elige tu plan" hint="Puedes cambiarlo antes de pagar." options={PLANES} value={v} onChange={setV} />
+      <p className="kafka-type-ui-caption">Plan: {v}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -1815,6 +1940,11 @@ import { RangeCalendar } from '@kafka-ds/react'
 Choose the first day, then the last. A third choice starts a new range, and choosing an earlier second day swaps the two. The line under the grid says what to do next and is announced; the first and last days are named in words for screen readers. Same keys as Calendar.
 
 ```tsx
+function Demo({ min, max }: { min?: string; max?: string }) {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null })
+  return <RangeCalendar value={range} onValueChange={setRange} defaultMonth="2026-11-01" min={min} max={max} />
+}
+
 <Demo />
 ```
 
@@ -1880,6 +2010,16 @@ import { SegmentedControl } from '@kafka-ds/react'
 One option is always selected. Arrow keys move and select, Home and End jump to the ends, and the strip is a single Tab stop. Use it for views of the same content; for navigation between pages use Tabs.
 
 ```tsx
+function Demo({ size }: { size?: 'sm' | 'md' }) {
+  const [v, setV] = useState('mes')
+  return (
+    <div className="flex flex-col gap-3">
+      <SegmentedControl label="Vista del calendario" size={size} value={v} onChange={setV} options={[{ value: 'dia', label: 'Día' }, { value: 'semana', label: 'Semana' }, { value: 'mes', label: 'Mes' }]} />
+      <p className="kafka-type-ui-caption">Vista: {v}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -1896,6 +2036,11 @@ One option is always selected. Arrow keys move and select, Home and End jump to 
 The icon never replaces the text: every option keeps its visible label.
 
 ```tsx
+function WithIcons() {
+  const [v, setV] = useState('lista')
+  return <SegmentedControl label="Formato" value={v} onChange={setV} options={[{ value: 'lista', label: 'Lista', Icon: IconFile }, { value: 'calendario', label: 'Calendario', Icon: IconCalendar }]} />
+}
+
 <WithIcons />
 ```
 
@@ -1904,6 +2049,11 @@ The icon never replaces the text: every option keeps its visible label.
 `iconOnly` for a phone header or a tight toolbar. Each option stays 44 px wide and keeps its label as its accessible name and as a tooltip. Use it only when the icons are universal (sun, moon, screen) and the space really is missing.
 
 ```tsx
+function IconsOnly() {
+  const [v, setV] = useState('lista')
+  return <SegmentedControl label="Formato" iconOnly value={v} onChange={setV} options={[{ value: 'lista', label: 'Lista', Icon: IconFile }, { value: 'calendario', label: 'Calendario', Icon: IconCalendar }]} />
+}
+
 <IconsOnly />
 ```
 
@@ -1965,6 +2115,11 @@ import { ThemeToggle } from '@kafka-ds/react'
 The provider sets `data-theme` on `<html>` and remembers the choice in `localStorage` (it still works if storage is blocked). With "Sistema" it follows the device and reacts when the device changes. Put `ThemeProvider` once, near the root, and inline `themeInitScript()` in `<head>` so the first paint already has the right theme.
 
 ```tsx
+function Readout() {
+  const { mode, resolved } = useTheme()
+  return <p className="kafka-type-ui-caption">Elegido: {mode} · aplicado: {resolved}</p>
+}
+
 <ThemeProvider defaultMode={initial()} storageKey="kafka-docs-theme">
   <div className="flex flex-col gap-3">
     <ThemeToggle />
@@ -2136,6 +2291,17 @@ import { DatePicker } from '@kafka-ds/react'
 Both ways write the same value (`YYYY-MM-DD`). The calendar opens in a popover and returns focus to its button.
 
 ```tsx
+function Demo() {
+  const [date, setDate] = useState<string | null>('2026-11-14')
+  return (
+    <div className="max-w-xs">
+      <Field label="Fecha de inicio" hint="Escribe día/mes/año o abre el calendario.">
+        <DatePicker value={date} onValueChange={setDate} min="2026-10-01" />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -2194,6 +2360,17 @@ import { DateRangePicker } from '@kafka-ds/react'
 A button that shows the chosen range and opens the calendar in a popover. The popover closes when the second day is chosen; Escape closes it and returns focus to the button. `onValueChange` is only called with a complete range or with an empty one, never half-picked. Presets are shortcuts to common ranges.
 
 ```tsx
+function Demo({ initial = { start: null, end: null } as DateRange, narrow = false }) {
+  const [range, setRange] = useState<DateRange>(initial)
+  return (
+    <div className={narrow ? 'max-w-60' : 'max-w-md'}>
+      <Field label="Fechas del taller" hint="Elige el primer y el último día.">
+        <DateRangePicker value={range} onValueChange={setRange} defaultMonth="2026-11-01" presets={PRESETS} />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -2273,6 +2450,18 @@ import { InlineEdit } from '@kafka-ds/react'
 A button that becomes a field. Enter or leaving the field saves; Escape cancels and returns to the button. The pencil is always visible, so touch users can see that it edits. An empty value shows the hint "Haz clic para editar". For several fields at once use a form.
 
 ```tsx
+function Demo() {
+  const [title, setTitle] = useState('Relato sin título')
+  const [note, setNote] = useState('')
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <InlineEdit label="Título del relato" value={title} onChange={setTitle} />
+      <InlineEdit label="Nota" value={note} onChange={setNote} />
+      <p className="kafka-type-ui-caption">Título: {title}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -2426,6 +2615,18 @@ import { SearchField } from '@kafka-ds/react'
 You filter with `onValueChange` and say what was found in `status`: it shows under the field and screen readers announce it when it changes. The button and Escape clear the search and leave the focus in the field.
 
 ```tsx
+function Buscador() {
+  const [q, setQ] = useState('golondrinas')
+  const found = TEXTOS.filter((t) => t.toLowerCase().includes(q.trim().toLowerCase()))
+  const status = !q.trim() ? undefined : found.length === 0 ? 'Ningún texto encontrado' : found.length === 1 ? '1 texto encontrado' : `${found.length} textos encontrados`
+  return (
+    <div className="flex max-w-sm flex-col gap-4">
+      <SearchField label="Buscar en el archivo" placeholder="Título, autor o tema" value={q} onValueChange={setQ} status={status} />
+      <ul className="m-0 list-none p-0">{found.map((t) => <li key={t} className="py-1">{t}</li>)}</ul>
+    </div>
+  )
+}
+
 <Buscador />
 ```
 
@@ -2748,6 +2949,11 @@ import { Pagination } from '@kafka-ds/react'
 With `onPageChange` the items are buttons. The current page is `aria-current="page"`.
 
 ```tsx
+function Demo() {
+  const [page, setPage] = useState(5)
+  return <Pagination page={page} pageCount={20} onPageChange={setPage} />
+}
+
 <Demo />
 ```
 
@@ -2870,6 +3076,18 @@ import { NavMenu } from '@kafka-ds/react'
 Real links: `href` is required on every item that goes somewhere, and `value` marks the current one with `aria-current="page"`. `onNavigate` lets a single-page app handle the click itself; Ctrl, Cmd and middle clicks still open the link normally. A parent with `children` is a button that opens its group; it opens by itself when the current page is inside it.
 
 ```tsx
+function Demo({ collapsed = false, start = 'inicio' }: { collapsed?: boolean; start?: string }) {
+  const [page, setPage] = useState(start)
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={collapsed ? 'w-fit' : 'max-w-xs'}>
+        <NavMenu label={collapsed ? 'Menú compacto' : 'Menú de la app'} items={ITEMS} value={page} onNavigate={setPage} collapsed={collapsed} />
+      </div>
+      <p className="kafka-type-ui-caption">Página: {page}</p>
+    </div>
+  )
+}
+
 <Demo start="narrativa" />
 ```
 
@@ -3196,6 +3414,24 @@ import { Modal } from '@kafka-ds/react'
 The page behind is inert, Tab stays inside, Esc closes, and focus returns to the button that opened it.
 
 ```tsx
+function Demo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir inscripción</Button>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        title="Inscripción al taller"
+        description="Déjanos tus datos y te escribimos con los pasos de pago."
+        actions={<><Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button><Button onClick={() => setOpen(false)}>Enviar</Button></>}
+      >
+        <Field label="Correo electrónico"><Input type="email" autoComplete="email" /></Field>
+      </Modal>
+    </>
+  )
+}
+
 <Demo />
 ```
 
@@ -3254,6 +3490,20 @@ import { Drawer } from '@kafka-ds/react'
 Same behaviour as a modal, anchored to an edge.
 
 ```tsx
+function Demo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>Filtros</Button>
+      <Drawer open={open} onOpenChange={setOpen} title="Filtros" description="Elige los tipos de programa." actions={<Button onClick={() => setOpen(false)}>Ver resultados</Button>}>
+        <ButtonGroup label="Tipo de programa">
+          <Chip>Talleres</Chip><Chip>Seminarios</Chip><Chip>Masterclass</Chip>
+        </ButtonGroup>
+      </Drawer>
+    </>
+  )
+}
+
 <Demo />
 ```
 
@@ -3300,6 +3550,26 @@ import { ConfirmDialog } from '@kafka-ds/react'
 In the `danger` tone, focus starts on Cancel and a click outside does not close the dialog.
 
 ```tsx
+function Demo() {
+  const [open, setOpen] = useState(false)
+  const [done, setDone] = useState(false)
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <Button variant="outline" onClick={() => { setDone(false); setOpen(true) }}>Eliminar relato</Button>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        tone="danger"
+        title="¿Eliminar el relato?"
+        description="Se borrarán el texto y sus comentarios. No se puede deshacer."
+        confirmLabel="Eliminar relato"
+        onConfirm={() => setDone(true)}
+      />
+      {done && <p role="status">Relato eliminado.</p>}
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -3355,6 +3625,19 @@ import { NotificationCenter } from '@kafka-ds/react'
 The bell's name includes the count. The page owns the list, what "read" means and what dismissing does.
 
 ```tsx
+function Demo() {
+  const [items, setItems] = useState(initial)
+  return (
+    <NotificationCenter
+      items={items}
+      onRead={(id) => setItems((all) => all.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+      onReadAll={() => setItems((all) => all.map((n) => ({ ...n, read: true })))}
+      onDismiss={(id) => setItems((all) => all.filter((n) => n.id !== id))}
+      footer={<Button variant="outline" block>Ver todas</Button>}
+    />
+  )
+}
+
 <Demo />
 ```
 
@@ -3919,6 +4202,18 @@ import { ReadingSettings } from '@kafka-ds/react'
 The panel reports a `ReadingPreferences` object; `readingStyle(prefs)` turns it into the CSS variables that `Prose` reads. Save the object in your own storage if you want it to persist.
 
 ```tsx
+function Demo() {
+  const [prefs, setPrefs] = useState<ReadingPreferences>(defaultReadingPreferences)
+  return (
+    <div className="grid gap-8 md:grid-cols-[minmax(0,20rem)_1fr]">
+      <ReadingSettings value={prefs} onChange={setPrefs} showTheme={false} />
+      <Prose style={readingStyle(prefs)} data-testid="sample" aria-label="Texto de muestra" role="region">
+        <p>La luz de la tarde entraba por la ventana y se quedaba en la mesa, como si también ella esperara el comienzo de la clase.</p>
+      </Prose>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -3927,6 +4222,17 @@ The panel reports a `ReadingPreferences` object; `readingStyle(prefs)` turns it 
 `showContrast` adds the contrast group. "Automático" needs nothing from you: the tokens follow the device. For the other two, set `data-contrast` on `<html>` to `normal` or `more`, or let `ThemeProvider` do it.
 
 ```tsx
+function Contraste() {
+  const [prefs, setPrefs] = useState<ReadingPreferences>(defaultReadingPreferences)
+  useEffect(() => {
+    const root = document.documentElement
+    if (!prefs.contrast) return
+    if (prefs.contrast === 'system') root.removeAttribute('data-contrast')
+    else root.setAttribute('data-contrast', prefs.contrast)
+  }, [prefs.contrast])
+  return <div className="max-w-xs"><ReadingSettings value={prefs} onChange={setPrefs} showTheme={false} showContrast /></div>
+}
+
 <Contraste />
 ```
 
@@ -4306,6 +4612,17 @@ Every tone carries an icon and a border, so none depends on colour. Use `urgent`
 The close button is 44 px. The page decides where focus goes after it closes.
 
 ```tsx
+function Dismissible() {
+  const [open, setOpen] = useState(true)
+  return open ? (
+    <Alert tone="info" title="Cambió el horario" onDismiss={() => setOpen(false)} action={<Button variant="outline">Ver horario</Button>}>
+      El taller del jueves empieza a las 6:30 p. m.
+    </Alert>
+  ) : (
+    <Button variant="outline" onClick={() => setOpen(true)}>Mostrar el aviso otra vez</Button>
+  )
+}
+
 <div className="max-w-xl"><Dismissible /></div>
 ```
 
@@ -4635,6 +4952,22 @@ import { Toast } from '@kafka-ds/react'
 By default a toast stays until the reader closes it, and one follow-up action such as Undo also closes it. Set `duration` (milliseconds) for low-stakes feedback: the timer pauses while the pointer is over the toast or focus is inside it. A danger toast ignores `duration` and is announced as an alert.
 
 ```tsx
+function Demo() {
+  const [toasts, setToasts] = useState<ToastItem[]>([])
+  const dismiss = (id: string) => setToasts((all) => all.filter((t) => t.id !== id))
+  const add = (item: Omit<ToastItem, 'id'>) => setToasts((all) => [...all, { id: `t${Date.now()}${Math.random().toString(36).slice(2, 6)}`, ...item }])
+  return (
+    <>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="outline" onClick={() => add({ tone: 'success', title: 'Cambios guardados', description: 'Actualizamos tu inscripción.', action: { label: 'Deshacer', onClick: () => {} } })}>Guardar cambios</Button>
+        <Button variant="outline" onClick={() => add({ tone: 'info', title: 'Borrador guardado', duration: 6000 })}>Guardar borrador</Button>
+        <Button variant="outline" onClick={() => add({ tone: 'danger', title: 'No pudimos guardar', description: 'Revisa tu conexión e inténtalo de nuevo.', duration: 500 })}>Simular error</Button>
+      </div>
+      <ToastStack toasts={toasts} onDismiss={dismiss} />
+    </>
+  )
+}
+
 <Demo />
 ```
 
@@ -4689,6 +5022,11 @@ import { NewsBox } from '@kafka-ds/react'
 Shows up to three items, one at a time. The dots change the item; nothing rotates by itself. Closing an item removes it and the next one takes its place. Give it four items and only three are shown.
 
 ```tsx
+function Demo({ items = ITEMS, floating = false, label }: { items?: NewsItem[]; floating?: boolean; label?: string }) {
+  const [list, setList] = useState(items)
+  return <NewsBox items={list} onDismiss={(id) => setList((all) => all.filter((n) => n.id !== id))} viewAllHref="#novedades" floating={floating} label={label} />
+}
+
 <div className="max-w-md"><Demo /></div>
 ```
 

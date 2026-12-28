@@ -27,6 +27,11 @@ import { ThemeToggle } from '@kafka-ds/react'
 The provider sets `data-theme` on `<html>` and remembers the choice in `localStorage` (it still works if storage is blocked). With "Sistema" it follows the device and reacts when the device changes. Put `ThemeProvider` once, near the root, and inline `themeInitScript()` in `<head>` so the first paint already has the right theme.
 
 ```tsx
+function Readout() {
+  const { mode, resolved } = useTheme()
+  return <p className="kafka-type-ui-caption">Elegido: {mode} · aplicado: {resolved}</p>
+}
+
 <ThemeProvider defaultMode={initial()} storageKey="kafka-docs-theme">
   <div className="flex flex-col gap-3">
     <ThemeToggle />

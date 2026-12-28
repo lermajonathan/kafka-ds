@@ -26,6 +26,11 @@ import { NewsBox } from '@kafka-ds/react'
 Shows up to three items, one at a time. The dots change the item; nothing rotates by itself. Closing an item removes it and the next one takes its place. Give it four items and only three are shown.
 
 ```tsx
+function Demo({ items = ITEMS, floating = false, label }: { items?: NewsItem[]; floating?: boolean; label?: string }) {
+  const [list, setList] = useState(items)
+  return <NewsBox items={list} onDismiss={(id) => setList((all) => all.filter((n) => n.id !== id))} viewAllHref="#novedades" floating={floating} label={label} />
+}
+
 <div className="max-w-md"><Demo /></div>
 ```
 

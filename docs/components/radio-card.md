@@ -26,6 +26,16 @@ import { RadioCardGroup } from '@kafka-ds/react'
 Native radios shown as cards: arrow keys move and select, Tab leaves the group. The selected card has a stronger border and a filled dot, so colour is not the only signal. Use it when each option needs a title, a description or an icon; for plain options use RadioGroup.
 
 ```tsx
+function Demo() {
+  const [v, setV] = useState('temporada')
+  return (
+    <div className="flex max-w-md flex-col gap-3">
+      <RadioCardGroup label="Elige tu plan" hint="Puedes cambiarlo antes de pagar." options={PLANES} value={v} onChange={setV} />
+      <p className="kafka-type-ui-caption">Plan: {v}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 

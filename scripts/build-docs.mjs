@@ -45,8 +45,9 @@ function propsOf(file, name) {
   return { own, extendsText, doc: jsdoc(iface), fnDoc: fn ? jsdoc(fn) : '' }
 }
 
-/** The JSX each example renders, dedented. */
-function exampleSource(id, exampleId) {
+/** The JSX each example renders, dedented. An example that keeps state lives in a function of its file (`<Demo />`): that function goes
+ *  first, the first time the page uses it, because the call alone teaches nothing. `shown` holds the ones already printed. */
+function exampleSource(id, exampleId, shown) {
   const { sf } = parse(`examples/${id}.tsx`)
   let out
   const visit = (n) => {
@@ -64,6 +65,10 @@ function exampleSource(id, exampleId) {
   }
   visit(sf)
   if (!out) throw new Error(`examples/${id}.tsx: no example "${exampleId}"`)
+  const names = [...new Set([...out.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))].filter((n) => !shown.has(n))
+  const local = names.map((n) => sf.statements.find((s) => ts.isFunctionDeclaration(s) && s.name?.text === n)).filter(Boolean)
+  for (const f of local) shown.add(f.name.text)
+  if (local.length) out = `${local.map((f) => f.getText(sf)).join('\n\n')}\n\n${out}`
   return out
 }
 
@@ -77,7 +82,8 @@ for (const [id, entry] of Object.entries(registry)) {
   md += `# ${entry.name}\n\n${g.summary}\n\n\`\`\`tsx\nimport { ${entry.name} } from '@kafka-ds/react'\n\`\`\`\n\n`
   md += `## When to use it\n\n${g.use.map((x) => `- ${x}`).join('\n')}\n\n## When not to\n\n${g.avoid.map((x) => `- ${x}`).join('\n')}\n\n`
   md += `## Examples\n\n`
-  for (const ex of entry.examples) md += `### ${ex.title}\n\n${ex.description ? `${ex.description}\n\n` : ''}\`\`\`tsx\n${exampleSource(id, ex.id)}\n\`\`\`\n\n`
+  const shown = new Set()
+  for (const ex of entry.examples) md += `### ${ex.title}\n\n${ex.description ? `${ex.description}\n\n` : ''}\`\`\`tsx\n${exampleSource(id, ex.id, shown)}\n\`\`\`\n\n`
   md += `## Props\n\n| Prop | Type | Default | Description |\n|---|---|---|---|\n`
   for (const m of p.own) md += `| \`${m.name}\`${m.optional ? '' : ' (required)'} | \`${esc(m.type)}\` | ${m.def ? `\`${esc(m.def)}\`` : ''} | ${esc(m.doc)} |\n`
   if (p.extendsText.length) md += `| …rest | \`${esc(p.extendsText.map((t) => t.replace(/^Omit<(.*?),.*$/, '$1')).join(', '))}\` | | Everything else is passed to the underlying element. |\n`

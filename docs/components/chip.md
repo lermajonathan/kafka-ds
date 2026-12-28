@@ -23,6 +23,18 @@ import { Chip } from '@kafka-ds/react'
 A chip is a toggle button. A selected chip shows a check as well as a darker fill.
 
 ```tsx
+function Filters() {
+  const [on, setOn] = useState<string[]>(['Talleres'])
+  const toggle = (k: string) => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))
+  return (
+    <ButtonGroup label="Filtrar por tipo">
+      {['Talleres', 'Seminarios', 'Masterclass', 'Poesía'].map((k) => (
+        <Chip key={k} selected={on.includes(k)} onClick={() => toggle(k)}>{k}</Chip>
+      ))}
+    </ButtonGroup>
+  )
+}
+
 <Filters />
 ```
 

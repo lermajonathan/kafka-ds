@@ -23,6 +23,11 @@ import { Pagination } from '@kafka-ds/react'
 With `onPageChange` the items are buttons. The current page is `aria-current="page"`.
 
 ```tsx
+function Demo() {
+  const [page, setPage] = useState(5)
+  return <Pagination page={page} pageCount={20} onPageChange={setPage} />
+}
+
 <Demo />
 ```
 

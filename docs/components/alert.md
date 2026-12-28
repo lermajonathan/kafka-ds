@@ -38,6 +38,17 @@ Every tone carries an icon and a border, so none depends on colour. Use `urgent`
 The close button is 44 px. The page decides where focus goes after it closes.
 
 ```tsx
+function Dismissible() {
+  const [open, setOpen] = useState(true)
+  return open ? (
+    <Alert tone="info" title="Cambió el horario" onDismiss={() => setOpen(false)} action={<Button variant="outline">Ver horario</Button>}>
+      El taller del jueves empieza a las 6:30 p. m.
+    </Alert>
+  ) : (
+    <Button variant="outline" onClick={() => setOpen(true)}>Mostrar el aviso otra vez</Button>
+  )
+}
+
 <div className="max-w-xl"><Dismissible /></div>
 ```
 

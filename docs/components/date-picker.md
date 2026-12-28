@@ -22,6 +22,17 @@ import { DatePicker } from '@kafka-ds/react'
 Both ways write the same value (`YYYY-MM-DD`). The calendar opens in a popover and returns focus to its button.
 
 ```tsx
+function Demo() {
+  const [date, setDate] = useState<string | null>('2026-11-14')
+  return (
+    <div className="max-w-xs">
+      <Field label="Fecha de inicio" hint="Escribe día/mes/año o abre el calendario.">
+        <DatePicker value={date} onValueChange={setDate} min="2026-10-01" />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 

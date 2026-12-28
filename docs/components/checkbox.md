@@ -36,6 +36,22 @@ The whole row is the target. The mark is an icon, so checked does not rely on co
 The mixed state shows a dash. It is cleared by the first toggle.
 
 ```tsx
+function Parent() {
+  const [items, setItems] = useState([true, false, false])
+  const all = items.every(Boolean)
+  const some = items.some(Boolean)
+  return (
+    <div className="flex flex-col">
+      <Checkbox label="Todos los talleres" checked={all} indeterminate={some && !all} onChange={(e) => setItems(items.map(() => e.target.checked))} />
+      <div className="ml-8 flex flex-col">
+        {['Taller 1', 'Taller 2', 'Taller 3'].map((l, i) => (
+          <Checkbox key={l} label={l} checked={items[i]} onChange={(e) => setItems(items.map((v, j) => (j === i ? e.target.checked : v)))} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 <Parent />
 ```
 
