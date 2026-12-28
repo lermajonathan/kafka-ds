@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { judge, auditCall } from '../scripts/figma/audit.mjs'
 
-const clean = { pages: 95, dupPages: [], empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 75, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], shadowClipped: [], unframed: [], cutText: [], tightRows: [], disabledOpacity: 45 }
+const clean = { pages: 97, dupPages: [], empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 75, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], shadowClipped: [], unframed: [], cutText: [], tightRows: [], disabledOpacity: 45 }
 assert.deepEqual(judge(clean), { ok: true, failures: [] })
 
 const bad = judge({ ...clean, empty: 2, glyphs: 1, dupPages: ['Button'], pagesWithoutMaster: ['Toast'], disabledOpacity: 0.45, unboundFills: 3, wrongCanvas: ['Cover'], darkParity: ['PrevNext (light 4 / dark 1)'], clippedSets: ['Combobox'], shadowClipped: ['Toast: Frame for Tip'], unframed: ['Select (Running head)'], cutText: ['Cover: English'], tightRows: ['Getting started: Families'] })
