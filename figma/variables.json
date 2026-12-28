@@ -3580,10 +3580,10 @@
           "syntax": "var(--kafka-print-magazine-margin-top)",
           "values": {
             "Light": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             }
           }
         },

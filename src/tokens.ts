@@ -727,7 +727,7 @@ export const tokens = {
     "magazine": {
       "width": "210mm",
       "height": "297mm",
-      "margin-top": "15mm",
+      "margin-top": "18mm",
       "margin-bottom": "18mm",
       "margin-inner": "18mm",
       "margin-outer": "15mm"

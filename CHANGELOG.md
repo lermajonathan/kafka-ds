@@ -14,7 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ### Cambiado
 
-- **Impresión con más aire, también con Literata:** el cuerpo pasa de 14 a 17 pt de interlineado, la rejilla de 3,5 a 4,25 pt, y el libro A5 tiene márgenes más amplios. **Un documento que ya imprimes ocupará más páginas:** revisa la paginación antes de reimprimir.
+- **Impresión con más aire, también con Literata:** el cuerpo pasa de 14 a 17 pt de interlineado, la rejilla de 3,5 a 4,25 pt, el libro A5 tiene márgenes más amplios y la revista A4 pasa de 15 a 18 mm arriba. **Un documento que ya imprimes ocupará más páginas:** revisa la paginación antes de reimprimir.
 - El tema Altazor lee `fontFamily.display` y pide `@kafka-ds/tokens` 1.1.0.
 
 ### Corregido

@@ -403,7 +403,7 @@
   --kafka-print-book-margin-outer: var(--kafka-physical-margin-18);
   --kafka-print-magazine-width: var(--kafka-physical-page-a4-width);
   --kafka-print-magazine-height: var(--kafka-physical-page-a4-height);
-  --kafka-print-magazine-margin-top: var(--kafka-physical-margin-15);
+  --kafka-print-magazine-margin-top: var(--kafka-physical-margin-18);
   --kafka-print-magazine-margin-bottom: var(--kafka-physical-margin-18);
   --kafka-print-magazine-margin-inner: var(--kafka-physical-margin-18);
   --kafka-print-magazine-margin-outer: var(--kafka-physical-margin-15);

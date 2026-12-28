@@ -18,7 +18,7 @@
 5. **Medidas de 42, 61 y 69 ch** (45, 66 y 75 en el set de fábrica): Inter es más ancha y así caben casi los mismos caracteres por línea.
 6. **Ajustes de lectura:** «Con serifa» es Literata y «Sin serifa» es Inter. Con el set Fraunces, el texto empieza en Inter y los títulos conservan su fuente al cambiar.
 7. **Token nuevo `fontFamily.display`:** títulos, citas y capitular lo leen. De fábrica es la misma Literata, así que en pantalla nada cambia sin el atributo.
-8. **Papel, en los dos sets:** el cuerpo pasa a 17 pt de interlineado (1,62) sobre una rejilla de 4,25 pt. El libro A5 pasa a márgenes de 20 mm arriba, 24 abajo, 20 adentro y 18 afuera. En el set Fraunces el cuerpo es Inter de 10 pt, que se ve del mismo tamaño que Literata de 10,5.
+8. **Papel, en los dos sets:** el cuerpo pasa a 17 pt de interlineado (1,62) sobre una rejilla de 4,25 pt. El libro A5 pasa a márgenes de 20 mm arriba, 24 abajo, 20 adentro y 18 afuera; la revista A4 sube de 15 a 18 mm arriba, para que la cabeza no quede contra el borde. En el set Fraunces el cuerpo es Inter de 10 pt, que se ve del mismo tamaño que Literata de 10,5.
 9. **El sitio sigue en Literata** y suma una página, Tipografía, para probar los dos sets.
 
 ## Alternativas descartadas
