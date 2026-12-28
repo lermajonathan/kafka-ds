@@ -9,7 +9,7 @@ export function auditCall() {
   return `const GLYPHS = ${JSON.stringify(GLYPHS)}
 const SKIP = /^(Archive|Legacy)/
 const names = figma.root.children.map((p) => p.name)
-const out = { pages: names.length, dupPages: names.filter((n, i) => names.indexOf(n) !== i), empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 0, patternPages: 0, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], shadowClipped: [], unframed: [] }
+const out = { pages: names.length, dupPages: names.filter((n, i) => names.indexOf(n) !== i), empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 0, patternPages: 0, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], shadowClipped: [], unframed: [], cutText: [], tightRows: [] }
 const CANVAS = '#635841'
 const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')
 const SECTIONS = ['§01', '§02', '§04', '§05', '§06', '§07']
@@ -49,6 +49,18 @@ for (const p of figma.root.children) {
       }
     }
     const texts = root.findAll((n) => n.type === 'TEXT')
+    // render bounds stop at the frame that clips: letters that end exactly on its edge are cut (the g of a tight line)
+    for (const t of texts) {
+      const r = t.visible && t.absoluteRenderBounds
+      for (let a = r && t.parent; a && a.type !== 'PAGE'; a = a.parent) {
+        const b = 'clipsContent' in a && a.clipsContent && a.absoluteBoundingBox
+        if (b && r.y + r.height >= b.y + b.height - 0.3) { out.cutText.push(p.name + ': ' + t.characters.slice(0, 30)); break }
+      }
+    }
+    for (const f of root.findAll((n) => n.layoutWrap === 'WRAP' && !n.counterAxisSpacing && n.children.length > 1)) {
+      const first = f.children[0]
+      if (f.children.some((c) => c.y >= first.y + first.height - 0.5)) out.tightRows.push(p.name + ': ' + f.name)
+    }
     out.collapsed += texts.filter((t) => t.height < 8 || t.width < 6).length
     out.glyphs += texts.filter((t) => [...t.characters].some((ch) => GLYPHS.includes(ch)) || t.characters.trim() === '×').length
     out.unstyled += texts.filter((t) => !t.textStyleId && t.fontName !== figma.mixed && t.fontName.family !== 'Roboto Mono').length
@@ -75,6 +87,8 @@ export function judge(r) {
   if (r.clippedSets?.length) failures.push('component sets that clip their shadows: ' + r.clippedSets.join(', '))
   if (r.shadowClipped?.length) failures.push('shadows cut by a clipping frame: ' + r.shadowClipped.join(', '))
   if (r.unframed?.length) failures.push('pages without the editorial frame: ' + r.unframed.join(', '))
+  if (r.cutText?.length) failures.push('letters cut by a frame: ' + r.cutText.join(', '))
+  if (r.tightRows?.length) failures.push('wrapped rows with no gap between them: ' + r.tightRows.join(', '))
   if (r.disabledOpacity !== undefined && r.disabledOpacity !== 45) failures.push(`opacity/45 is ${r.disabledOpacity}; Figma binds opacity as a percentage`)
   return { ok: failures.length === 0, failures }
 }

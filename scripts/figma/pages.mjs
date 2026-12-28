@@ -1,9 +1,10 @@
-// Phase B pages of the Figma file (Cover, Getting started, Icons, Decisions). Numbers come from the repo; the page code lives in figma/pages/<id>.js.
+// Phase B pages of the Figma file (Cover, Getting started, Foundations, Icons, Decisions). Numbers come from the repo; the page code lives in figma/pages/<id>.js.
 // Print one with:  node scripts/figma/print-page.mjs <id>   and paste the result in use_figma.
 import { readFileSync } from 'node:fs'
 import { buildDocs } from './docs.mjs'
+import { buildPayload } from './payload.mjs'
 
-export const PAGES = ['cover', 'getting-started', 'icons', 'decisions']
+export const PAGES = ['cover', 'getting-started', 'foundations', 'icons', 'decisions']
 
 const leaves = (o) => Object.entries(o).reduce((n, [k, v]) => n + (k.startsWith('$') ? 0 : v && typeof v === 'object' ? ('$value' in v ? 1 : leaves(v)) : 0), 0)
 const countTokens = () => ['primitives', 'semantic', 'components'].reduce((n, f) => n + leaves(JSON.parse(readFileSync(new URL(`../../tokens/${f}.json`, import.meta.url), 'utf8'))), 0)
@@ -30,16 +31,31 @@ const NEW_DDRS = [
   { id: 'DDR-KF-020', slug: 'sets-tipograficos', title: 'Sets tipográficos y papel con más aire', status: 'Aceptada · 2026-12-27', body: 'Un segundo set libre (Fraunces, Inter y Geist Mono) se activa con un atributo, sin tocar los componentes. En papel, el cuerpo pasa a 17 pt de interlineado en los dos sets.', note: 'Literata sigue siendo el set de fábrica.' },
 ]
 
+// Type specs per role and font set, and how many variables each collection has: both read from the payload that fills the file.
+function figmaData() {
+  const { collections } = buildPayload()
+  const count = Object.fromEntries(collections.map((c) => [c.name, c.variables.length]))
+  const ty = collections.find((c) => c.name === 'Typography'), typography = {}
+  for (const v of ty.variables) {
+    const [, group, role, leaf] = v.name.split('/')
+    const at = (typography[`${group}/${role}`] ??= Object.fromEntries(ty.modes.map((m) => [m, {}])))
+    for (const m of ty.modes) at[m][{ 'font-family': 'family', 'font-size': 'size', 'font-weight': 'weight', 'line-height': 'leading', 'letter-spacing': 'tracking' }[leaf]] = v.values[m].value
+  }
+  for (const sets of Object.values(typography)) for (const s of Object.values(sets)) s.tracking = Math.round((s.tracking / s.size) * 1000) / 10 || 0 // px → %
+  return { typography, variables: { ...count, total: Object.values(count).reduce((a, b) => a + b, 0) } }
+}
+
 export function buildPageData() {
   const docs = buildDocs()
   const counts = new Map()
   for (const d of docs) counts.set(d.category, (counts.get(d.category) || 0) + 1)
   const order = ['Reading', 'Actions', 'Data display', 'Forms', 'Navigation', 'Overlays', 'Feedback', 'Layout']
   return {
-    version: JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version,
+    version: JSON.parse(readFileSync(new URL('../../packages/react/package.json', import.meta.url), 'utf8')).version,
     components: docs.length,
     tokens: countTokens(),
     families: order.filter((n) => counts.has(n)).map((name) => ({ name, count: counts.get(name), note: FAMILY_NOTES[name] })),
+    ...figmaData(),
     newDdrs: NEW_DDRS,
     repo: 'https://github.com/lermajonathan/kafka-ds',
     phosphor: 'https://phosphoricons.com',

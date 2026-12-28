@@ -1,4 +1,4 @@
-// Contract of the Phase B pages (Cover, Getting started, Icons, Decisions): data from the repo, never typed by hand
+// Contract of the Phase B pages (Cover, Getting started, Foundations, Icons, Decisions): data from the repo, never typed by hand
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { buildPageData, pageCall, PAGES } from '../scripts/figma/pages.mjs'
@@ -10,6 +10,7 @@ const d = buildPageData()
 const leaves = (o) => Object.entries(o).reduce((n, [k, v]) => n + (k.startsWith('$') ? 0 : v && typeof v === 'object' ? ('$value' in v ? 1 : leaves(v)) : 0), 0)
 const tokens = ['primitives', 'semantic', 'components'].reduce((n, f) => n + leaves(JSON.parse(readFileSync(new URL(`../tokens/${f}.json`, import.meta.url), 'utf8'))), 0)
 assert.equal(d.tokens, tokens, 'cover tokens = tokens in the repo')
+assert.equal(d.version, JSON.parse(readFileSync(new URL('../packages/react/package.json', import.meta.url), 'utf8')).version, 'the folio shows the published version, not the root package')
 assert.equal(d.components, 70)
 assert.equal(d.families.reduce((n, f) => n + f.count, 0), d.components, 'families add up to the components')
 assert.ok(d.families.every((f) => f.note), 'every family has a note')
@@ -41,6 +42,17 @@ for (const id of PAGES) assert.doesNotMatch(src(id).replace(/const paint = [^\n]
   assert.match(g, /Kafka · Getting started/)
   assert.match(g, /setRangeHyperlink/, 'Getting started links to the repo')
 }
+// Foundations: the numbers and the type specs come from the payload; the font sets sit side by side, one frame per mode, like Light and Dark
+{ const f = src('foundations')
+  assert.equal(Object.keys(d.typography).length, 23, 'the 23 text roles')
+  assert.deepEqual(d.typography['reading/title'], { Literata: { family: 'Literata', size: 44, weight: 700, leading: 52.8, tracking: -1 }, Fraunces: { family: 'Fraunces', size: 44, weight: 500, leading: 48.4, tracking: -1 } })
+  assert.deepEqual(d.typography['ui/overline'].Fraunces, { family: 'Geist Mono', size: 12, weight: 500, leading: 16.8, tracking: 14 })
+  assert.equal(d.variables.total, d.variables.Primitives + d.variables.Semantic + d.variables.Components + d.variables.Typography)
+  assert.match(f, /DATA\.typography/); assert.match(f, /DATA\.variables/)
+  assert.match(f, /setExplicitVariableModeForCollection/, 'each frame pins its font set')
+  assert.match(f, /Section · Typography sets/); assert.match(f, /\.remove\(\)/, 'the section is rebuilt, never duplicated')
+  assert.match(f, /createInstance/, 'the sets are shown on real components')
+}
 // Icons: link to the Phosphor library
 { const i = src('icons')
   assert.equal(d.phosphor, 'https://phosphoricons.com', 'the Phosphor library address')
@@ -64,6 +76,9 @@ for (const id of PAGES) assert.doesNotMatch(src(id).replace(/const paint = [^\n]
   const call = frameCall(['Button', 'Tabs'])
   assert.match(call, /"Button","Tabs"|\["Button","Tabs"\]/); assert.ok(call.length < 20000)
 }
+// no layout frame cuts the letters that go below the line, and wrapped rows are as far apart as the columns
+for (const f of ['pages/cover', 'pages/getting-started', 'pages/foundations', 'page-frame']) assert.match(readFileSync(new URL(`../figma/${f}.js`, import.meta.url), 'utf8'), /const AL = [^\n]*clipsContent = false/, f + ': its frames must not clip')
+assert.match(src('getting-started'), /counterAxisSpacing = f\.itemSpacing/)
 // every call is self-contained
 for (const id of PAGES) { const call = pageCall(id); assert.match(call, /return /); assert.ok(call.length < 45000, id + ' call too long: ' + call.length) }
 console.log('figma-pages: ok')

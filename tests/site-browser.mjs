@@ -179,6 +179,7 @@ try {
   const stage = async () => ({ title: await faceOf('.ty-stage .kafka-type-reading-title'), text: await faceOf('.ty-stage .kafka-prose > p'), quote: await faceOf('.ty-stage .kafka-type-pull-quote-type'), button: await faceOf('.ty-stage button') })
   const setB = await stage()
   check(setB.title === 'Fraunces' && setB.quote === 'Fraunces' && setB.text === 'Inter' && setB.button === 'Inter', `typography: the Fraunces set must reach the components, got ${JSON.stringify(setB)}`)
+  check(await page.locator('.ty-stage blockquote').evaluate((e) => getComputedStyle(e).borderInlineStartWidth) === '0px', 'typography: PullQuote draws its own rule, the page must not add a second one')
   check(await faceOf('main h1') === 'Literata' && await faceOf('.brand-name') === 'Literata', 'typography: the site itself stays in Literata')
   const setFonts = await page.evaluate(async () => { await document.fonts.ready; return [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))] })
   check(['Fraunces', 'Inter'].every((f) => setFonts.includes(f)), `typography: Fraunces and Inter must load from the site, loaded: ${setFonts.join(', ')}`)

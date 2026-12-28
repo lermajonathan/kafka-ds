@@ -20,7 +20,7 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .doc pre { margin-block: var(--kafka-space-16); padding: var(--kafka-space-16); overflow-x: auto; border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-sunken); border: 1px solid var(--kafka-color-border-default); }
 .doc pre:focus-visible { outline-offset: -2px; }
 .doc pre code { padding: 0; background: none; font-size: 0.875rem; overflow-wrap: normal; }
-.doc blockquote { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
+.doc blockquote:not(figure > *) { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
 .table-wrap { overflow-x: auto; margin-block: var(--kafka-space-16); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); }
 .table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 .table-wrap th, .table-wrap td { padding: var(--kafka-space-8) var(--kafka-space-12); text-align: left; vertical-align: top; border-bottom: 1px solid var(--kafka-color-border-default); }
