@@ -22,7 +22,7 @@ for (const hl of ['None', 'Featured']) {
           { frame: true, name: 'Meta', dir: 'HORIZONTAL', align: 'CENTER', gap: P + 'meta-gap', fillWidth: true, children: [
             { icon: 'Calendar', size: 16, fill: 'Semantic/color/fg/muted' },
             { text: '12 de marzo · Presencial', style: 'UI/Caption', fill: 'Semantic/color/fg/muted' }] },
-          { frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fillWidth: true, fill: B + 'primary/bg', children: [{ text: status === 'Plain' ? 'Ver el taller' : 'Inscribirme', style: 'UI/Button', fill: B + 'primary/fg' }] }] }] }, host))
+          { frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fillWidth: true, fill: B + 'primary/bg', stroke: B + 'primary/edge', sw: 2, children: [{ text: status === 'Plain' ? 'Ver el taller' : 'Inscribirme', style: 'UI/Button', fill: B + 'primary/fg' }] }] }] }, host))
   }
 }
 return [H.variants(comps, 'ProgramCard', host)]

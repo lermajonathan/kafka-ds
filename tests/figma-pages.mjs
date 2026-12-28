@@ -50,6 +50,7 @@ for (const id of PAGES) assert.doesNotMatch(src(id).replace(/const paint = [^\n]
   assert.equal(d.variables.total, d.variables.Primitives + d.variables.Semantic + d.variables.Components + d.variables.Typography)
   assert.match(f, /DATA\.typography/); assert.match(f, /DATA\.variables/)
   assert.match(f, /setExplicitVariableModeForCollection/, 'each frame pins its font set')
+  for (const m of ['High contrast', 'High contrast dark']) assert.ok(f.includes(`'${m}'`), 'Foundations shows the mode ' + m)
   assert.match(f, /Section · Typography sets/); assert.match(f, /\.remove\(\)/, 'the section is rebuilt, never duplicated')
   assert.match(f, /createInstance/, 'the sets are shown on real components')
 }

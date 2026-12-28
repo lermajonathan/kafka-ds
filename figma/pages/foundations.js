@@ -1,5 +1,6 @@
 // Foundations: refreshes the numbers and the type specs, and rebuilds "Section · Typography sets", which shows the font sets
-// side by side with one frame per mode of the Typography collection, the way "Section · Color semantic" shows Light and Dark.
+// side by side with one frame per mode of the Typography collection, the way "Section · Color semantic" shows the modes of Semantic
+// (light and dark in the first row; the second row, their high contrast versions, is a copy of the first with other modes).
 const cols = await figma.variables.getLocalVariableCollectionsAsync()
 const colOf = (name) => { const c = cols.find((x) => x.name === name); if (!c) throw new Error('missing collection ' + name); return c }
 const sem = colOf('Semantic'), prim = colOf('Primitives'), typo = colOf('Typography')
@@ -24,8 +25,20 @@ const es = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 const numbers = section('Header').findOne((n) => n.name === 'Numbers')
 const textStat = numbers.children.find((c) => c.name === 'Stat · estilos de texto')
 if (!numbers.children.some((c) => c.name.startsWith('Stat · de tipografía'))) { const c = textStat.clone(); numbers.insertChild(numbers.children.indexOf(textStat), c); c.name = 'Stat · de tipografía · dos sets' }
-for (const [label, value] of [['variables', DATA.variables.total], ['primitivos', DATA.variables.Primitives], ['semánticos · claro y oscuro', DATA.variables.Semantic], ['de componentes', DATA.variables.Components], ['de tipografía · dos sets', DATA.variables.Typography], ['estilos de texto', Object.keys(DATA.typography).length]]) {
-  const stat = numbers.children.find((c) => c.name === 'Stat · ' + label); write(stat.children[0], es(value)); write(stat.children[1], label)
+for (const [label, value] of [['variables', DATA.variables.total], ['primitivos', DATA.variables.Primitives], ['semánticos · cuatro modos', DATA.variables.Semantic], ['de componentes', DATA.variables.Components], ['de tipografía · dos sets', DATA.variables.Typography], ['estilos de texto', Object.keys(DATA.typography).length]]) {
+  const stat = numbers.children.find((c) => c.name === 'Stat · ' + label || (label.startsWith('semánticos') && c.name.startsWith('Stat · semánticos'))); stat.name = 'Stat · ' + label; write(stat.children[0], es(value)); write(stat.children[1], label)
+}
+
+// 1b · Semantic colours in the four modes
+const color = section('Section · Color semantic')
+write(color.children[0].children[0], 'Color · roles semánticos, en sus cuatro modos')
+write(color.children[0].children[1], 'Capa 2: lo que usa el producto. Cada marco fija su modo con la colección Semantic, así que el mismo rol cambia de valor sin cambiar de nombre. Todos los pares de texto cumplen WCAG 2.2 AA; en alto contraste el texto sube a 7:1 y los bordes a 4.5:1 (más de 350 pares por modo, comprobados en CI). En código, el alto contraste también quita las sombras; en Figma las sombras son estilos y no cambian con el modo.')
+color.children.find((c) => c.name === 'Modes · High contrast')?.remove()
+const hc = color.children.find((c) => c.name === 'Modes').clone(); hc.name = 'Modes · High contrast'
+color.appendChild(hc); hc.layoutSizingHorizontal = 'FILL'
+for (const [i, name] of ['High contrast', 'High contrast dark'].entries()) {
+  const f = hc.children[i]; f.name = 'Modo · ' + name; write(f.children[0], name.toUpperCase())
+  f.setExplicitVariableModeForCollection(sem, sem.modes.find((m) => m.name === name).modeId)
 }
 
 // 2 · Specs of every role: the base set on two lines, and a third one when the Fraunces set changes something

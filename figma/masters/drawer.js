@@ -3,7 +3,7 @@ const M = 'Components/modal/'
 const B = 'Components/button/'
 const comps = []
 const eff = (await figma.getLocalEffectStylesAsync()).find((s) => /^Shadow\/lg$/.test(s.name))
-const btn = (t, primary) => ({ frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: primary ? B + 'primary/bg' : null, stroke: primary ? null : B + 'outline/border', sw: 1, children: [{ text: t, style: 'UI/Button', fill: primary ? B + 'primary/fg' : B + 'outline/fg' }] })
+const btn = (t, primary) => ({ frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: primary ? B + 'primary/bg' : null, stroke: primary ? B + 'primary/edge' : B + 'outline/border', sw: primary ? 2 : 1, children: [{ text: t, style: 'UI/Button', fill: primary ? B + 'primary/fg' : B + 'outline/fg' }] })
 const chip = (t, on) => ({ frame: true, name: 'Chip', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: 'Components/chip/padding-x', radius: 'Components/chip/radius', minHeight: 44, minHeightVar: 'Components/chip/min-height', fill: on ? 'Components/chip/selected-bg' : 'Components/chip/bg', stroke: on ? null : 'Components/chip/border', sw: 1, children: [{ text: t, style: 'UI/Label', fill: on ? 'Components/chip/selected-fg' : 'Components/chip/fg' }] })
 // A real filters panel: title, a group of options, and the actions pinned to the foot
 const body = [

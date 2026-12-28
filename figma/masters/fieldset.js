@@ -12,6 +12,6 @@ const comps = [
     { frame: true, name: 'Row', dir: 'HORIZONTAL', gap: F + 'gap', children: [field('Ciudad', 'Cali', 210), field('Código postal', '760044', 210)] }] }, host),
   await H.comp({ name: 'State=Error', dir: 'VERTICAL', gap: F + 'gap', width: 440, children: [
     header('Cómo te avisamos', null),
-    field('Correo (opcional)', ' ', 440), field('Teléfono (opcional)', ' ', 440),
+    field('Correo (opcional)', '            ', 440), field('Teléfono (opcional)', '            ', 440),
     { frame: true, name: 'Error', dir: 'HORIZONTAL', gap: D + 'gap', width: 440, children: [{ icon: 'Danger', size: 16, fill: D + 'error' }, { text: 'Escribe un correo o un teléfono para confirmarte el cupo.', style: 'UI/Caption', fill: D + 'error', fillWidth: true }] }] }, host)]
 return [H.variants(comps, 'Fieldset', host)]

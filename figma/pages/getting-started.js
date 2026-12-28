@@ -57,22 +57,22 @@ const section = async (num, name, intro) => {
     card.appendChild(await T(f.note, 'UI/Caption', 'color/fg/soft', { w: 174 }))
   } }
 // 02 tokens
-{ const c = await section('02', 'Tokens en tres niveles', 'Primitives (ocultas) → Semantic (Claro / Oscuro) → Components. Un componente nunca usa un valor directo: siempre un alias a un token semántico. Typography reúne los roles de texto, con un modo por set tipográfico.')
+{ const c = await section('02', 'Tokens en tres niveles', 'Primitives (ocultas) → Semantic (Claro, Oscuro y sus dos altos contrastes) → Components. Un componente nunca usa un valor directo: siempre un alias a un token semántico. Typography reúne los roles de texto, con un modo por set tipográfico.')
   const row = AL('HORIZONTAL', { name: 'Levels', gap: 16 }); c.appendChild(row); fillW(row)
-  for (const [n, d] of [['Primitives', 'Valores crudos: colores, escala de espacio, tamaños. Ocultas para que nadie las use por error.'], ['Semantic', 'Significado: fondo, texto, borde, estado. Tiene modos Light y Dark.'], ['Components', 'Alias por componente: Components/button/primary/bg. Es lo que usan las páginas.']]) {
+  for (const [n, d] of [['Primitives', 'Valores crudos: colores, escala de espacio, tamaños. Ocultas para que nadie las use por error.'], ['Semantic', 'Significado: fondo, texto, borde, estado. Tiene modos Light, Dark, High contrast y High contrast dark.'], ['Components', 'Alias por componente: Components/button/primary/bg. Es lo que usan las páginas.']]) {
     const card = AL('VERTICAL', { name: n, fill: 'color/bg/sunken', p: 20, gap: 8 }); row.appendChild(card); radius(card, 'radius/card'); card.layoutGrow = 1; card.layoutSizingHorizontal = 'FILL'; card.layoutSizingVertical = 'FILL'
     card.appendChild(await T(n, 'UI/Label', 'color/fg/default')); const dt = await T(d, 'UI/Caption', 'color/fg/soft'); card.appendChild(dt); dt.textAutoResize = 'HEIGHT'; dt.layoutSizingHorizontal = 'FILL'
   } }
 // 03 how to use
 { const c = await section('03', 'Cómo usar el archivo')
-  for (const [i, t] of [['1', 'Elige el modo. Cambia Claro / Oscuro en el panel de variables de la página o del marco. En la colección Typography eliges el set: Literata o Fraunces.'], ['2', 'Abre la página del componente. Arriba está el resumen; abajo, los ejemplos en ambos modos con las variantes.'], ['3', 'Consulta las propiedades y los tokens antes de tocar un valor. Si falta uno, se propone en el repo, no aquí.'], ['4', 'Para íconos, usa la página Icons: cada ícono tiene 5 pesos (Regular, Bold, Light, Fill, Duotone).']]) {
+  for (const [i, t] of [['1', 'Elige el modo. Cambia Light, Dark o uno de los dos High contrast en el panel de variables de la página o del marco. En la colección Typography eliges el set: Literata o Fraunces.'], ['2', 'Abre la página del componente. Arriba está el resumen; abajo, los ejemplos en ambos modos con las variantes.'], ['3', 'Consulta las propiedades y los tokens antes de tocar un valor. Si falta uno, se propone en el repo, no aquí.'], ['4', 'Para íconos, usa la página Icons: cada ícono tiene 5 pesos (Regular, Bold, Light, Fill, Duotone).']]) {
     const r = AL('HORIZONTAL', { gap: 16, align: 'MIN' }); c.appendChild(r)
     r.appendChild(await T(i, 'Reading/Heading SM', 'color/fg/brand', { w: 13 })) // one width for the four digits, so the texts line up
     r.appendChild(await T(t, 'Reading/Body', 'color/fg/default', { w: 620 }))
   } }
 // 04 conventions
 { const c = await section('04', 'Convenciones')
-  for (const t of ['Objetivos táctiles de 44 px como mínimo.', 'Contraste: texto 4.5:1, lectura 7:1, controles 3:1.', 'El estado nunca depende solo del color: siempre hay un ícono, un borde o un texto.', 'Documentación en inglés; ejemplos de contenido en español.']) c.appendChild(await T(t, 'Reading/Body', 'color/fg/default', { w: 640 })) }
+  for (const t of ['Objetivos táctiles de 44 px como mínimo.', 'Contraste: texto 4.5:1, lectura 7:1, controles 3:1. En alto contraste, todo el texto a 7:1 y los controles a 4.5:1.', 'El estado nunca depende solo del color: siempre hay un ícono, un borde o un texto.', 'Documentación en inglés; ejemplos de contenido en español.']) c.appendChild(await T(t, 'Reading/Body', 'color/fg/default', { w: 640 })) }
 // 05 links
 { const c = await section('05', 'Enlaces')
   c.appendChild(await link('Repositorio · github.com/lermajonathan/kafka-ds', DATA.repo))
