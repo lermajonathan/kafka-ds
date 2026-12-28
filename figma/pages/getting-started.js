@@ -57,7 +57,7 @@ const section = async (num, name, intro) => {
     card.appendChild(await T(f.note, 'UI/Caption', 'color/fg/soft', { w: 174 }))
   } }
 // 02 tokens
-{ const c = await section('02', 'Tokens en tres niveles', 'Primitives (ocultas) → Semantic (Claro / Oscuro) → Components. Un componente nunca usa un valor directo: siempre un alias a un token semántico.')
+{ const c = await section('02', 'Tokens en tres niveles', 'Primitives (ocultas) → Semantic (Claro / Oscuro) → Components. Un componente nunca usa un valor directo: siempre un alias a un token semántico. Typography reúne los roles de texto, con un modo por set tipográfico.')
   const row = AL('HORIZONTAL', { name: 'Levels', gap: 16 }); c.appendChild(row); fillW(row)
   for (const [n, d] of [['Primitives', 'Valores crudos: colores, escala de espacio, tamaños. Ocultas para que nadie las use por error.'], ['Semantic', 'Significado: fondo, texto, borde, estado. Tiene modos Light y Dark.'], ['Components', 'Alias por componente: Components/button/primary/bg. Es lo que usan las páginas.']]) {
     const card = AL('VERTICAL', { name: n, fill: 'color/bg/sunken', p: 20, gap: 8 }); row.appendChild(card); radius(card, 'radius/card'); card.layoutGrow = 1; card.layoutSizingHorizontal = 'FILL'; card.layoutSizingVertical = 'FILL'
@@ -65,7 +65,7 @@ const section = async (num, name, intro) => {
   } }
 // 03 how to use
 { const c = await section('03', 'Cómo usar el archivo')
-  for (const [i, t] of [['1', 'Elige el modo. Cambia Claro / Oscuro en el panel de variables de la página o del marco.'], ['2', 'Abre la página del componente. Arriba está el resumen; abajo, los ejemplos en ambos modos con las variantes.'], ['3', 'Consulta las propiedades y los tokens antes de tocar un valor. Si falta uno, se propone en el repo, no aquí.'], ['4', 'Para íconos, usa la página Icons: cada ícono tiene 5 pesos (Regular, Bold, Light, Fill, Duotone).']]) {
+  for (const [i, t] of [['1', 'Elige el modo. Cambia Claro / Oscuro en el panel de variables de la página o del marco. En la colección Typography eliges el set: Literata o Fraunces.'], ['2', 'Abre la página del componente. Arriba está el resumen; abajo, los ejemplos en ambos modos con las variantes.'], ['3', 'Consulta las propiedades y los tokens antes de tocar un valor. Si falta uno, se propone en el repo, no aquí.'], ['4', 'Para íconos, usa la página Icons: cada ícono tiene 5 pesos (Regular, Bold, Light, Fill, Duotone).']]) {
     const r = AL('HORIZONTAL', { gap: 16, align: 'MIN' }); c.appendChild(r)
     const n = await T(i, 'Reading/Heading SM', 'color/fg/brand'); r.appendChild(n)
     r.appendChild(await T(t, 'Reading/Body', 'color/fg/default', { w: 620 }))
