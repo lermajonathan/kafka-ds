@@ -1502,7 +1502,7 @@ The value is shown as text next to the slider and exposed as `aria-valuetext`.
 | `min` | `number` | `0` |  |
 | `max` | `number` | `100` |  |
 | `step` | `number` | `1` |  |
-| `formatValue` | `(value: number) => ReactNode` |  | Formats the number shown next to the slider and read as the value text, for example `(v) => \`${v} sesiones\``. |
+| `formatValue` | `(value: number) => ReactNode` |  | Formats the number shown next to the slider and read as the value text, for example `(v) => v + ' sesiones'`. |
 | `hideValue` | `boolean` |  | Hides the visible value. Keep it unless the page shows the value elsewhere. |
 | …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
 

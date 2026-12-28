@@ -10,7 +10,7 @@ export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   min?: number
   max?: number
   step?: number
-  /** Formats the number shown next to the slider and read as the value text, for example `(v) => \`${v} sesiones\``. */
+  /** Formats the number shown next to the slider and read as the value text, for example `(v) => v + ' sesiones'`. */
   formatValue?: (value: number) => ReactNode
   /** Hides the visible value. Keep it unless the page shows the value elsewhere. */
   hideValue?: boolean
