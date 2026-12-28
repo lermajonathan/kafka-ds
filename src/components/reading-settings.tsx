@@ -79,7 +79,7 @@ export function ReadingSettings({ value, onChange, showTheme = true, showContras
   )
   return (
     <section
-      aria-labelledby={`${uid}-title`}
+      aria-labelledby={rest['aria-label'] ? undefined : `${uid}-title`}
       className={cx('flex flex-col gap-(--kafka-reading-settings-gap) rounded-(--kafka-reading-settings-radius) border-(length:--kafka-reading-settings-border-width) border-(--kafka-reading-settings-border) bg-(--kafka-reading-settings-bg) p-(--kafka-reading-settings-padding)', className)}
       {...rest}
     >

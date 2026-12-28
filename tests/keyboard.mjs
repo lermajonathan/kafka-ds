@@ -168,7 +168,7 @@ await withBrowser(async (browser) => {
 
   // ReadingSettings
   await go('reading-settings', { width: 1000, height: 800 })
-  const rs = page.getByRole('region', { name: 'Ajustes de lectura' })
+  const rs = page.locator('[data-example="reading-settings/controlled"]').getByRole('region', { name: 'Ajustes de lectura' })
   const sample = page.getByTestId('sample')
   const fontOf = () => sample.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
   const before = await fontOf()

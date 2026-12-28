@@ -22,7 +22,7 @@ function Contraste() {
     if (prefs.contrast === 'system') root.removeAttribute('data-contrast')
     else root.setAttribute('data-contrast', prefs.contrast)
   }, [prefs.contrast])
-  return <div className="max-w-xs"><ReadingSettings value={prefs} onChange={setPrefs} showTheme={false} showContrast /></div>
+  return <div className="max-w-xs"><ReadingSettings aria-label="Ajustes con contraste" value={prefs} onChange={setPrefs} showTheme={false} showContrast /></div>
 }
 
 export const examples: Example[] = [
