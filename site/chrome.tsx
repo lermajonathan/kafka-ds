@@ -41,7 +41,7 @@ function useHighContrast() {
 
 export function Header({ route }: { route: string }) {
   const compact = useMedia('(max-width: 999px)') // a phone or a small tablet: the links move into a side panel
-  const icons = useMedia('(max-width: 1439px)') // not enough room for five links and the theme switch with its words
+  const icons = useMedia('(max-width: 1535px)') // not enough room for five links and the theme switch with its words
   const high = useHighContrast()
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [route])

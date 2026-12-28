@@ -18,7 +18,7 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .doc pre { margin-block: var(--kafka-space-16); padding: var(--kafka-space-16); overflow-x: auto; border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-sunken); border: 1px solid var(--kafka-color-border-default); }
 .doc pre:focus-visible { outline-offset: -2px; }
 .doc pre code { padding: 0; background: none; font-size: 0.875rem; overflow-wrap: normal; }
-.doc blockquote:not(figure > *) { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
+.doc blockquote:not(figure > *, [data-kafka-theme] *) { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
 .table-wrap { overflow-x: auto; margin-block: var(--kafka-space-16); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); }
 .table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 .table-wrap th, .table-wrap td { padding: var(--kafka-space-8) var(--kafka-space-12); text-align: left; vertical-align: top; border-bottom: 1px solid var(--kafka-color-border-default); }
@@ -54,8 +54,8 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .content-wide { outline: none; }
 .content-wide:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: -2px; }
 
-/* Header, four widths. From 1440px: brand, navigation centred on the page, theme switch with its words.
-   1200–1439px: the same, and the switch keeps only its icons. 1000–1199px: one row still; the links sit between brand and switch.
+/* Header, four widths. From 1536px: brand, navigation centred on the page, theme switch with its words.
+   1200–1535px: the same, and the switch keeps only its icons. 1000–1199px: one row still; the links sit between brand and switch.
    Below 1000px: the links move into a side panel behind the menu button. */
 @media (max-width: 1199px) {
   .brand-version { display: none; } /* room for the five links; the version is in the footer */
