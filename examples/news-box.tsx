@@ -32,7 +32,7 @@ export const examples: Example[] = [
     title: 'Floating',
     description: '`floating` pins the box to the bottom right of the screen (full width minus a margin on phones). The frame below stands in for the screen. Put it once per page, at the end of the page.',
     render: () => (
-      <div className="relative h-96 overflow-hidden rounded-lg bg-(--kafka-color-bg-sunken) [transform:translateZ(0)]">
+      <div className="relative h-96 overflow-hidden rounded-media bg-(--kafka-color-bg-sunken) [transform:translateZ(0)]">
         <Demo items={ITEMS.slice(0, 2)} floating label="Novedades en pantalla" />
       </div>
     ),

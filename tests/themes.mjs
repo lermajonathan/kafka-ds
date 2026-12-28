@@ -12,7 +12,7 @@ const readJson = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))
 
 const flat = new Map()
 const walk = (node, p, into, tier) => {
-  if (node && typeof node === 'object' && '$value' in node) { into.set(p.join('.'), { value: node.$value, dark: node.$extensions?.['kafka.modes']?.dark, type: node.$type, tier }); return }
+  if (node && typeof node === 'object' && '$value' in node) { into.set(p.join('.'), { value: node.$value, modes: node.$extensions?.['kafka.modes'] ?? {}, dark: node.$extensions?.['kafka.modes']?.dark, type: node.$type, tier }); return }
   for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...p, k], into, tier)
 }
 for (const tier of ['primitives', 'semantic', 'components']) walk(readJson(`tokens/${tier}.json`), [], flat, tier)
@@ -39,7 +39,7 @@ for (const name of themes) {
     }
   }
   // every alias the theme uses must resolve
-  for (const [p, t] of own) for (const r of [...refsOf(t.value), ...refsOf(t.dark)]) check(flat.has(r) || own.has(r), `${name}: "${p}" points at unknown token {${r}}`)
+  for (const [p, t] of own) for (const r of [...refsOf(t.value), ...Object.values(t.modes).flatMap(refsOf)]) check(flat.has(r) || own.has(r), `${name}: "${p}" points at unknown token {${r}}`)
 
   const cssPath = path.join(root, `src/styles/themes/${name}.css`)
   check(fs.existsSync(cssPath), `${name}: src/styles/themes/${name}.css must be generated (pnpm tokens)`)
@@ -53,7 +53,7 @@ for (const name of themes) {
     if (seen.has(p)) return false
     seen.add(p)
     const t = flat.get(p)
-    return !!t && [...refsOf(t.value), ...refsOf(t.dark)].some((r) => reaches(r, seen))
+    return !!t && [...refsOf(t.value), ...Object.values(t.modes).flatMap(refsOf)].some((r) => reaches(r, seen))
   }
   const dependents = [...flat.keys()].filter((p) => !overridden.includes(p) && reaches(p))
   check(dependents.length > 0, `${name}: expected the overridden tokens to have dependents`)
@@ -111,6 +111,17 @@ for (const name of themes) {
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
     const lIn = await read(page, 'in')
     if (ownTok('color.bg.sunken')) check(lIn.sunken === inn.sunken, `${name}: data-theme="light" must win over a dark system (${lIn.sunken} vs ${inn.sunken})`)
+    // high contrast: what the theme changes for looks gives way to the base value, forced, dark and from the system
+    const hcOwn = Object.keys(ownTok('color.bg.sunken')?.modes ?? {}).some((m) => m.startsWith('high'))
+    if (ownTok('color.bg.sunken') && !hcOwn) {
+      for (const [what, theme, contrast, media] of [['light', 'light', 'more', {}], ['dark', 'dark', 'more', {}], ['system', null, null, { contrast: 'more', colorScheme: 'light' }]]) {
+        await page.emulateMedia({ colorScheme: 'light', contrast: 'no-preference', ...media })
+        await page.evaluate(([t, c]) => { const e = document.documentElement; t ? e.setAttribute('data-theme', t) : e.removeAttribute('data-theme'); c ? e.setAttribute('data-contrast', c) : e.removeAttribute('data-contrast') }, [theme, contrast])
+        const hOut = await read(page, 'out'), hIn = await read(page, 'in')
+        check(hOut.sunken === hIn.sunken, `${name}: in high contrast (${what}) bg.sunken must be the base value inside the scope (outside ${hOut.sunken}, inside ${hIn.sunken})`)
+        check(hIn.sunken !== (theme === 'dark' ? dIn.sunken : inn.sunken) || theme === 'dark', `${name}: high contrast (${what}) does not reach the scope`)
+      }
+    }
   } finally { await browser.close() }
 }
 

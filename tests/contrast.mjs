@@ -1,24 +1,28 @@
-// WCAG 2.2 contrast check for every token pair Kafka promises, light and dark.
+// WCAG 2.2 contrast check for every token pair Kafka promises, in light, dark and the two high-contrast modes (DDR-KF-021).
 //   READING (7:1, AAA) for long-form text · TEXT (4.5:1) for UI text · UI (3:1) for non-text (1.4.11)
-// Both modes are blocking. Pure Node: reads tokens/*.json, resolves aliases per mode.
+//   In high contrast TEXT rises to 7:1 and UI to 4.5:1.
+// Every mode is blocking. Pure Node: reads tokens/*.json, resolves aliases per mode.
 import fs from 'node:fs'
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../tokens/${f}.json`, import.meta.url), 'utf8'))
 const tokens = new Map()
 const walk = (node, path) => {
   if (node && typeof node === 'object' && '$value' in node) {
-    tokens.set(path.join('.'), { value: node.$value, dark: node.$extensions?.['kafka.modes']?.dark })
+    tokens.set(path.join('.'), { value: node.$value, modes: node.$extensions?.['kafka.modes'] ?? {} })
     return
   }
   for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...path, k])
 }
 for (const tier of ['primitives', 'semantic', 'components']) walk(read(tier), [])
 
-const resolve = (path, mode, depth = 0) => {
+export const MODES = ['light', 'dark', 'high-contrast', 'high-contrast-dark']
+// What each mode reads first; whatever it doesn't set comes from the next one, as in the CSS.
+const FALLBACK = { light: [], dark: ['dark'], 'high-contrast': ['high-contrast'], 'high-contrast-dark': ['high-contrast-dark', 'dark'] }
+export const resolve = (path, mode, depth = 0) => {
   const t = tokens.get(path)
   if (!t) throw new Error(`Unknown token ${path}`)
   if (depth > 20) throw new Error(`Alias loop at ${path}`)
-  const raw = mode === 'dark' && t.dark !== undefined ? t.dark : t.value
+  const raw = FALLBACK[mode].map((k) => t.modes[k]).find((v) => v !== undefined) ?? t.value
   const m = typeof raw === 'string' && raw.match(/^\{([^}]+)\}$/)
   return m ? resolve(m[1], mode, depth + 1) : raw
 }
@@ -40,18 +44,18 @@ export const ratio = (fgPath, bgPath, mode) => {
 export const applyTheme = (name) => {
   const own = new Map()
   const w = (node, path) => {
-    if (node && typeof node === 'object' && '$value' in node) { own.set(path.join('.'), { value: node.$value, dark: node.$extensions?.['kafka.modes']?.dark }); return }
+    if (node && typeof node === 'object' && '$value' in node) { own.set(path.join('.'), { value: node.$value, modes: node.$extensions?.['kafka.modes'] ?? {} }); return }
     for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') w(v, [...path, k])
   }
   w(JSON.parse(fs.readFileSync(new URL(`../tokens/themes/${name}.json`, import.meta.url), 'utf8')), [])
   const saved = new Map()
-  for (const [k, t] of own) { saved.set(k, tokens.get(k)); tokens.set(k, { value: t.value, dark: t.dark ?? tokens.get(k)?.dark }) }
+  for (const [k, t] of own) { saved.set(k, tokens.get(k)); tokens.set(k, { value: t.value, modes: { ...tokens.get(k)?.modes, ...t.modes } }) }
   return () => { for (const [k, t] of saved) t === undefined ? tokens.delete(k) : tokens.set(k, t) }
 }
 export const themeNames = fs.existsSync(new URL('../tokens/themes/', import.meta.url)) ? fs.readdirSync(new URL('../tokens/themes/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort() : []
 
 const READING = 7, TEXT = 4.5, UI = 3
-const pairs = []
+export const pairs = []
 for (const bg of ['page', 'surface']) {
   pairs.push(['color.reading.text', `color.bg.${bg}`, READING, `reading text on bg.${bg}`])
   pairs.push(['color.reading.text-secondary', `color.bg.${bg}`, READING, `secondary reading text on bg.${bg}`])
@@ -113,6 +117,9 @@ pairs.push(
   ['vip.fg', 'color.gold.300', TEXT, 'VIP text on gradient middle'],
   ['vip.fg', 'color.gold.500', TEXT, 'VIP text on gradient end'],
   ['vip.badge-fg', 'vip.badge-bg', TEXT, 'VIP badge'],
+  // Alto contraste: el filo de los rellenos de oro y hundidos (en claro y oscuro es transparente y no se mide)
+  // y el riel detrás de lo que avanza
+  ['spinner.arc', 'spinner.track', 1.5, 'spinner arc against its track'],
   // Estados: hover y pulsado nunca bajan el contraste del texto
   ['color.fg.default', 'color.bg.hover', TEXT, 'text on bg.hover'],
   ['color.fg.default', 'color.bg.active', TEXT, 'text on bg.active'],
@@ -139,7 +146,7 @@ pairs.push(
   ['color.reading.quote-rule', 'color.bg.page', UI, 'pull-quote rule on page'],
   ['color.reading.dropcap', 'color.bg.page', TEXT, 'drop cap on page'],
   // H2 · componentes de lectura
-  ['prose.link', 'prose.rule', TEXT, 'prose link on prose rule (decorative neighbour)'],
+  ['prose.link', 'color.bg.page', TEXT, 'prose link on page'],
   ['prose.text', 'color.bg.page', READING, 'prose text on page'],
   ['prose.link-hover', 'color.bg.page', READING, 'prose link hover on page'],
   ['pull-quote.text', 'color.bg.page', READING, 'pull quote on page'],
@@ -378,6 +385,9 @@ pairs.push(
 const rgba = (c) => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return { rgb: parse(c), a: 1 }; const [r, g, b, a = 1] = m[1].split(',').map(Number); return { rgb: [r, g, b], a } }
 const over = (top, under) => top.rgb.map((v, i) => v * top.a + under[i] * (1 - top.a))
 const contrastOf = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05) }
+// The minimum a pair has to reach in a mode: high contrast asks for the next step up.
+// The VIP card keeps its gold in every mode (it is artwork, with fixed ink), so its text stays at 4.5:1.
+export const minimum = (min, mode, fg = '') => (!mode.startsWith('high') || fg.startsWith('vip.') ? min : min === TEXT ? READING : min === UI ? TEXT : min)
 export const themeExtras = (name) => {
   const has = (p) => tokens.has(p)
   const out = []
@@ -402,19 +412,30 @@ export const themeExtras = (name) => {
   return out
 }
 
+// Edges that only exist in high contrast: they close a fill that the page alone would not outline.
+const edges = [
+  ['button.primary.edge', 'high-contrast'],
+  ['button.soft.edge', 'high-contrast'],
+  ['button.soft.edge', 'high-contrast-dark'],
+]
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   let failures = 0
   const run = (label) => {
-    for (const mode of ['light', 'dark']) {
+    for (const mode of MODES) {
       // the brand-gold-on-ink pair is mode-independent; run it once
       const list = pairs.filter(([f]) => mode === 'light' || f !== 'color.gold.400')
-      const fails = list.filter(([f, b, min]) => ratio(f, b, mode) + 1e-9 < min)
+      const fails = list.filter(([f, b, min]) => ratio(f, b, mode) + 1e-9 < minimum(min, mode, f))
       failures += fails.length
       console.log(`\n${label}${mode.toUpperCase()} · ${list.length - fails.length}/${list.length} pairs pass`)
-      for (const [f, b, min, what] of fails) console.log(`  ✗ ${ratio(f, b, mode).toFixed(2)}:1 < ${min}:1  ${what}`)
+      for (const [f, b, min, what] of fails) console.log(`  ✗ ${ratio(f, b, mode).toFixed(2)}:1 < ${minimum(min, mode, f)}:1  ${what} · ${f} / ${b}`)
     }
   }
   run('')
+  for (const [edge, mode] of edges) for (const bg of ['color.bg.page', 'color.bg.surface']) {
+    const got = ratio(edge, bg, mode)
+    if (got < READING) { failures++; console.log(`  ✗ ${edge} on ${bg} in ${mode}: ${got.toFixed(2)}:1 < ${READING}:1`) }
+  }
   for (const name of themeNames) {
     const restore = applyTheme(name); run(`THEME ${name} · `)
     const extras = themeExtras(name), bad = extras.filter(([r, min]) => r + 1e-9 < min)

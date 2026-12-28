@@ -64,7 +64,7 @@ export function NewsBox({ items, onDismiss, viewAllHref, floating = false, label
             `h${headingLevel}`,
             { className: 'kafka-type-news-title text-(--kafka-news-fg)' },
             item.href ? (
-              <a href={item.href} className={cx('underline underline-offset-4 rounded-sm', focus)}>{item.title}</a>
+              <a href={item.href} className={cx('underline underline-offset-4 rounded-4', focus)}>{item.title}</a>
             ) : (
               item.title
             ),
@@ -95,7 +95,7 @@ export function NewsBox({ items, onDismiss, viewAllHref, floating = false, label
                   onClick={() => setIndex(i)}
                   className={cx('grid size-(--kafka-news-dot-hit) place-items-center rounded-full', focus)}
                 >
-                  <span aria-hidden="true" className={cx('size-(--kafka-news-dot-size) rounded-full', i === at ? 'bg-(--kafka-news-dot-active)' : 'bg-(--kafka-news-dot-bg)')} />
+                  <span aria-hidden="true" className={cx('kafka-drawn size-(--kafka-news-dot-size) rounded-full', i === at ? 'bg-(--kafka-news-dot-active)' : 'bg-(--kafka-news-dot-bg)')} />
                 </button>
               ))}
             </div>
@@ -103,7 +103,7 @@ export function NewsBox({ items, onDismiss, viewAllHref, floating = false, label
             <span />
           )}
           {viewAllHref && (
-            <a href={viewAllHref} className={cx('kafka-type-news-meta-type rounded-sm py-(--kafka-news-meta-gap) font-semibold text-(--kafka-color-fg-link) underline underline-offset-4', focus)}>
+            <a href={viewAllHref} className={cx('kafka-type-news-meta-type rounded-4 py-(--kafka-news-meta-gap) font-semibold text-(--kafka-color-fg-link) underline underline-offset-4', focus)}>
               {labels.newsViewAll}
             </a>
           )}

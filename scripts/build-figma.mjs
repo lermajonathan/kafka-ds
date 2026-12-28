@@ -8,7 +8,7 @@
  * figma/chunks/4-icons-*.json  the Phosphor icons, inner SVG paths for each weight
  * figma/chunks/*.json   the same data in compact rows, sized to be applied with figma/apply-variables.js
  *                       in one `use_figma` call each (see docs/figma.md).
- * Row: [name, "C"|"F"|"S", "SCOPE,SCOPE", first or only mode, second mode | null when it is the same, description?]; an alias is "@Collection/name".
+ * Row: [name, "C"|"F"|"S", "SCOPE,SCOPE", first or only mode, second mode | null when it is the same, description | null, high contrast?, high contrast dark?]; an alias is "@Collection/name".
  */
 import fs from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -27,7 +27,11 @@ const row = (c, v) => {
   const second = v.values[c.modes[1]] // Dark in Semantic, the second font set in Typography
   const dark = c.modes.length > 1 && JSON.stringify(second) !== JSON.stringify(v.values[c.modes[0]]) ? val(second) : null
   const r = [v.name, { COLOR: 'C', FLOAT: 'F', STRING: 'S' }[v.type], v.scopes.join(','), first, dark]
-  if (v.description) r.push(v.description)
+  // The high-contrast modes go at the end, and only when the token changes in them
+  const high = c.modes.slice(2).map((m) => val(v.values[m]))
+  const same = high.length === 0 || (high[0] === first && high[1] === (dark ?? first))
+  if (v.description || !same) r.push(v.description ?? null)
+  if (!same) r.push(...high)
   return r
 }
 const files = new Map([['figma/variables.json', JSON.stringify(payload, null, 2) + '\n']])

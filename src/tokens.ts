@@ -79,7 +79,8 @@ export const tokens = {
     },
     "overlay": {
       "scrim": "#0f0f0e99",
-      "scrim-dark": "#000000b3"
+      "scrim-dark": "#000000b3",
+      "none": "#00000000"
     },
     "bg": {
       "page": "#fbf8f1",
@@ -94,7 +95,8 @@ export const tokens = {
       "placeholder": "#cfc9c0",
       "brand-hover": "#e6c964",
       "brand-active": "#b8932a",
-      "scrim": "#0f0f0e99"
+      "scrim": "#0f0f0e99",
+      "track": "#cfc9c0"
     },
     "fg": {
       "default": "#1a1a1a",
@@ -111,7 +113,9 @@ export const tokens = {
       "default": "#cfc9c0",
       "strong": "#615b52",
       "focus": "#715808",
-      "brand": "#8f6f14"
+      "brand": "#8f6f14",
+      "on-brand": "#00000000",
+      "on-sunken": "#00000000"
     },
     "reading": {
       "bg": "#fbf8f1",
@@ -285,6 +289,13 @@ export const tokens = {
       "blur": "44px",
       "spread": "0px",
       "color": "#0f0f0e38"
+    },
+    "none": {
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "0px",
+      "spread": "0px",
+      "color": "#00000000"
     },
     "glow": {
       "offsetX": "0px",
@@ -767,13 +778,15 @@ export const tokens = {
       "bg": "#d4af37",
       "bg-hover": "#e6c964",
       "fg": "#1a1a1a",
-      "bg-active": "#b8932a"
+      "bg-active": "#b8932a",
+      "edge": "#00000000"
     },
     "soft": {
       "bg": "#ece4d2",
       "fg": "#1a1a1a",
       "bg-hover": "#e6e2dc",
-      "bg-active": "#cfc9c0"
+      "bg-active": "#cfc9c0",
+      "edge": "#00000000"
     },
     "outline": {
       "border": "#615b52",

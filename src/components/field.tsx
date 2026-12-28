@@ -51,8 +51,8 @@ export function Field({ label, hint, error, required, optional, children, classN
       <div className={cx('flex flex-col gap-(--kafka-field-gap)', className)}>
         <label id={`${uid}-label`} htmlFor={id} className="kafka-type-field-label-type text-(--kafka-field-label)">
           {label}
-          {required && <span className="font-normal text-(--kafka-field-required)"> ({labels.required})</span>}
-          {optional && !required && <span className="font-normal text-(--kafka-field-required)"> ({labels.optional})</span>}
+          {required && <span className="font-regular text-(--kafka-field-required)"> ({labels.required})</span>}
+          {optional && !required && <span className="font-regular text-(--kafka-field-required)"> ({labels.optional})</span>}
         </label>
         {children}
         {hint && <p id={hintId} className="kafka-type-field-hint-type text-(--kafka-field-hint)">{hint}</p>}

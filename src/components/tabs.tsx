@@ -59,7 +59,7 @@ export function Tabs({ items, value, defaultValue, onValueChange, label, classNa
               className={cx(
                 focus,
                 'kafka-type-tabs-tab-type -mb-px min-h-(--kafka-tabs-tab-min-height) shrink-0 cursor-pointer rounded-t-(--kafka-tabs-radius) border-b-(length:--kafka-tabs-indicator-width) px-(--kafka-tabs-tab-padding-x) whitespace-nowrap hover:bg-(--kafka-tabs-tab-hover-bg) hover:text-(--kafka-tabs-tab-fg-hover) disabled:cursor-not-allowed disabled:opacity-(--kafka-tabs-disabled-opacity)',
-                selected ? 'border-(--kafka-tabs-indicator) font-bold text-(--kafka-tabs-tab-fg-selected)' : 'border-transparent text-(--kafka-tabs-tab-fg)',
+                selected ? 'kafka-chosen border-(--kafka-tabs-indicator) font-bold text-(--kafka-tabs-tab-fg-selected)' : 'border-transparent text-(--kafka-tabs-tab-fg)',
               )}
             >
               {t.label}

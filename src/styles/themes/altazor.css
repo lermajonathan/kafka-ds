@@ -77,3 +77,31 @@
 :root[data-theme='dark'] [data-kafka-theme='altazor'], :root[data-theme='dark'][data-kafka-theme='altazor'] {
   --kafka-color-bg-sunken: var(--kafka-color-ink-950);
 }
+
+/* high contrast: same rules as the base tokens */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast='normal']) [data-kafka-theme='altazor'], :root:not([data-contrast='normal'])[data-kafka-theme='altazor'] {
+    --kafka-color-bg-sunken: var(--kafka-color-paper-100);
+  }
+}
+:root[data-contrast='more'] [data-kafka-theme='altazor'], :root[data-contrast='more'][data-kafka-theme='altazor'] {
+  --kafka-color-bg-sunken: var(--kafka-color-paper-100);
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-contrast='normal']):not([data-theme='light']) [data-kafka-theme='altazor'], :root:not([data-contrast='normal']):not([data-theme='light'])[data-kafka-theme='altazor'] {
+    --kafka-color-bg-sunken: var(--kafka-color-ink-900);
+  }
+}
+@media (prefers-contrast: more) {
+  :root[data-theme='dark']:not([data-contrast='normal']) [data-kafka-theme='altazor'], :root[data-theme='dark']:not([data-contrast='normal'])[data-kafka-theme='altazor'] {
+    --kafka-color-bg-sunken: var(--kafka-color-ink-900);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='more']:not([data-theme='light']) [data-kafka-theme='altazor'], :root[data-contrast='more']:not([data-theme='light'])[data-kafka-theme='altazor'] {
+    --kafka-color-bg-sunken: var(--kafka-color-ink-900);
+  }
+}
+:root[data-contrast='more'][data-theme='dark'] [data-kafka-theme='altazor'], :root[data-contrast='more'][data-theme='dark'][data-kafka-theme='altazor'] {
+  --kafka-color-bg-sunken: var(--kafka-color-ink-900);
+}

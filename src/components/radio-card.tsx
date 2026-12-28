@@ -40,7 +40,7 @@ export function RadioCard({ label, description, Icon, badge, className, ...rest 
         {badge && <Badge tone="brand" Icon={null}>{badge}</Badge>}
         <span className="relative inline-grid size-(--kafka-radio-size) place-items-center">
           <span aria-hidden="true" className={cx(peerFocus, 'pointer-events-none absolute -inset-px rounded-(--kafka-radio-radius) border-(length:--kafka-radio-border-width) border-(--kafka-radio-border) bg-(--kafka-radio-bg) peer-checked:border-(--kafka-radio-checked-bg) peer-checked:bg-(--kafka-radio-checked-bg)')} />
-          <span aria-hidden="true" className="pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) peer-checked:block" />
+          <span aria-hidden="true" className="kafka-drawn pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) peer-checked:block" />
         </span>
       </span>
     </label>
@@ -81,7 +81,7 @@ export function RadioCardGroup<T extends string = string>({ label, options, valu
     <fieldset className={cx('m-0 flex min-w-0 flex-col gap-(--kafka-radio-card-group-gap) border-0 p-0', className)} aria-describedby={describedBy}>
       <legend className="kafka-type-field-label-type mb-(--kafka-radio-card-group-gap) text-(--kafka-field-label)">
         {label}
-        {required && <span className="font-normal text-(--kafka-field-required)"> ({labels.required})</span>}
+        {required && <span className="font-regular text-(--kafka-field-required)"> ({labels.required})</span>}
       </legend>
       {options.map((o) => (
         <RadioCard

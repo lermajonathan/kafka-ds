@@ -123,6 +123,12 @@ export interface Labels {
   themeSystem: string
   themeLight: string
   themeDark: string
+  /** Contrast group of the reading settings. */
+  contrast: string
+  contrastSystem: string
+  contrastNormal: string
+  contrastMore: string
+  contrastHint: string
 }
 
 export const labelsEn: Labels = {
@@ -213,6 +219,11 @@ export const labelsEn: Labels = {
   themeSystem: 'System',
   themeLight: 'Light',
   themeDark: 'Dark',
+  contrast: 'Contrast',
+  contrastSystem: 'Automatic',
+  contrastNormal: 'Normal',
+  contrastMore: 'High',
+  contrastHint: 'Automatic follows what your device asks for.',
 }
 
 export const labelsEs: Labels = {
@@ -303,6 +314,11 @@ export const labelsEs: Labels = {
   themeSystem: 'Sistema',
   themeLight: 'Claro',
   themeDark: 'Oscuro',
+  contrast: 'Contraste',
+  contrastSystem: 'Automático',
+  contrastNormal: 'Normal',
+  contrastMore: 'Alto',
+  contrastHint: 'Automático sigue lo que pide tu equipo.',
 }
 
 const LabelsContext = createContext<Labels>(labelsEn)

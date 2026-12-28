@@ -6,6 +6,8 @@ import { cx, focus } from './shared'
 
 export type ReadingWidth = 'narrow' | 'medium' | 'wide'
 export type ReadingFont = 'serif' | 'sans'
+/** `system` follows what the reader's device asks for; `more` and `normal` override it. */
+export type ReadingContrast = 'system' | 'normal' | 'more'
 export type ReadingTheme = 'system' | 'light' | 'dark'
 
 export interface ReadingPreferences {
@@ -14,6 +16,8 @@ export interface ReadingPreferences {
   width: ReadingWidth
   font: ReadingFont
   theme: ReadingTheme
+  /** Without it the panel reads it as `system`. */
+  contrast?: ReadingContrast
 }
 
 export const defaultReadingPreferences: ReadingPreferences = { size: 2, width: 'medium', font: 'serif', theme: 'system' }
@@ -23,7 +27,7 @@ const SCALES = [0.875, 1, 1.125, 1.25, 1.5] as const
 export const READING_SIZE_STEPS = SCALES.length
 
 /** CSS variables that `Prose` reads. Put the result on the element that wraps the text: `<Prose style={readingStyle(prefs)} />`.
- *  The theme is not included: apply it with `document.documentElement.dataset.theme` (or your own toggle), because it changes the whole page. */
+ *  Theme and contrast are not included, because they change the whole page: apply them with `data-theme` and `data-contrast` on `<html>`, or with `ThemeProvider`. */
 export function readingStyle(p: ReadingPreferences): CSSProperties {
   const measure = { narrow: 'var(--kafka-measure-min)', medium: 'var(--kafka-measure-reading)', wide: 'var(--kafka-measure-max)' }[p.width]
   // "serif": a font set whose text is a sans names its serif in --kafka-reading-serif-family. Without one the variable is
@@ -37,16 +41,20 @@ export interface ReadingSettingsProps extends Omit<HTMLAttributes<HTMLElement>, 
   onChange: (next: ReadingPreferences) => void
   /** Hide the theme group when the page already has its own toggle. */
   showTheme?: boolean
+  /** Show the contrast group: automatic, normal or high. Only when the page applies the choice with `data-contrast`. */
+  showContrast?: boolean
 }
 
 const optionClass =
-  'kafka-type-reading-settings-option-type inline-flex min-h-(--kafka-reading-settings-option-min-height) cursor-pointer items-center justify-center rounded-(--kafka-reading-settings-option-radius) border-(length:--kafka-border-width-medium) border-(--kafka-reading-settings-option-border) bg-(--kafka-reading-settings-option-bg) px-(--kafka-reading-settings-option-padding-x) text-(--kafka-reading-settings-option-fg) hover:bg-(--kafka-reading-settings-option-hover-bg) peer-checked:border-(--kafka-reading-settings-option-selected-bg) peer-checked:bg-(--kafka-reading-settings-option-selected-bg) peer-checked:text-(--kafka-reading-settings-option-selected-fg) peer-focus-visible:outline-(length:--kafka-focus-width) peer-focus-visible:outline-offset-(--kafka-focus-offset) peer-focus-visible:outline-(--kafka-color-border-focus)'
+  'kafka-chosen-if-checked kafka-type-reading-settings-option-type inline-flex min-h-(--kafka-reading-settings-option-min-height) cursor-pointer items-center justify-center rounded-(--kafka-reading-settings-option-radius) border-(length:--kafka-border-width-medium) border-(--kafka-reading-settings-option-border) bg-(--kafka-reading-settings-option-bg) px-(--kafka-reading-settings-option-padding-x) text-(--kafka-reading-settings-option-fg) hover:bg-(--kafka-reading-settings-option-hover-bg) peer-checked:border-(--kafka-reading-settings-option-selected-bg) peer-checked:bg-(--kafka-reading-settings-option-selected-bg) peer-checked:text-(--kafka-reading-settings-option-selected-fg) peer-focus-visible:outline-(length:--kafka-focus-width) peer-focus-visible:outline-offset-(--kafka-focus-offset) peer-focus-visible:outline-(--kafka-color-border-focus)'
 
-function Group({ legend, children }: { legend: string; children: ReactNode }) {
+function Group({ legend, hint, children }: { legend: string; hint?: string; children: ReactNode }) {
+  const hintId = useId()
   return (
-    <fieldset className="m-0 min-w-0 border-0 p-0">
+    <fieldset aria-describedby={hint ? hintId : undefined} className="m-0 min-w-0 border-0 p-0">
       <legend className="kafka-type-reading-settings-legend-type mb-(--kafka-reading-settings-group-gap) text-(--kafka-reading-settings-legend)">{legend}</legend>
       <div className="flex flex-wrap gap-(--kafka-reading-settings-group-gap)">{children}</div>
+      {hint && <p id={hintId} className="kafka-type-field-hint-type mt-(--kafka-reading-settings-group-gap) text-(--kafka-field-hint)">{hint}</p>}
     </fieldset>
   )
 }
@@ -60,8 +68,8 @@ function Choice<T extends string>({ name, value, current, label, onPick }: { nam
   )
 }
 
-/** The reader's controls: text size, line width, typeface and theme. It only holds and reports choices; `readingStyle` turns them into the CSS `Prose` reads. */
-export function ReadingSettings({ value, onChange, showTheme = true, className, ...rest }: ReadingSettingsProps) {
+/** The reader's controls: text size, line width, typeface, theme and, with `showContrast`, contrast. It only holds and reports choices; `readingStyle` turns them into the CSS `Prose` reads. */
+export function ReadingSettings({ value, onChange, showTheme = true, showContrast = false, className, ...rest }: ReadingSettingsProps) {
   const labels = useLabels()
   const uid = useId()
   const set = <K extends keyof ReadingPreferences>(k: K, v: ReadingPreferences[K]) => onChange({ ...value, [k]: v })
@@ -102,6 +110,13 @@ export function ReadingSettings({ value, onChange, showTheme = true, className, 
         <Group legend={labels.theme}>
           {([['system', labels.themeSystem], ['light', labels.themeLight], ['dark', labels.themeDark]] as const).map(([t, l]) => (
             <Choice key={t} name={`${uid}-theme`} value={t} current={value.theme} label={l} onPick={(v) => set('theme', v)} />
+          ))}
+        </Group>
+      )}
+      {showContrast && (
+        <Group legend={labels.contrast} hint={labels.contrastHint}>
+          {([['system', labels.contrastSystem], ['normal', labels.contrastNormal], ['more', labels.contrastMore]] as const).map(([c, l]) => (
+            <Choice key={c} name={`${uid}-contrast`} value={c} current={value.contrast ?? 'system'} label={l} onPick={(v) => set('contrast', v)} />
           ))}
         </Group>
       )}

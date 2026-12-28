@@ -12,10 +12,10 @@ const SIZE: Record<AvatarSize, string> = {
   lg: 'size-(--kafka-avatar-size-lg) kafka-type-avatar-type-lg',
 }
 const STATUS: Record<AvatarStatus, string> = {
-  online: 'bg-(--kafka-avatar-status-online)',
-  away: 'bg-(--kafka-avatar-status-away)',
-  busy: 'bg-(--kafka-avatar-status-busy)',
-  offline: 'bg-(--kafka-avatar-status-offline)',
+  online: 'kafka-drawn-own bg-(--kafka-avatar-status-online)',
+  away: 'kafka-drawn-own bg-(--kafka-avatar-status-away)',
+  busy: 'kafka-drawn-own bg-(--kafka-avatar-status-busy)',
+  offline: 'kafka-drawn-own bg-(--kafka-avatar-status-offline)',
 }
 const STATUS_LABEL: Record<AvatarStatus, keyof Labels> = { online: 'statusOnline', away: 'statusAway', busy: 'statusBusy', offline: 'statusOffline' }
 

@@ -6,7 +6,9 @@
         "$value": "{color.paper.50}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.900}"
+            "dark": "{color.ink.900}",
+            "high-contrast": "{color.paper.0}",
+            "high-contrast-dark": "{color.ink.950}"
           }
         }
       },
@@ -14,7 +16,9 @@
         "$value": "{color.paper.0}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.800}"
+            "dark": "{color.ink.800}",
+            "high-contrast": "{color.paper.0}",
+            "high-contrast-dark": "{color.ink.950}"
           }
         }
       },
@@ -22,7 +26,9 @@
         "$value": "{color.paper.200}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.950}"
+            "dark": "{color.ink.950}",
+            "high-contrast": "{color.paper.100}",
+            "high-contrast-dark": "{color.ink.900}"
           }
         }
       },
@@ -30,7 +36,9 @@
         "$value": "{color.ink.900}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.paper.50}"
+            "dark": "{color.paper.50}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.paper.0}"
           }
         }
       },
@@ -43,7 +51,9 @@
         "$description": "Hover de superficies: filas de menú, chips, tarjetas interactivas.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.700}"
+            "dark": "{color.ink.700}",
+            "high-contrast": "{color.paper.200}",
+            "high-contrast-dark": "{color.ink.800}"
           }
         }
       },
@@ -52,7 +62,9 @@
         "$description": "Pulsado de superficies.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.600}"
+            "dark": "{color.ink.600}",
+            "high-contrast": "{color.ink.200}",
+            "high-contrast-dark": "{color.ink.700}"
           }
         }
       },
@@ -61,7 +73,9 @@
         "$description": "Hover de controles sobre bg.sunken (botón suave).",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.700}"
+            "dark": "{color.ink.700}",
+            "high-contrast": "{color.paper.200}",
+            "high-contrast-dark": "{color.ink.700}"
           }
         }
       },
@@ -70,7 +84,9 @@
         "$description": "Pulsado de controles sobre bg.sunken.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.600}"
+            "dark": "{color.ink.600}",
+            "high-contrast": "{color.ink.200}",
+            "high-contrast-dark": "{color.ink.600}"
           }
         }
       },
@@ -84,7 +100,13 @@
       },
       "brand-active": {
         "$value": "{color.gold.500}",
-        "$description": "Pulsado del oro. El texto sigue siendo fg.on-brand."
+        "$description": "Pulsado del oro. El texto sigue siendo fg.on-brand.",
+        "$extensions": {
+          "kafka.modes": {
+            "high-contrast": "{color.gold.100}",
+            "high-contrast-dark": "{color.gold.100}"
+          }
+        }
       },
       "scrim": {
         "$value": "{color.overlay.scrim}",
@@ -94,6 +116,17 @@
           }
         },
         "$description": "Velo de modales y cajones."
+      },
+      "track": {
+        "$value": "{color.ink.200}",
+        "$description": "Riel de una barra de progreso o de un indicador de carga: se ve detrás de lo que avanza, sin competir.",
+        "$extensions": {
+          "kafka.modes": {
+            "dark": "{color.ink.600}",
+            "high-contrast": "{color.paper.200}",
+            "high-contrast-dark": "{color.ink.700}"
+          }
+        }
       }
     },
     "fg": {
@@ -102,7 +135,9 @@
         "$value": "{color.ink.900}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.paper.50}"
+            "dark": "{color.paper.50}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.paper.0}"
           }
         }
       },
@@ -110,7 +145,9 @@
         "$value": "{color.ink.700}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.100}"
+            "dark": "{color.ink.100}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.paper.0}"
           }
         }
       },
@@ -118,46 +155,62 @@
         "$value": "{color.ink.600}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.200}"
+            "dark": "{color.ink.200}",
+            "high-contrast": "{color.ink.800}",
+            "high-contrast-dark": "{color.ink.100}"
           }
         }
       },
       "brand": {
         "$value": "{color.gold.800}",
+        "$description": "Gold text. Dark step on paper; the brand gold itself only on ink.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.gold.400}"
+            "dark": "{color.gold.400}",
+            "high-contrast": "{color.gold.800}",
+            "high-contrast-dark": "{color.gold.300}"
           }
-        },
-        "$description": "Gold text. Dark step on paper; the brand gold itself only on ink."
+        }
       },
       "link": {
         "$value": "{color.gold.800}",
+        "$description": "Always underlined; colour alone never marks a link.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.gold.300}"
+            "dark": "{color.gold.300}",
+            "high-contrast": "{color.gold.800}",
+            "high-contrast-dark": "{color.gold.300}"
           }
-        },
-        "$description": "Always underlined; colour alone never marks a link."
+        }
       },
       "inverse": {
         "$value": "{color.paper.50}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.900}"
+            "dark": "{color.ink.900}",
+            "high-contrast": "{color.paper.0}",
+            "high-contrast-dark": "{color.ink.950}"
           }
         }
       },
       "on-brand": {
         "$value": "{color.ink.900}",
-        "$description": "Texto sobre bg.brand. No cambia con el modo porque el oro tampoco."
+        "$description": "Texto sobre bg.brand. No cambia con el modo porque el oro tampoco.",
+        "$extensions": {
+          "kafka.modes": {
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.ink.950}"
+          }
+        }
       },
       "link-hover": {
         "$value": "{color.ink.900}",
         "$description": "Hover de enlace: más oscuro y con subrayado más grueso.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.gold.100}"
+            "dark": "{color.gold.100}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.gold.100}"
           }
         }
       },
@@ -166,7 +219,9 @@
         "$description": "Enlace visitado. Siempre subrayado: el color solo no distingue.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.200}"
+            "dark": "{color.ink.200}",
+            "high-contrast": "{color.ink.800}",
+            "high-contrast-dark": "{color.ink.100}"
           }
         }
       }
@@ -177,35 +232,63 @@
         "$value": "{color.ink.200}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.600}"
+            "dark": "{color.ink.600}",
+            "high-contrast": "{color.ink.600}",
+            "high-contrast-dark": "{color.ink.200}"
           }
         }
       },
       "strong": {
         "$value": "{color.ink.500}",
+        "$description": "Borde de controles que lo necesitan para identificarse (botón de contorno, campos). 3:1 o más.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.ink.300}"
+            "dark": "{color.ink.300}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.paper.0}"
           }
-        },
-        "$description": "Borde de controles que lo necesitan para identificarse (botón de contorno, campos). 3:1 o más."
+        }
       },
       "focus": {
         "$value": "{color.gold.700}",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.gold.400}"
+            "dark": "{color.gold.400}",
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.gold.300}"
           }
         }
       },
       "brand": {
         "$value": "{color.gold.600}",
+        "$description": "Borde dorado de tarjetas destacadas y de noticias. 3:1 o más contra el fondo.",
         "$extensions": {
           "kafka.modes": {
-            "dark": "{color.gold.400}"
+            "dark": "{color.gold.400}",
+            "high-contrast": "{color.gold.800}",
+            "high-contrast-dark": "{color.gold.300}"
           }
-        },
-        "$description": "Borde dorado de tarjetas destacadas y de noticias. 3:1 o más contra el fondo."
+        }
+      },
+      "on-brand": {
+        "$value": "{color.overlay.none}",
+        "$description": "Filo de un relleno de oro. Solo se ve en alto contraste, donde el oro solo no se separa del papel.",
+        "$extensions": {
+          "kafka.modes": {
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.overlay.none}"
+          }
+        }
+      },
+      "on-sunken": {
+        "$value": "{color.overlay.none}",
+        "$description": "Filo de un relleno hundido, como el botón suave. Solo se ve en alto contraste.",
+        "$extensions": {
+          "kafka.modes": {
+            "high-contrast": "{color.ink.950}",
+            "high-contrast-dark": "{color.paper.0}"
+          }
+        }
       }
     },
     "reading": {
@@ -305,7 +388,9 @@
           "$value": "{color.red.700}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.red.300}"
+              "dark": "{color.red.300}",
+              "high-contrast": "{color.red.800}",
+              "high-contrast-dark": "{color.red.100}"
             }
           }
         },
@@ -321,7 +406,9 @@
           "$value": "{color.red.600}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.red.400}"
+              "dark": "{color.red.400}",
+              "high-contrast": "{color.red.700}",
+              "high-contrast-dark": "{color.red.300}"
             }
           }
         }
@@ -331,7 +418,9 @@
           "$value": "{color.green.700}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.green.300}"
+              "dark": "{color.green.300}",
+              "high-contrast": "{color.green.800}",
+              "high-contrast-dark": "{color.green.100}"
             }
           }
         },
@@ -347,7 +436,9 @@
           "$value": "{color.green.600}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.green.400}"
+              "dark": "{color.green.400}",
+              "high-contrast": "{color.green.700}",
+              "high-contrast-dark": "{color.green.300}"
             }
           }
         }
@@ -357,7 +448,9 @@
           "$value": "{color.amber.700}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.amber.300}"
+              "dark": "{color.amber.300}",
+              "high-contrast": "{color.amber.800}",
+              "high-contrast-dark": "{color.amber.100}"
             }
           }
         },
@@ -373,7 +466,9 @@
           "$value": "{color.amber.600}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.amber.400}"
+              "dark": "{color.amber.400}",
+              "high-contrast": "{color.amber.700}",
+              "high-contrast-dark": "{color.amber.300}"
             }
           }
         }
@@ -383,7 +478,9 @@
           "$value": "{color.blue.700}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.blue.300}"
+              "dark": "{color.blue.300}",
+              "high-contrast": "{color.blue.800}",
+              "high-contrast-dark": "{color.blue.100}"
             }
           }
         },
@@ -399,7 +496,9 @@
           "$value": "{color.blue.600}",
           "$extensions": {
             "kafka.modes": {
-              "dark": "{color.blue.400}"
+              "dark": "{color.blue.400}",
+              "high-contrast": "{color.blue.700}",
+              "high-contrast-dark": "{color.blue.300}"
             }
           }
         }
@@ -461,14 +560,32 @@
   "elevation": {
     "$type": "shadow",
     "card": {
-      "$value": "{shadow.md}"
+      "$value": "{shadow.md}",
+      "$extensions": {
+        "kafka.modes": {
+          "high-contrast": "{shadow.none}",
+          "high-contrast-dark": "{shadow.none}"
+        }
+      }
     },
     "floating": {
       "$value": "{shadow.lg}",
-      "$description": "Elementos que flotan sobre la página, como la caja de noticias."
+      "$description": "Elementos que flotan sobre la página, como la caja de noticias.",
+      "$extensions": {
+        "kafka.modes": {
+          "high-contrast": "{shadow.none}",
+          "high-contrast-dark": "{shadow.none}"
+        }
+      }
     },
     "glow": {
-      "$value": "{shadow.glow}"
+      "$value": "{shadow.glow}",
+      "$extensions": {
+        "kafka.modes": {
+          "high-contrast": "{shadow.none}",
+          "high-contrast-dark": "{shadow.none}"
+        }
+      }
     }
   },
   "focus": {

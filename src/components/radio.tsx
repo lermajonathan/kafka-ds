@@ -19,7 +19,7 @@ export function Radio({ label, description, className, ...rest }: RadioProps) {
           aria-hidden="true"
           className={cx(peerFocus, 'pointer-events-none absolute inset-0 rounded-(--kafka-radio-radius) border-(length:--kafka-radio-border-width) border-(--kafka-radio-border) bg-(--kafka-radio-bg) peer-hover:bg-(--kafka-radio-hover-bg) peer-checked:border-(--kafka-radio-checked-bg) peer-checked:bg-(--kafka-radio-checked-bg) peer-aria-invalid:border-(--kafka-radio-invalid-border)')}
         />
-        <span aria-hidden="true" className="pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) peer-checked:block" />
+        <span aria-hidden="true" className="kafka-drawn pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) peer-checked:block" />
       </span>
       <span className="flex flex-col">
         <span className="kafka-type-radio-label-type text-(--kafka-radio-label)">{label}</span>
@@ -62,7 +62,7 @@ export function RadioGroup<T extends string = string>({ label, options, value, d
     <fieldset className={cx('m-0 flex min-w-0 flex-col border-0 p-0', className)} aria-describedby={describedBy}>
       <legend className="kafka-type-field-label-type mb-(--kafka-radio-group-gap) text-(--kafka-field-label)">
         {label}
-        {required && <span className="font-normal text-(--kafka-field-required)"> ({labels.required})</span>}
+        {required && <span className="font-regular text-(--kafka-field-required)"> ({labels.required})</span>}
       </legend>
       {options.map((o) => (
         <Radio

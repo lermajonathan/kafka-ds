@@ -21,7 +21,7 @@ export function Chip({ selected = false, Icon, className, children, type = 'butt
         focus,
         'kafka-type-chip-type inline-flex min-h-(--kafka-chip-min-height) cursor-pointer items-center gap-(--kafka-badge-gap) rounded-(--kafka-chip-radius) border-(length:--kafka-border-width-hairline) px-(--kafka-chip-padding-x) py-(--kafka-chip-padding-y) disabled:cursor-not-allowed disabled:opacity-(--kafka-button-disabled-opacity)',
         selected
-          ? 'border-(--kafka-chip-selected-bg) bg-(--kafka-chip-selected-bg) text-(--kafka-chip-selected-fg)'
+          ? 'kafka-chosen border-(--kafka-chip-selected-bg) bg-(--kafka-chip-selected-bg) text-(--kafka-chip-selected-fg)'
           : 'border-(--kafka-chip-border) bg-(--kafka-chip-bg) text-(--kafka-chip-fg) hover:bg-(--kafka-chip-bg-hover)',
         className,
       )}

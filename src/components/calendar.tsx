@@ -85,7 +85,7 @@ export function CalendarBase({ initial, state, onChoose, footer, min, max, local
       </div>
       <table ref={grid} role="grid" aria-labelledby={`${uid}-title`} onKeyDown={onKey} className="border-collapse">
         <thead>
-          <tr>{weekdays.map((w) => <th key={w.long} scope="col" abbr={w.long} className="kafka-type-calendar-weekday-type size-(--kafka-calendar-cell-size) font-normal text-(--kafka-calendar-weekday) capitalize">{w.short}</th>)}</tr>
+          <tr>{weekdays.map((w) => <th key={w.long} scope="col" abbr={w.long} className="kafka-type-calendar-weekday-type size-(--kafka-calendar-cell-size) font-regular text-(--kafka-calendar-weekday) capitalize">{w.short}</th>)}</tr>
         </thead>
         <tbody>
           {weeks.map((w, i) => (
@@ -107,11 +107,11 @@ export function CalendarBase({ initial, state, onChoose, footer, min, max, local
                       onClick={() => { go(d); choose(d) }}
                       className={cx(
                         focus,
-                        'kafka-type-calendar-weekday-type grid size-(--kafka-calendar-cell-size) cursor-pointer place-items-center rounded-(--kafka-calendar-cell-radius) text-base tabular-nums disabled:cursor-not-allowed disabled:opacity-(--kafka-calendar-disabled-opacity)',
+                        'kafka-type-calendar-weekday-type grid size-(--kafka-calendar-cell-size) cursor-pointer place-items-center rounded-(--kafka-calendar-cell-radius) tabular-nums disabled:cursor-not-allowed disabled:opacity-(--kafka-calendar-disabled-opacity)',
                         st.edge
-                          ? 'bg-(--kafka-calendar-selected-bg) font-bold text-(--kafka-calendar-selected-fg)'
+                          ? 'kafka-chosen bg-(--kafka-calendar-selected-bg) font-bold text-(--kafka-calendar-selected-fg)'
                           : st.inRange
-                            ? 'bg-(--kafka-calendar-range-bg) text-(--kafka-calendar-range-fg) hover:bg-(--kafka-calendar-hover-bg)'
+                            ? 'kafka-chosen-range bg-(--kafka-calendar-range-bg) text-(--kafka-calendar-range-fg) hover:bg-(--kafka-calendar-hover-bg)'
                             : 'text-(--kafka-calendar-fg) hover:bg-(--kafka-calendar-hover-bg)',
                         isToday && !st.edge && !st.inRange && 'border-(length:--kafka-calendar-today-border-width) border-(--kafka-calendar-today-border)',
                       )}

@@ -8,10 +8,11 @@ export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'link' | 'vip'
 
 // Every value is a component token (tokens/components.json → button.*). Class strings are written out in full
 // so Tailwind can see them. Hover and active come from tokens too; none of them lowers the label contrast.
+// The inset edge of the filled variants is transparent except in high contrast (DDR-KF-021), and it never changes the size.
 export const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary:
-    'bg-(--kafka-button-primary-bg) text-(--kafka-button-primary-fg) hover:bg-(--kafka-button-primary-bg-hover) active:bg-(--kafka-button-primary-bg-active)',
-  soft: 'bg-(--kafka-button-soft-bg) text-(--kafka-button-soft-fg) hover:bg-(--kafka-button-soft-bg-hover) active:bg-(--kafka-button-soft-bg-active)',
+    'shadow-[inset_0_0_0_var(--kafka-border-width-medium)_var(--kafka-button-primary-edge)] bg-(--kafka-button-primary-bg) text-(--kafka-button-primary-fg) hover:bg-(--kafka-button-primary-bg-hover) active:bg-(--kafka-button-primary-bg-active)',
+  soft: 'shadow-[inset_0_0_0_var(--kafka-border-width-medium)_var(--kafka-button-soft-edge)] bg-(--kafka-button-soft-bg) text-(--kafka-button-soft-fg) hover:bg-(--kafka-button-soft-bg-hover) active:bg-(--kafka-button-soft-bg-active)',
   outline:
     'border-(length:--kafka-border-width-medium) border-(--kafka-button-outline-border) text-(--kafka-button-outline-fg) hover:bg-(--kafka-button-outline-bg-hover) active:bg-(--kafka-button-outline-bg-active)',
   /** Text only, always underlined: for a quiet action that still does something on the page (it is a button, not navigation). */

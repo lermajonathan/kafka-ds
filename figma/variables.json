@@ -671,6 +671,18 @@
           "description": "Velo en oscuro: negro al 70 %, para separar el modal de una página ya oscura."
         },
         {
+          "name": "color/overlay/none",
+          "type": "COLOR",
+          "scopes": [],
+          "syntax": "var(--kafka-color-overlay-none)",
+          "values": {
+            "Value": {
+              "value": "#00000000"
+            }
+          },
+          "description": "Nada: un filo que solo aparece en alto contraste."
+        },
+        {
           "name": "fontFamily/reading",
           "type": "STRING",
           "scopes": [],
@@ -1920,7 +1932,9 @@
       "name": "Semantic",
       "modes": [
         "Light",
-        "Dark"
+        "Dark",
+        "High contrast",
+        "High contrast dark"
       ],
       "variables": [
         {
@@ -1937,6 +1951,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/0"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/950"
             }
           }
         },
@@ -1954,6 +1974,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/800"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/0"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/950"
             }
           }
         },
@@ -1971,6 +1997,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/950"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/100"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/900"
             }
           }
         },
@@ -1988,6 +2020,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/paper/50"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
             }
           }
         },
@@ -2004,6 +2042,12 @@
               "alias": "Primitives/color/gold/400"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/400"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/400"
             }
           },
@@ -2023,6 +2067,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/700"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/200"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/800"
             }
           },
           "description": "Hover de superficies: filas de menú, chips, tarjetas interactivas."
@@ -2041,6 +2091,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/600"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/200"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/700"
             }
           },
           "description": "Pulsado de superficies."
@@ -2058,6 +2114,12 @@
               "alias": "Primitives/color/ink/100"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/700"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/200"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/700"
             }
           },
@@ -2077,6 +2139,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/600"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/200"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/600"
             }
           },
           "description": "Pulsado de controles sobre bg.sunken."
@@ -2094,6 +2162,12 @@
               "alias": "Semantic/color/border/default"
             },
             "Dark": {
+              "alias": "Semantic/color/border/default"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/border/default"
+            },
+            "High contrast dark": {
               "alias": "Semantic/color/border/default"
             }
           },
@@ -2113,6 +2187,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/300"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/300"
             }
           },
           "description": "Hover del oro. El texto sigue siendo fg.on-brand."
@@ -2131,6 +2211,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/500"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/100"
             }
           },
           "description": "Pulsado del oro. El texto sigue siendo fg.on-brand."
@@ -2149,9 +2235,39 @@
             },
             "Dark": {
               "alias": "Primitives/color/overlay/scrim-dark"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/overlay/scrim"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/overlay/scrim-dark"
             }
           },
           "description": "Velo de modales y cajones."
+        },
+        {
+          "name": "color/bg/track",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-color-bg-track)",
+          "values": {
+            "Light": {
+              "alias": "Primitives/color/ink/200"
+            },
+            "Dark": {
+              "alias": "Primitives/color/ink/600"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/200"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/700"
+            }
+          },
+          "description": "Riel de una barra de progreso o de un indicador de carga: se ve detrás de lo que avanza, sin competir."
         },
         {
           "name": "color/fg/default",
@@ -2167,6 +2283,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/paper/50"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
             }
           }
         },
@@ -2184,6 +2306,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/100"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
             }
           }
         },
@@ -2201,6 +2329,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/200"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/100"
             }
           }
         },
@@ -2218,6 +2352,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/300"
             }
           },
           "description": "Gold text. Dark step on paper; the brand gold itself only on ink."
@@ -2235,6 +2375,12 @@
               "alias": "Primitives/color/gold/800"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/800"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/300"
             }
           },
@@ -2254,6 +2400,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/0"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/950"
             }
           }
         },
@@ -2271,6 +2423,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/950"
             }
           },
           "description": "Texto sobre bg.brand. No cambia con el modo porque el oro tampoco."
@@ -2288,6 +2446,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/100"
             }
           },
@@ -2307,6 +2471,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/200"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/100"
             }
           },
           "description": "Enlace visitado. Siempre subrayado: el color solo no distingue."
@@ -2324,6 +2494,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/600"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/600"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/200"
             }
           }
         },
@@ -2340,6 +2516,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
             }
           },
           "description": "Borde de controles que lo necesitan para identificarse (botón de contorno, campos). 3:1 o más."
@@ -2357,6 +2539,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/300"
             }
           }
         },
@@ -2373,9 +2561,62 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/300"
             }
           },
           "description": "Borde dorado de tarjetas destacadas y de noticias. 3:1 o más contra el fondo."
+        },
+        {
+          "name": "color/border/on-brand",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-color-border-on-brand)",
+          "values": {
+            "Light": {
+              "alias": "Primitives/color/overlay/none"
+            },
+            "Dark": {
+              "alias": "Primitives/color/overlay/none"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/overlay/none"
+            }
+          },
+          "description": "Filo de un relleno de oro. Solo se ve en alto contraste, donde el oro solo no se separa del papel."
+        },
+        {
+          "name": "color/border/on-sunken",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-color-border-on-sunken)",
+          "values": {
+            "Light": {
+              "alias": "Primitives/color/overlay/none"
+            },
+            "Dark": {
+              "alias": "Primitives/color/overlay/none"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/950"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
+            }
+          },
+          "description": "Filo de un relleno hundido, como el botón suave. Solo se ve en alto contraste."
         },
         {
           "name": "color/reading/bg",
@@ -2390,6 +2631,12 @@
               "alias": "Semantic/color/bg/page"
             },
             "Dark": {
+              "alias": "Semantic/color/bg/page"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/bg/page"
+            },
+            "High contrast dark": {
               "alias": "Semantic/color/bg/page"
             }
           }
@@ -2408,6 +2655,12 @@
             },
             "Dark": {
               "alias": "Semantic/color/fg/default"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/fg/default"
+            },
+            "High contrast dark": {
+              "alias": "Semantic/color/fg/default"
             }
           }
         },
@@ -2424,6 +2677,12 @@
               "alias": "Semantic/color/fg/soft"
             },
             "Dark": {
+              "alias": "Semantic/color/fg/soft"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/fg/soft"
+            },
+            "High contrast dark": {
               "alias": "Semantic/color/fg/soft"
             }
           }
@@ -2442,6 +2701,12 @@
             },
             "Dark": {
               "alias": "Semantic/color/border/default"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/border/default"
+            },
+            "High contrast dark": {
+              "alias": "Semantic/color/border/default"
             }
           }
         },
@@ -2458,6 +2723,12 @@
               "alias": "Semantic/color/border/brand"
             },
             "Dark": {
+              "alias": "Semantic/color/border/brand"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/border/brand"
+            },
+            "High contrast dark": {
               "alias": "Semantic/color/border/brand"
             }
           },
@@ -2476,6 +2747,12 @@
             },
             "Dark": {
               "alias": "Semantic/color/border/brand"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/border/brand"
+            },
+            "High contrast dark": {
+              "alias": "Semantic/color/border/brand"
             }
           }
         },
@@ -2491,6 +2768,12 @@
               "alias": "Semantic/color/border/default"
             },
             "Dark": {
+              "alias": "Semantic/color/border/default"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/border/default"
+            },
+            "High contrast dark": {
               "alias": "Semantic/color/border/default"
             }
           }
@@ -2509,6 +2792,12 @@
             },
             "Dark": {
               "alias": "Semantic/color/fg/brand"
+            },
+            "High contrast": {
+              "alias": "Semantic/color/fg/brand"
+            },
+            "High contrast dark": {
+              "alias": "Semantic/color/fg/brand"
             }
           }
         },
@@ -2525,6 +2814,12 @@
               "alias": "Primitives/color/gold/100"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/800"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/800"
             }
           },
@@ -2544,6 +2839,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/paper/50"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/50"
             }
           }
         },
@@ -2560,6 +2861,12 @@
               "alias": "Primitives/color/gold/300"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/300"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/400"
             }
           },
@@ -2579,6 +2886,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/900"
             }
           }
         },
@@ -2595,6 +2908,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/900"
             }
           }
@@ -2613,6 +2932,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/50"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/50"
             }
           }
         },
@@ -2629,6 +2954,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/900"
             }
           }
@@ -2647,6 +2978,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/100"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/100"
             }
           }
         },
@@ -2663,6 +3000,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/900"
             }
           }
@@ -2681,6 +3024,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/ink/800"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/ink/800"
             }
           }
         },
@@ -2697,6 +3046,12 @@
               "alias": "Primitives/color/ink/700"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/700"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/700"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/700"
             }
           }
@@ -2715,6 +3070,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/red/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/red/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/red/100"
             }
           }
         },
@@ -2732,6 +3093,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/red/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/red/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/red/900"
             }
           }
         },
@@ -2748,6 +3115,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/red/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/red/700"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/red/300"
             }
           }
         },
@@ -2765,6 +3138,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/green/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/green/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/green/100"
             }
           }
         },
@@ -2782,6 +3161,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/green/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/green/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/green/900"
             }
           }
         },
@@ -2798,6 +3183,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/green/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/green/700"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/green/300"
             }
           }
         },
@@ -2815,6 +3206,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/amber/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/amber/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/amber/100"
             }
           }
         },
@@ -2832,6 +3229,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/amber/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/amber/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/amber/900"
             }
           }
         },
@@ -2848,6 +3251,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/amber/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/amber/700"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/amber/300"
             }
           }
         },
@@ -2865,6 +3274,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/blue/300"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/blue/800"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/blue/100"
             }
           }
         },
@@ -2882,6 +3297,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/blue/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/blue/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/blue/900"
             }
           }
         },
@@ -2898,6 +3319,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/blue/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/blue/700"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/blue/300"
             }
           }
         },
@@ -2914,6 +3341,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/900"
             }
           }
@@ -2932,6 +3365,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/paper/0"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/0"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/0"
             }
           }
         },
@@ -2948,6 +3387,12 @@
               "alias": "Primitives/color/gold/100"
             },
             "Dark": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/100"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/gold/100"
             }
           }
@@ -2966,6 +3411,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/paper/50"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/paper/50"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/paper/50"
             }
           }
         },
@@ -2982,6 +3433,12 @@
               "alias": "Primitives/color/ink/900"
             },
             "Dark": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/ink/900"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/ink/900"
             }
           }
@@ -3000,6 +3457,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/gold/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/gold/400"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/gold/400"
             }
           }
         },
@@ -3016,6 +3479,12 @@
               "alias": "Primitives/color/amber/400"
             },
             "Dark": {
+              "alias": "Primitives/color/amber/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/amber/400"
+            },
+            "High contrast dark": {
               "alias": "Primitives/color/amber/400"
             }
           }
@@ -3034,6 +3503,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/blue/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/blue/400"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/blue/400"
             }
           }
         },
@@ -3051,6 +3526,12 @@
             },
             "Dark": {
               "alias": "Primitives/color/green/400"
+            },
+            "High contrast": {
+              "alias": "Primitives/color/green/400"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/color/green/400"
             }
           }
         },
@@ -3066,6 +3547,12 @@
               "alias": "Primitives/radius/8"
             },
             "Dark": {
+              "alias": "Primitives/radius/8"
+            },
+            "High contrast": {
+              "alias": "Primitives/radius/8"
+            },
+            "High contrast dark": {
               "alias": "Primitives/radius/8"
             }
           },
@@ -3084,6 +3571,12 @@
             },
             "Dark": {
               "alias": "Primitives/radius/12"
+            },
+            "High contrast": {
+              "alias": "Primitives/radius/12"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/radius/12"
             }
           },
           "description": "Botones, campos y chips rectangulares."
@@ -3101,6 +3594,12 @@
             },
             "Dark": {
               "alias": "Primitives/radius/16"
+            },
+            "High contrast": {
+              "alias": "Primitives/radius/16"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/radius/16"
             }
           }
         },
@@ -3116,6 +3615,12 @@
               "alias": "Primitives/radius/20"
             },
             "Dark": {
+              "alias": "Primitives/radius/20"
+            },
+            "High contrast": {
+              "alias": "Primitives/radius/20"
+            },
+            "High contrast dark": {
               "alias": "Primitives/radius/20"
             }
           },
@@ -3134,6 +3639,12 @@
             },
             "Dark": {
               "alias": "Primitives/radius/full"
+            },
+            "High contrast": {
+              "alias": "Primitives/radius/full"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/radius/full"
             }
           }
         },
@@ -3149,6 +3660,12 @@
               "alias": "Primitives/borderWidth/thick"
             },
             "Dark": {
+              "alias": "Primitives/borderWidth/thick"
+            },
+            "High contrast": {
+              "alias": "Primitives/borderWidth/thick"
+            },
+            "High contrast dark": {
               "alias": "Primitives/borderWidth/thick"
             }
           }
@@ -3167,6 +3684,12 @@
             },
             "Dark": {
               "alias": "Primitives/space/2"
+            },
+            "High contrast": {
+              "alias": "Primitives/space/2"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/space/2"
             }
           }
         },
@@ -3183,6 +3706,12 @@
             },
             "Dark": {
               "alias": "Primitives/opacity/45"
+            },
+            "High contrast": {
+              "alias": "Primitives/opacity/45"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/opacity/45"
             }
           }
         },
@@ -3196,6 +3725,12 @@
               "alias": "Primitives/duration/fast"
             },
             "Dark": {
+              "alias": "Primitives/duration/fast"
+            },
+            "High contrast": {
+              "alias": "Primitives/duration/fast"
+            },
+            "High contrast dark": {
               "alias": "Primitives/duration/fast"
             }
           }
@@ -3211,6 +3746,12 @@
             },
             "Dark": {
               "alias": "Primitives/duration/base"
+            },
+            "High contrast": {
+              "alias": "Primitives/duration/base"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/duration/base"
             }
           }
         },
@@ -3224,6 +3765,12 @@
               "alias": "Primitives/duration/slow"
             },
             "Dark": {
+              "alias": "Primitives/duration/slow"
+            },
+            "High contrast": {
+              "alias": "Primitives/duration/slow"
+            },
+            "High contrast dark": {
               "alias": "Primitives/duration/slow"
             }
           }
@@ -3239,6 +3786,12 @@
             },
             "Dark": {
               "alias": "Primitives/duration/shine"
+            },
+            "High contrast": {
+              "alias": "Primitives/duration/shine"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/duration/shine"
             }
           }
         },
@@ -3252,6 +3805,12 @@
               "alias": "Primitives/ease/standard"
             },
             "Dark": {
+              "alias": "Primitives/ease/standard"
+            },
+            "High contrast": {
+              "alias": "Primitives/ease/standard"
+            },
+            "High contrast dark": {
               "alias": "Primitives/ease/standard"
             }
           },
@@ -3268,6 +3827,12 @@
             },
             "Dark": {
               "alias": "Primitives/zIndex/base"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/base"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/zIndex/base"
             }
           }
         },
@@ -3281,6 +3846,12 @@
               "alias": "Primitives/zIndex/sticky"
             },
             "Dark": {
+              "alias": "Primitives/zIndex/sticky"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/sticky"
+            },
+            "High contrast dark": {
               "alias": "Primitives/zIndex/sticky"
             }
           }
@@ -3296,6 +3867,12 @@
             },
             "Dark": {
               "alias": "Primitives/zIndex/dropdown"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/dropdown"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/zIndex/dropdown"
             }
           }
         },
@@ -3309,6 +3886,12 @@
               "alias": "Primitives/zIndex/overlay"
             },
             "Dark": {
+              "alias": "Primitives/zIndex/overlay"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/overlay"
+            },
+            "High contrast dark": {
               "alias": "Primitives/zIndex/overlay"
             }
           }
@@ -3324,6 +3907,12 @@
             },
             "Dark": {
               "alias": "Primitives/zIndex/modal"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/modal"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/zIndex/modal"
             }
           }
         },
@@ -3338,6 +3927,12 @@
             },
             "Dark": {
               "alias": "Primitives/zIndex/toast"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/toast"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/zIndex/toast"
             }
           }
         },
@@ -3351,6 +3946,12 @@
               "alias": "Primitives/zIndex/tooltip"
             },
             "Dark": {
+              "alias": "Primitives/zIndex/tooltip"
+            },
+            "High contrast": {
+              "alias": "Primitives/zIndex/tooltip"
+            },
+            "High contrast dark": {
               "alias": "Primitives/zIndex/tooltip"
             }
           }
@@ -3368,6 +3969,12 @@
             },
             "Dark": {
               "alias": "Primitives/size/reading"
+            },
+            "High contrast": {
+              "alias": "Primitives/size/reading"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/size/reading"
             }
           }
         },
@@ -3383,6 +3990,12 @@
               "alias": "Primitives/size/page"
             },
             "Dark": {
+              "alias": "Primitives/size/page"
+            },
+            "High contrast": {
+              "alias": "Primitives/size/page"
+            },
+            "High contrast dark": {
               "alias": "Primitives/size/page"
             }
           }
@@ -3401,6 +4014,12 @@
             },
             "Dark": {
               "alias": "Primitives/space/24"
+            },
+            "High contrast": {
+              "alias": "Primitives/space/24"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/space/24"
             }
           }
         },
@@ -3414,6 +4033,12 @@
               "alias": "Primitives/physical/bleed"
             },
             "Dark": {
+              "alias": "Primitives/physical/bleed"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/bleed"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/bleed"
             }
           }
@@ -3429,6 +4054,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/baseline"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/baseline"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/baseline"
             }
           }
         },
@@ -3442,6 +4073,12 @@
               "alias": "Primitives/physical/widows"
             },
             "Dark": {
+              "alias": "Primitives/physical/widows"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/widows"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/widows"
             }
           }
@@ -3457,6 +4094,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/orphans"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/orphans"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/orphans"
             }
           }
         },
@@ -3470,6 +4113,12 @@
               "alias": "Primitives/physical/page/a5/width"
             },
             "Dark": {
+              "alias": "Primitives/physical/page/a5/width"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a5/width"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/page/a5/width"
             }
           }
@@ -3485,6 +4134,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/page/a5/height"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a5/height"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/page/a5/height"
             }
           }
         },
@@ -3498,6 +4153,12 @@
               "alias": "Primitives/physical/margin/20"
             },
             "Dark": {
+              "alias": "Primitives/physical/margin/20"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/20"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/margin/20"
             }
           }
@@ -3513,6 +4174,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/margin/24"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/24"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/margin/24"
             }
           }
         },
@@ -3526,6 +4193,12 @@
               "alias": "Primitives/physical/margin/20"
             },
             "Dark": {
+              "alias": "Primitives/physical/margin/20"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/20"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/margin/20"
             }
           },
@@ -3542,6 +4215,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/margin/18"
             }
           }
         },
@@ -3555,6 +4234,12 @@
               "alias": "Primitives/physical/page/a4/width"
             },
             "Dark": {
+              "alias": "Primitives/physical/page/a4/width"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a4/width"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/page/a4/width"
             }
           }
@@ -3570,6 +4255,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/page/a4/height"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a4/height"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/page/a4/height"
             }
           }
         },
@@ -3583,6 +4274,12 @@
               "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/margin/18"
             }
           }
@@ -3598,6 +4295,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/margin/18"
             }
           }
         },
@@ -3611,6 +4314,12 @@
               "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/margin/18"
             }
           }
@@ -3626,6 +4335,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/margin/15"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/15"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/margin/15"
             }
           }
         },
@@ -3639,6 +4354,12 @@
               "alias": "Primitives/physical/page/a4/width"
             },
             "Dark": {
+              "alias": "Primitives/physical/page/a4/width"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a4/width"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/page/a4/width"
             }
           }
@@ -3654,6 +4375,12 @@
             },
             "Dark": {
               "alias": "Primitives/physical/page/a4/height"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/page/a4/height"
+            },
+            "High contrast dark": {
+              "alias": "Primitives/physical/page/a4/height"
             }
           }
         },
@@ -3667,6 +4394,12 @@
               "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast": {
+              "alias": "Primitives/physical/margin/18"
+            },
+            "High contrast dark": {
               "alias": "Primitives/physical/margin/18"
             }
           },
@@ -3869,6 +4602,19 @@
           }
         },
         {
+          "name": "button/primary/edge",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-button-primary-edge)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/border/on-brand"
+            }
+          }
+        },
+        {
           "name": "button/soft/bg",
           "type": "COLOR",
           "scopes": [
@@ -3921,6 +4667,19 @@
           "values": {
             "Default": {
               "alias": "Semantic/color/bg/sunken-active"
+            }
+          }
+        },
+        {
+          "name": "button/soft/edge",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-button-soft-edge)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/border/on-sunken"
             }
           }
         },
@@ -11315,7 +12074,7 @@
           "syntax": "var(--kafka-progress-track)",
           "values": {
             "Default": {
-              "alias": "Semantic/color/border/default"
+              "alias": "Semantic/color/bg/track"
             }
           }
         },
@@ -11505,7 +12264,7 @@
           "syntax": "var(--kafka-spinner-track)",
           "values": {
             "Default": {
-              "alias": "Semantic/color/border/default"
+              "alias": "Semantic/color/bg/track"
             }
           }
         },

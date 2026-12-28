@@ -63,6 +63,11 @@
       },
       "bg-active": {
         "$value": "{color.bg.brand-active}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.border.on-brand}",
+        "$description": "Filo interior; solo se ve en alto contraste."
       }
     },
     "soft": {
@@ -79,6 +84,11 @@
       },
       "bg-active": {
         "$value": "{color.bg.sunken-active}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.border.on-sunken}",
+        "$description": "Filo interior; solo se ve en alto contraste."
       }
     },
     "outline": {
@@ -2777,7 +2787,7 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.border.default}"
+      "$value": "{color.bg.track}"
     },
     "fill": {
       "brand": {
@@ -2848,7 +2858,7 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.border.default}"
+      "$value": "{color.bg.track}"
     }
   },
   "toast": {

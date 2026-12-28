@@ -11,7 +11,7 @@
  *   tokens/font-sets/*.json  ─▶ src/styles/font-sets/   type: scope [data-kafka-font-set]
  *
  * Format: W3C Design Tokens ($value / $type / $description). Aliases use {path.to.token}.
- * Dark values live in $extensions["kafka.modes"].dark. Same architecture as Pance.
+ * Other modes live in $extensions["kafka.modes"]: "dark", "high-contrast" and "high-contrast-dark" (DDR-KF-021). Same architecture as Pance.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -26,6 +26,10 @@ const write = (f, s) => {
   console.log('  ✓', f)
 }
 
+// Mode key in the token files → short name used here
+const MODES = { dark: 'dark', 'high-contrast': 'hc', 'high-contrast-dark': 'hcDark' }
+const modesOf = (node) => Object.fromEntries(Object.entries(MODES).map(([k, short]) => [short, node.$extensions?.['kafka.modes']?.[k]]))
+
 const TIERS = ['primitives', 'semantic', 'components']
 const tokens = new Map()
 function walk(node, path, inheritedType, tier) {
@@ -33,7 +37,7 @@ function walk(node, path, inheritedType, tier) {
   if ('$value' in node) {
     const key = path.join('.')
     if (tokens.has(key)) throw new Error(`Duplicate token "${key}" (${tokens.get(key).tier} and ${tier})`)
-    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, dark: node.$extensions?.['kafka.modes']?.dark, deprecated: node.$extensions?.['kafka.deprecated'] })
+    tokens.set(key, { path, value: node.$value, type, tier, description: node.$description, ...modesOf(node), deprecated: node.$extensions?.['kafka.deprecated'] })
     return
   }
   for (const [k, v] of Object.entries(node)) {
@@ -70,10 +74,12 @@ const finalType = (tok) => {
   return m ? finalType(target(m[1], tok.path.join('.'))) : tok.type
 }
 for (const [key, tok] of tokens) if (tok.deprecated) console.warn(`  ⚠ ${key} is deprecated: ${tok.deprecated}`)
-// Fail early on any dangling alias, including dark ones
+// Fail early on any dangling alias, in every mode
 for (const [key, tok] of tokens) {
   resolveValue(tok.value, key)
-  if (tok.dark !== undefined) resolveValue(tok.dark, key)
+  for (const short of Object.values(MODES)) if (tok[short] !== undefined) resolveValue(tok[short], key)
+  // The light high-contrast rule also matches a dark page, so a token that changes in one must say what it is in the other.
+  if ((tok.hc === undefined) !== (tok.hcDark === undefined)) throw new Error(`"${key}" needs both "high-contrast" and "high-contrast-dark"`)
 }
 
 const cssRef = (v) => (typeof v === 'string' ? v.replace(REF_G, (_, r) => `var(${cssName(r)})`) : v)
@@ -116,6 +122,22 @@ for (const tier of TIERS) {
 const darkToks = [...tokens.values()].filter((t) => t.dark !== undefined)
 const darkBlock = darkToks.map((t) => `  ${cssName(t.path)}: ${cssRef(t.dark)};`).join('\n')
 css += `\n/* ── dark: follows the system unless data-theme="light"; force with data-theme="dark" ── */\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme='light']) {\n${darkBlock.replace(/^/gm, '  ')}\n  }\n}\n:root[data-theme='dark'] {\n${darkBlock}\n}\n`
+
+// High contrast (DDR-KF-021): data-contrast="more" forces it, data-contrast="normal" turns it off, and with neither the page
+// follows the reader's system. The light values go first and match every page; the dark ones win over them by specificity.
+const CONTRAST = {
+  light: [['(prefers-contrast: more)', ":root:not([data-contrast='normal'])"], [null, ":root[data-contrast='more']"]],
+  dark: [
+    ['(prefers-contrast: more) and (prefers-color-scheme: dark)', ":root:not([data-contrast='normal']):not([data-theme='light'])"],
+    ['(prefers-contrast: more)', ":root[data-theme='dark']:not([data-contrast='normal'])"],
+    ['(prefers-color-scheme: dark)', ":root[data-contrast='more']:not([data-theme='light'])"],
+    [null, ":root[data-contrast='more'][data-theme='dark']"],
+  ],
+}
+const contrastRules = (light, dark, scoped = (s) => s) =>
+  [[CONTRAST.light, light], [CONTRAST.dark, dark]].flatMap(([rules, body]) => (body ? rules.map(([media, sel]) => (media ? `@media ${media} {\n  ${scoped(sel)} {\n${body.replace(/^/gm, '  ')}\n  }\n}\n` : `${scoped(sel)} {\n${body}\n}\n`)) : [])).join('')
+const contrastBlock = (short) => [...tokens.values()].filter((t) => t[short] !== undefined).map((t) => `  ${cssName(t.path)}: ${cssRef(t[short])};`).join('\n')
+css += `\n/* ── high contrast: follows the system unless data-contrast="normal"; force with data-contrast="more" ── */\n${contrastRules(contrastBlock('hc'), contrastBlock('hcDark'))}`
 write('src/styles/tokens.css', css)
 
 // ── themes: tokens/themes/<name>.json → src/styles/themes/<name>.css ──
@@ -128,7 +150,7 @@ for (const name of themeNames) {
   const own = new Map()
   const walkTheme = (node, path, inheritedType) => {
     const type = node.$type ?? inheritedType
-    if ('$value' in node) { own.set(path.join('.'), { path, value: node.$value, type, dark: node.$extensions?.['kafka.modes']?.dark }); return }
+    if ('$value' in node) { own.set(path.join('.'), { path, value: node.$value, type, ...modesOf(node) }); return }
     for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && typeof v === 'object' && v !== null) walkTheme(v, [...path, k], type)
   }
   walkTheme(read(`tokens/themes/${name}.json`), [], undefined)
@@ -160,6 +182,11 @@ for (const name of themeNames) {
     const d = own.has(k) && own.get(k).dark !== undefined ? own.get(k).dark : tokens.get(k)?.dark
     return d === undefined ? undefined : cssRef(d)
   }
+  // high contrast: what the theme changes for looks gives way to the base high-contrast value, unless the theme brings its own
+  const contrast = (short) => (k) => {
+    const c = own.get(k)?.[short] ?? tokens.get(k)?.[short]
+    return c === undefined ? undefined : cssRef(c)
+  }
   const keys = [...overridden, ...created, ...dependents]
   const scope = `[data-kafka-theme='${name}']`
   const darkBody = lines(keys, dark)
@@ -170,6 +197,8 @@ for (const name of themeNames) {
     const forced = `:root[data-theme='dark'] ${scope}, :root[data-theme='dark']${scope}`
     themeCss += `\n/* dark: same rule as the base tokens */\n@media (prefers-color-scheme: dark) {\n  ${sys} {\n${darkBody.replace(/^/gm, '  ')}\n  }\n}\n${forced} {\n${darkBody}\n}\n`
   }
+  const [hcBody, hcDarkBody] = [lines(keys, contrast('hc')), lines(keys, contrast('hcDark'))]
+  if (hcBody) themeCss += `\n/* high contrast: same rules as the base tokens */\n${contrastRules(hcBody, hcDarkBody, (sel) => `${sel} ${scope}, ${sel}${scope}`)}`
   write(`src/styles/themes/${name}.css`, themeCss)
 }
 
@@ -312,6 +341,16 @@ for (const [key, v] of Object.entries(resolved)) {
 write('src/tokens.ts', `${header('Kafka design tokens — resolved values for JavaScript').replace('/*', '/**')}\nexport const tokens = ${JSON.stringify(nested, null, 2)} as const\n\nexport type KafkaTokens = typeof tokens\nexport default tokens\n`)
 write('tokens/dist/tokens.json', JSON.stringify(resolved, null, 2) + '\n')
 
+// The final value in a mode, through every alias: a component token has no modes of its own, but it changes with the semantic one it points at.
+function inMode(key, short, seen = new Set()) {
+  const t = tokens.get(key)
+  const raw = short === 'hcDark' ? t.hcDark ?? t.dark ?? t.value : short === 'hc' ? t.hc ?? t.value : t[short] ?? t.value
+  if (seen.has(key)) throw new Error(`Circular alias at ${key}`)
+  const follow = (v) => (typeof v === 'string' ? (REF.test(v) ? inMode(v.match(REF)[1], short, new Set([...seen, key])) : v.replace(REF_G, (_, r) => String(inMode(r, short, new Set([...seen, key]))))) : Array.isArray(v) ? v.map(follow) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, follow(x)])) : v)
+  const v = follow(raw)
+  return finalType(t) === 'fontFamily' && Array.isArray(v) ? fontStack(v) : v
+}
+const show = (v) => (typeof v === 'object' ? ('blur' in v ? (/00$/.test(v.color) && v.color.length === 9 ? 'none' : [v.offsetX, v.offsetY, v.blur, v.spread, v.color].join(' ')) : JSON.stringify(v)) : String(v))
 const esc = (s) => String(s).replace(/\|/g, '\\|')
 const INTRO = {
   primitives: 'Raw values. Only referenced by semantic and component tokens.',
@@ -320,13 +359,14 @@ const INTRO = {
 }
 let md = `<!-- AUTO-GENERATED by scripts/build-tokens.mjs — do not edit by hand. -->\n# Token reference\n\n${tokens.size} tokens across three tiers. Source of truth: [\`/tokens\`](../tokens). CSS variable = \`--kafka-\` + the path in kebab-case.\n\n`
 for (const tier of TIERS) {
-  md += `## ${tier[0].toUpperCase() + tier.slice(1)}\n\n${INTRO[tier]}\n\n| Token | Resolved | Dark | Notes |\n|---|---|---|---|\n`
+  md += `## ${tier[0].toUpperCase() + tier.slice(1)}\n\n${INTRO[tier]}\n\n| Token | Resolved | Dark | High contrast | Notes |\n|---|---|---|---|---|\n`
   for (const tok of tokens.values()) {
     if (tok.tier !== tier) continue
     const key = tok.path.join('.')
     const r = resolved[key]
-    const dk = tok.dark !== undefined ? resolveValue(tok.dark, key) : ''
-    md += `| \`${key}\` | ${esc(typeof r === 'object' ? JSON.stringify(r) : r)} | ${esc(dk)} | ${esc([tok.deprecated ? `**Deprecated:** ${tok.deprecated}` : '', tok.description ?? ''].filter(Boolean).join(' '))} |\n`
+    const dk = inMode(key, 'dark'), hc = inMode(key, 'hc'), hcd = inMode(key, 'hcDark')
+    const cell = (x, base) => (x === undefined || show(x) === show(base) ? '' : esc(show(x)))
+    md += `| \`${key}\` | ${esc(show(r))} | ${cell(dk, r)} | ${cell(hc, r) || cell(hcd, r) ? `${esc(show(hc))} · ${esc(show(hcd))}` : ''} | ${esc([tok.deprecated ? `**Deprecated:** ${tok.deprecated}` : '', tok.description ?? ''].filter(Boolean).join(' '))} |\n`
   }
   md += '\n'
 }

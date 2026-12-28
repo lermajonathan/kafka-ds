@@ -30,13 +30,13 @@ export function Stepper({ steps, current, className, ...rest }: StepperProps) {
                 className={cx(
                   'kafka-type-stepper-label-type z-10 grid size-(--kafka-stepper-marker-size) shrink-0 place-items-center rounded-full border-(length:--kafka-stepper-marker-border-width)',
                   done && 'border-(--kafka-stepper-done-border) bg-(--kafka-stepper-done-bg) text-(--kafka-stepper-done-fg)',
-                  isCurrent && 'border-(--kafka-stepper-current-bg) bg-(--kafka-stepper-current-bg) text-(--kafka-stepper-current-fg)',
+                  isCurrent && 'kafka-chosen border-(--kafka-stepper-current-bg) bg-(--kafka-stepper-current-bg) text-(--kafka-stepper-current-fg)',
                   !done && !isCurrent && 'border-(--kafka-stepper-marker-border) bg-(--kafka-stepper-marker-bg) text-(--kafka-stepper-marker-fg)',
                 )}
               >
                 {done ? <IconCheck className="size-(--kafka-size-icon-sm)" /> : i + 1}
               </span>
-              {i < steps.length - 1 && <span aria-hidden="true" className={cx('ml-(--kafka-stepper-gap) hidden h-(--kafka-stepper-line-width) grow sm:block', done ? 'bg-(--kafka-stepper-line-done)' : 'bg-(--kafka-stepper-line)')} />}
+              {i < steps.length - 1 && <span aria-hidden="true" className={cx('kafka-drawn ml-(--kafka-stepper-gap) hidden h-(--kafka-stepper-line-width) grow sm:block', done ? 'bg-(--kafka-stepper-line-done)' : 'bg-(--kafka-stepper-line)')} />}
             </div>
             <div className="pr-(--kafka-stepper-gap) sm:mt-(--kafka-stepper-gap)">
               <p className={cx('kafka-type-stepper-label-type', isCurrent || done ? 'font-bold text-(--kafka-stepper-label)' : 'text-(--kafka-stepper-label-muted)')}>
