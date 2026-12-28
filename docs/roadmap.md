@@ -1,14 +1,14 @@
 # Roadmap hacia Kafka v1
 
-Alcance: [DDR-KF-004](decisions/DDR-KF-004-alcance-v1.md) y [DDR-KF-005](decisions/DDR-KF-005-modulo-de-impresion.md). Estado a 27 de diciembre de 2026.
+Alcance: [DDR-KF-004](decisions/DDR-KF-004-alcance-v1.md) y [DDR-KF-005](decisions/DDR-KF-005-modulo-de-impresion.md). Estado a 28 de diciembre de 2026.
 
 ## Estado actual
 
 | Capa | Hecho | Falta |
 |---|---|---|
-| Tokens | 1132 en tres niveles, claro y oscuro, tema Altazor, compilador, contraste medido (336 pares claro, 335 oscuro) | Nada para 1.0.0 |
-| Código | 70 componentes, módulo de impresión, sitio de documentación, dos sets tipográficos autoalojados; pruebas de teclado, axe y lector de pantalla | Chip pequeño (K-44), después de 1.0.0 |
-| Paquetes | `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` en npm, con procedencia; 1.1.0 suma el set Fraunces y más aire en papel ([DDR-KF-020](decisions/DDR-KF-020-sets-tipograficos.md)) | Nada |
+| Tokens | 1174 en tres niveles, claro, oscuro y alto contraste ([DDR-KF-021](decisions/DDR-KF-021-alto-contraste.md)), tema Altazor, compilador, más de 350 pares de contraste medidos en cada modo | Nada |
+| Código | 75 componentes ([DDR-KF-022](decisions/DDR-KF-022-tabla-busqueda-y-estructura.md)), módulo de impresión, sitio de documentación ([DDR-KF-023](decisions/DDR-KF-023-sitio-un-solo-lugar.md)), dos sets tipográficos autoalojados, referencia para agentes; pruebas de teclado, foco, colores forzados, axe y lector de pantalla | Documentación de componentes en español, después de 1.1.0; chip pequeño (K-44) |
+| Paquetes | `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` en npm, con procedencia; 1.1.0 suma el set Fraunces, más aire en papel, alto contraste y cinco componentes ([DDR-KF-020](decisions/DDR-KF-020-sets-tipograficos.md)) | Nada |
 | Figma | Variables, estilos y páginas de componentes construidas desde el repo | Segunda revisión visual del autor y publicación en Figma Community |
 | Gobierno | LICENSE, README, CONTRIBUTING, GOVERNANCE, SECURITY, CODE_OF_CONDUCT, CHANGELOG, 20+ DDR | Nada |
 

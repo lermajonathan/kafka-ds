@@ -24,7 +24,7 @@
     "test:release": "node tests/release.mjs",
     "docs": "node scripts/build-docs.mjs",
     "docs:check": "node scripts/build-docs.mjs --check",
-    "test:docs": "node tests/classes.mjs && node tests/docs-examples.mjs",
+    "test:docs": "node tests/classes.mjs && node tests/docs-examples.mjs && node tests/llms.mjs",
     "build:site": "vite build --config vite.site.config.ts",
     "dev:site": "vite --config vite.site.config.ts",
     "test:site": "node tests/site-domain.mjs && node tests/site-data.mjs && pnpm run build:site && node tests/classes.mjs dist/site site && node tests/site-size.mjs && node tests/site-browser.mjs",

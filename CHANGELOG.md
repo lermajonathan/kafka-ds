@@ -4,13 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
-## [1.1.0] · 27 dic 2026
+## [1.1.0] · 28 dic 2026
 
 ### Añadido
 
+- **Alto contraste propio**, en claro y en oscuro. Sigue al dispositivo (`prefers-contrast: more`) y se puede fijar con `data-contrast="more"` o `"normal"` en `<html>`. `ReadingSettings` lo ofrece con `showContrast`, y `ThemeProvider` lo guarda (`defaultContrast`, `useTheme().contrast`, `setContrast`).
+- **Cinco componentes:** `Table`, `SearchField`, `Fieldset`, `SkipLink` y `VisuallyHidden`. Ya son 75.
+- **Temas de contraste de Windows** (colores forzados): el foco, la opción elegida, el interruptor y el progreso se siguen viendo.
+- **Referencia para agentes de código:** [`llms.txt`](https://kafka-ds.jonathanlerma.com/llms.txt), [`llms-full.txt`](https://kafka-ds.jonathanlerma.com/llms-full.txt) y la skill de `skills/kafka/`.
+- Textos nuevos en `labelsEs` y `labelsEn`: contraste, borrar la búsqueda y saltar al contenido.
 - **Set tipográfico Fraunces**, opcional: Fraunces en títulos y citas, Inter en texto e interfaz, Geist Mono en etiquetas. Se importa `font-sets/fraunces.css` (en `@kafka-ds/tokens` o `@kafka-ds/react`) y se pone `data-kafka-font-set="fraunces"` en la página o en una sección. Sin el atributo, en pantalla todo sigue igual.
 - Token `fontFamily.display`, que leen títulos, citas y capitular.
-- Página [Tipografía](https://kafka-ds.jonathanlerma.com/#/typography) en el sitio, para probar los dos sets.
+- En el sitio, página [Tipografía](https://kafka-ds.jonathanlerma.com/#/typography), para probar los dos sets, una sola página de componentes con filtro y buscador, fichas por pestañas y una referencia visual de tokens con el contraste medido.
 
 ### Cambiado
 
@@ -19,6 +24,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ### Corregido
 
+- El peso normal del texto de ayuda en `Field`, `Radio`, `RadioCard`, `CheckboxGroup` y los calendarios, y el radio del foco en `NewsBox`: usaban clases que no existían y no se aplicaban. Una prueba nueva las detecta.
 - Las clases cortas de tipografía (`.kafka-type-reading-body`, `.kafka-type-ui-label`…) no estaban en el CSS publicado, aunque la documentación las usaba. Con ellas recuperan su estilo el título de `ReadingSettings` y el de `Embed`. Las largas siguen funcionando.
 
 ## [1.0.0] · 27 oct 2026

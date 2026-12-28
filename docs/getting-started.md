@@ -38,6 +38,25 @@ Los tokens salen como variables CSS con el prefijo `--kafka-`. Usa siempre los s
 
 El modo oscuro sigue al sistema. Para forzarlo, `<html data-theme="dark">`; para forzar el claro, `data-theme="light"`.
 
+### Alto contraste
+
+Kafka trae un modo de alto contraste, en claro y en oscuro, que sigue al dispositivo del lector (`prefers-contrast: more`). Para pedirlo siempre, `<html data-contrast="more">`; para apagarlo, `data-contrast="normal"`.
+
+Si quieres que el lector lo elija, añade `showContrast` a `ReadingSettings`. `ThemeProvider` guarda la elección y la aplica, y `useTheme()` da `contrast` y `setContrast`.
+
+```tsx
+const { theme, setTheme, contrast, setContrast } = useTheme()
+const [reading, setReading] = useState(defaultReadingPreferences)
+
+<ReadingSettings
+  showContrast
+  value={{ ...reading, theme, contrast }}
+  onChange={(next) => { setReading(next); setTheme(next.theme); setContrast(next.contrast ?? 'system') }}
+/>
+```
+
+Los temas de contraste de Windows también funcionan, sin configurar nada.
+
 ### Cambia el set tipográfico
 
 Kafka trae dos sets de fuentes libres. El de fábrica es Literata con la fuente del sistema; el segundo usa Fraunces en los títulos, Inter en el texto y la interfaz, y Geist Mono en las etiquetas pequeñas. Importa su archivo y pon el atributo en la página o en una sección:
@@ -80,10 +99,14 @@ Cada componente tiene su página con cuándo usarlo, ejemplos que funcionan, pro
 ## 4. Reglas que conviene conocer
 
 - **Tres niveles de tokens.** Los componentes solo leen tokens semánticos, nunca primitivos.
-- **Contraste.** Texto de lectura a 7:1, interfaz a 4,5:1 y elementos no textuales a 3:1, en claro y en oscuro.
+- **Contraste.** Texto de lectura a 7:1, interfaz a 4,5:1 y elementos no textuales a 3:1, en claro y en oscuro. En alto contraste, todo el texto a 7:1 y los elementos no textuales a 4,5:1.
 - **El oro no es texto.** Sobre papel mide 1,98:1: va como superficie con texto de tinta, o como texto sobre tinta.
 - **Enlaces subrayados.** El color solo nunca distingue un enlace.
 - **Objetivo táctil de 44 px** en los controles principales.
+
+## 5. Si trabajas con un agente de código
+
+Dale [`llms-full.txt`](https://kafka-ds.jonathanlerma.com/llms-full.txt): trae las reglas, los componentes con sus propiedades y ejemplos, y los tokens en un solo archivo. Copia también la [skill de Kafka](../skills/kafka/SKILL.md) en tu proyecto, para que busque los nombres antes de escribirlos.
 
 ## Siguientes pasos
 

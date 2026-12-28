@@ -1,0 +1,112 @@
+# Kafka
+
+> Kafka is a React design system for literature on screen and on paper: 75 components, 1174 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.1.0, MIT.
+
+The interface texts come in Spanish and English. Read the full reference in one file at the first link, or one page per component.
+
+## Start here
+
+- [Full reference](https://kafka-ds.jonathanlerma.com/llms-full.txt): the rules, every component with its props and examples, and every token group, in one file
+- [Install and use](https://github.com/lermajonathan/kafka-ds/blob/main/packages/react/README.md): packages, stylesheet, Tailwind, font sets
+- [Getting started](https://github.com/lermajonathan/kafka-ds/blob/main/docs/getting-started.md): themes, contrast, provider and rules, in Spanish
+- [Tokens](https://github.com/lermajonathan/kafka-ds/blob/main/docs/tokens.md): every token with its value in light, dark and high contrast
+- [Agent skill](https://github.com/lermajonathan/kafka-ds/blob/main/skills/kafka/SKILL.md): how to work with Kafka, to copy into your project
+
+## Actions
+
+- [Button](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/button.md): Starts an action: sending a form, enrolling, moving to the next step.
+- [IconButton](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/icon-button.md): A button with only an icon, 44 × 44 px, always named by a required label.
+- [ButtonGroup](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/button-group.md): Buttons that belong together, with consistent spacing and a name for assistive technology.
+- [Link](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/link.md): An underlined link with a visible focus ring, distinct hover and visited colours, and a safe external variant.
+- [SplitButton](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/split-button.md): A main action and an arrow that opens a menu of related actions.
+- [ToggleButton](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/toggle-button.md): A button that stays pressed or not: follow, save, mute.
+
+## Data display
+
+- [Badge](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/badge.md): A short label for a status or category, with an icon and a border on status tones.
+- [Avatar](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/avatar.md): A person or entity as an image or initials, with an optional presence status.
+- [CountBadge](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/count-badge.md): A small number for pending items, such as unread notifications.
+- [ProgramCard](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/program-card.md): A program (workshop, masterclass, membership) with a cover, badges, price, details and one action.
+- [Table](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/table.md): Short data in rows and columns, inside a text or a page.
+
+## Forms
+
+- [Chip](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/chip.md): A toggle for filtering a list: a button with `aria-pressed` and a check when selected.
+- [Field](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/field.md): Connects a label, a hint and an error to the control inside it.
+- [Input](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/input.md): A one-line text field, 44 px tall, 16 px text and a 3:1 border.
+- [Textarea](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/textarea.md): A multi-line text field with the same look as Input.
+- [Select](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/select.md): A native select with the Kafka field look.
+- [Checkbox](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/checkbox.md): A native checkbox with a Kafka box and mark, an optional description and an indeterminate state.
+- [Radio](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/radio.md): A group of options of which one is chosen, with a fieldset and legend.
+- [Switch](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/switch.md): An on/off control for settings that apply immediately.
+- [Slider](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/slider.md): A value in a range, on the native range input.
+- [PinInput](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/pin-input.md): A short code, one cell per character, with paste and autofill support.
+- [TagInput](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/tag-input.md): Free-form tags that are typed and removed, each with its own button.
+- [FileUpload](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/file-upload.md): A zone to choose or drop files, with the native file input inside.
+- [CheckboxGroup](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/checkbox-group.md): A list of checkboxes under one question, with an optional "select all" that shows the mixed state.
+- [RadioCardGroup](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/radio-card.md): A single choice presented as cards, each with a title, a description, an icon and an optional badge.
+- [RangeCalendar](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/range-calendar.md): A month grid for choosing a first and a last day.
+- [SegmentedControl](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/segmented-control.md): A strip of two to five mutually exclusive options, one always selected: a view, a format, a period.
+- [ThemeToggle](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/theme-toggle.md): Light, dark or system.
+- [Combobox](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/combobox.md): A text field with a filtered list of options.
+- [Calendar](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/calendar.md): A month grid for choosing a date.
+- [DatePicker](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/date-picker.md): A date field that can be typed or picked from a calendar.
+- [DateRangePicker](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/date-range-picker.md): A field for a range of dates: a button with the chosen range that opens the calendar in a popover.
+- [InlineEdit](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/inline-edit.md): A short text that is edited in place: it looks like text, becomes a field on click and goes back when saved.
+- [InputGroup](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/input-group.md): An input with fixed text, an icon or one button attached to its sides: units, prefixes, a search action.
+- [SearchField](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/search-field.md): A search box with a magnifier, a button that clears it and a line that says what was found.
+- [Fieldset](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/fieldset.md): Groups the fields that answer one question, with a title, help and an error of their own.
+
+## Navigation
+
+- [Tabs](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/tabs.md): Switches between related panels of content in the same place.
+- [Accordion](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/accordion.md): Titles that expand and collapse their content in place.
+- [Breadcrumbs](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/breadcrumbs.md): The path from the home page to where the reader is.
+- [Pagination](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/pagination.md): Moves between numbered pages of a long list.
+- [Stepper](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/stepper.md): Shows progress through a sequence of steps.
+- [NavMenu](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/nav-menu.md): The vertical navigation of an app or dashboard: links with icons, groups that open, the current page marked.
+- [SkipLink](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/skip-link.md): The first link of the page.
+
+## Overlays
+
+- [Popover](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/popover.md): A small non-modal panel anchored to a button.
+- [Menu](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/menu.md): A list of actions opened from a button.
+- [Tooltip](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/tooltip.md): A short label that describes a control on focus or hover.
+- [Modal](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/modal.md): A dialog that blocks the page until it is answered or closed.
+- [Drawer](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/drawer.md): A modal panel anchored to an edge of the screen.
+- [ConfirmDialog](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/confirm-dialog.md): Asks the reader to confirm an action.
+- [NotificationCenter](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/notification-center.md): A bell with an unread count that opens a list of notifications the reader can review later.
+
+## Reading
+
+- [Prose](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/prose.md): The reading column: styles paragraphs, headings, lists, links, block quotes and rules inside a 66-character line.
+- [PullQuote](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/pull-quote.md): A quotation set apart from the text with a gold rule, in the reading typeface and italic.
+- [Footnote](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/footnote.md): A numbered call in the text, a list of notes at the end, and a link back from each note.
+- [Verse](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/verse.md): A poem: verse breaks and stanzas are kept, and long verses wrap with a hanging indent.
+- [Epigraph](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/epigraph.md): A short quotation that opens a text, set to the right in a softer tone.
+- [DropCap](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/drop-cap.md): A paragraph whose first letter is a large gold initial, made with CSS so the text stays one ordinary paragraph.
+- [ReadingProgress](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/reading-progress.md): A thin bar that fills as the reader moves through the text.
+- [TableOfContents](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/toc.md): A navigation list of the sections of a text, with the current one marked.
+- [ReadingSettings](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/reading-settings.md): The reader's controls: text size, line width, typeface, theme and contrast.
+- [PrevNext](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/prev-next.md): Links to the texts before and after this one, with their titles.
+- [Figure](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/figure.md): An image with a caption and a credit, cropped to a ratio.
+- [Author](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/author.md): A byline: portrait or initials, name, role and an optional bio.
+- [ReadingTime](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/reading-time.md): Estimated reading time, calculated from the word count.
+- [Embed](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/embed.md): A titled, sandboxed frame for third-party content (Genially, video, maps), with a link to open it on its own.
+
+## Feedback
+
+- [Alert](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/alert.md): A message inside the page that informs, confirms, warns or reports a problem, without interrupting.
+- [Skeleton](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/skeleton.md): A placeholder shaped like the content that is loading.
+- [EmptyState](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/empty-state.md): What to show when there is nothing to show yet: what is missing and the one next step.
+- [Progress](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/progress.md): A bar showing how far a task has got.
+- [Spinner](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/spinner.md): Progress with no known duration.
+- [Toast](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/toast.md): A brief notice that appears without taking the reader away from what they were doing.
+- [NewsBox](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/news-box.md): A small box of community news: events, congratulations, notices and open calls.
+
+## Layout
+
+- [Divider](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/divider.md): A line that separates content, with or without a label.
+- [Card](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/card.md): A bordered surface with a resting shadow for grouping related content.
+- [Panel](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/panel.md): A card with a header, body, footer and optional collapse.
+- [VisuallyHidden](https://github.com/lermajonathan/kafka-ds/blob/main/docs/components/visually-hidden.md): Text that only screen readers say.

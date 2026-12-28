@@ -1,0 +1,5159 @@
+# Kafka: full reference
+
+> Kafka is a React design system for literature on screen and on paper: 75 components, 1174 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.1.0, MIT.
+
+Generated from the source of version 1.1.0. Index: https://kafka-ds.jonathanlerma.com/llms.txt
+
+## Rules
+
+- Import from `@kafka-ds/react`. Load the styles once: `import '@kafka-ds/react/styles.css'`, or with Tailwind v4 `@import '@kafka-ds/react/tailwind.css'` after `@import 'tailwindcss'`.
+- Wrap the app in `KafkaProvider` (the interface texts: `labelsEs` or `labelsEn`) and in `ThemeProvider` (light, dark or system, and contrast). Inline `themeInitScript()` in `<head>` so the first paint is right.
+- Text that is read goes inside `Prose`: it brings the measure, the leading and the styles of headings, lists, quotes and links.
+- Colours and sizes come from tokens, as CSS variables (`--kafka-` and the name with hyphens: `color.bg.surface` is `--kafka-color-bg-surface`). Use the semantic ones; they change with the theme and the contrast. No hex values and no palette steps in product code.
+- Gold is never text on paper: it measures 1.98:1. It is a surface with ink text on it, or text on ink.
+- Links are always underlined, and a status always carries an icon and words, never colour alone.
+- Every form control goes inside a `Field`, which brings the label, the help and the error. `SearchField`, `RadioGroup` and `CheckboxGroup` bring their own. Fields that answer one question go in a `Fieldset`.
+- One `primary` button per view.
+- High contrast follows the reader's device by itself. To force it, `data-contrast="more"` on `<html>`; to turn it off, `data-contrast="normal"`.
+- The second font set (Fraunces, Inter and Geist Mono) is `data-kafka-font-set="fraunces"` plus its file, `@kafka-ds/react/font-sets/fraunces.css`.
+- What is not listed here does not exist. If a component, a prop or a token is missing, say so instead of making one up.
+
+## Components: Actions
+
+### Button
+
+Starts an action: sending a form, enrolling, moving to the next step. Gold primary, soft and outline variants, at least 44 px tall.
+
+```tsx
+import { Button } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For the one action you most want the reader to take (primary), and for secondary actions next to it (soft, outline).
+- For actions that happen on the page or submit a form. If it only navigates somewhere else, use a link.
+
+#### When not to
+
+- More than one primary button in a view: when everything is loud, nothing is.
+- As a link. Navigation is `<a>`; a button that changes the URL breaks the back button and "open in a new tab".
+- Gold text on paper. The gold is a surface for the primary button (with ink text, 8.3:1), never a text colour on paper (1.98:1).
+
+#### Examples
+
+##### Variants
+
+Use one primary button per view; soft and outline are for secondary actions.
+
+```tsx
+<div className="flex flex-wrap items-center gap-4">
+  <Button>Inscribirme</Button>
+  <Button variant="soft">Ver programa</Button>
+  <Button variant="outline">Más información</Button>
+</div>
+```
+
+##### With icons
+
+A leading icon names the action; a trailing arrow suggests moving forward; both can go together.
+
+```tsx
+<div className="flex flex-wrap items-center gap-4">
+  <Button Icon={IconCrown}>Hazte miembro</Button>
+  <Button variant="outline" TrailingIcon={IconArrowRight}>Continuar</Button>
+  <Button variant="soft" Icon={IconCrown} TrailingIcon={IconArrowRight}>Ver membresías</Button>
+</div>
+```
+
+##### Link variant
+
+Text only and always underlined, for a quiet action that runs on the page. It is still 44 px tall. For navigation use a Link.
+
+```tsx
+<Button variant="link">Ver el reglamento</Button>
+```
+
+##### Disabled and loading
+
+Loading keeps the label, shows a spinner and announces the busy state. Disabled buttons stay out of the tab order.
+
+```tsx
+<div className="flex flex-wrap items-center gap-4">
+  <Button disabled>No disponible</Button>
+  <Button variant="soft" disabled>No disponible</Button>
+  <Button variant="outline" disabled>No disponible</Button>
+  <Button loading>Enviando</Button>
+</div>
+```
+
+##### Full width
+
+On small screens a primary action can span the width of its container.
+
+```tsx
+<div className="w-full max-w-sm">
+  <Button block>Pagar ahora</Button>
+</div>
+```
+
+##### On the VIP card
+
+The `vip` variant is fixed ink in both modes, because the gold of the VIP card does not change either. Use it only inside that card.
+
+```tsx
+<Card highlight="vip" className="max-w-xs">
+  <Button variant="vip" block>Hacerme miembro</Button>
+</Card>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `ButtonVariant` | `'primary'` | How loud the button is. `primary` is the gold call to action; use one per view. |
+| `Icon` | `IconType` |  | Icon before the label (any Phosphor icon component). |
+| `TrailingIcon` | `IconType` |  | Icon after the label, for example an arrow that moves forward. |
+| `loading` | `boolean` | `false` | Shows a spinner, disables the button and sets `aria-busy`. The label stays visible. |
+| `block` | `boolean` | `false` | Stretches the button to the full width of its container. |
+| …rest | `ComponentPropsWithRef<'button'>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Native `<button>`.** Enter and Space activate it; `type="button"` by default so it never submits a form by accident.
+- **Focus ring** on keyboard focus only: a 3 px solid outline, offset 2 px, from the `focus.*` tokens (3:1 against both page and surface).
+- **Target size** of at least 44 px tall, above the 24 px WCAG 2.5.8 minimum.
+- **Contrast** of every label, in every state and in both modes, is checked by `tests/contrast.mjs` (primary 8.3:1).
+- **Disabled** buttons leave the tab order and drop to `opacity.disabled` (0.45). Do not use disabled to explain why something is unavailable: say it in text.
+- **Loading** sets `aria-busy`, disables the button and appends a visually hidden "Loading" (localised through `KafkaProvider`). The label stays visible so the layout does not jump.
+- **Icons** are decorative: they are `aria-hidden`, and the label carries the meaning.
+- **Reduced motion:** the spinner slows down under `prefers-reduced-motion`.
+
+#### Content
+
+- Start with a verb: "Inscribirme", "Enviar relato", "Ver programa". Avoid "Aceptar" and "Click aquí".
+- Keep it to one to three words; the surrounding text explains the rest.
+- In Spanish, prefer the first person for commitments ("Inscribirme") and the imperative for neutral actions ("Ver programa").
+
+### IconButton
+
+A button with only an icon, 44 × 44 px, always named by a required label.
+
+```tsx
+import { IconButton } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For familiar, repeated actions: close, share, previous, next.
+
+#### When not to
+
+- When the meaning is not obvious from the icon alone: use a Button with text.
+- Without a `label`: the type requires it, because an unnamed button is unusable with a screen reader.
+
+#### Examples
+
+##### Variants
+
+The same three variants as Button. The label is not shown, but it names the button for screen readers.
+
+```tsx
+<div className="flex flex-wrap items-center gap-4">
+  <IconButton Icon={IconArrowRight} label="Continuar" variant="primary" />
+  <IconButton Icon={IconCrown} label="Hazte miembro" />
+  <IconButton Icon={IconClose} label="Cerrar" variant="outline" />
+  <IconButton Icon={IconClose} label="Cerrar" disabled />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `Icon` (required) | `IconType` |  | The icon: any Phosphor icon component. |
+| `label` (required) | `string` |  | What the button does, as a short phrase ("Cerrar", "Compartir"). It is the accessible name, because the icon has no text. |
+| `variant` | `ButtonVariant` | `'soft'` |  |
+| …rest | `ComponentPropsWithRef<'button'>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Name:** `label` becomes `aria-label`; the icon is `aria-hidden`.
+- **Target:** 44 × 44 px, above the 24 px WCAG 2.5.8 minimum.
+- **Focus ring** and the same variant colours as Button, with the same checked contrast.
+- Disabled buttons leave the tab order.
+
+#### Content
+
+- Use a verb or a short phrase: "Cerrar", "Compartir".
+
+#### Related
+
+- `Button`
+
+### ButtonGroup
+
+Buttons that belong together, with consistent spacing and a name for assistive technology.
+
+```tsx
+import { ButtonGroup } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For two or more related actions, or a set of toggles such as chips.
+
+#### When not to
+
+- For unrelated buttons that happen to be close.
+- As a toolbar with arrow-key navigation: a toolbar is a different pattern.
+
+#### Examples
+
+##### Related actions
+
+The group has a name. Put the primary action first or last, consistently across the product.
+
+```tsx
+<ButtonGroup label="Acciones de la inscripción">
+  <Button>Inscribirme</Button>
+  <Button variant="soft">Guardar para después</Button>
+  <IconButton Icon={IconClose} label="Descartar" variant="outline" />
+</ButtonGroup>
+```
+
+##### Joined
+
+For options that act on the same thing, such as text format. One shape with a line between the buttons; the focus ring stays inside each one.
+
+```tsx
+<ButtonGroup label="Formato del texto" joined>
+  <Button variant="outline">Negrita</Button>
+  <Button variant="outline">Cursiva</Button>
+  <Button variant="outline">Subrayado</Button>
+</ButtonGroup>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | Names the group for screen readers ("Acciones del texto"). |
+| `joined` | `boolean` | `false` | Joins the buttons into one shape with a line between them, for options that act on the same thing (alignment, format). |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Role:** `group` with a required `aria-label`, so screen readers announce what the buttons share.
+- Tab order follows the DOM; each button keeps its own focus ring.
+- Wraps instead of overflowing on narrow screens. A joined group does not wrap: keep it to two to four short labels.
+
+#### Content
+
+- Name the group by what it does: "Acciones de la inscripción".
+
+#### Related
+
+- `Button`
+- `Chip`
+
+### Link
+
+An underlined link with a visible focus ring, distinct hover and visited colours, and a safe external variant.
+
+```tsx
+import { Link } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To go to another page, section or file.
+
+#### When not to
+
+- To run an action on the page: use a Button.
+- `external` as a default: opening a new tab takes control from the reader. Use it only when leaving would lose their work.
+- Text such as "aquí" or "ver más".
+
+#### Examples
+
+##### In a sentence
+
+Links are underlined, so colour is never the only signal.
+
+```tsx
+<p className="kafka-type-reading-body max-w-prose">
+  Lee las <Link href="#bases">bases del concurso</Link> antes de enviar tu relato, y consulta el <Link href="https://example.com" external>reglamento completo</Link>.
+</p>
+```
+
+##### On its own line
+
+A standalone link is at least 44 px tall.
+
+```tsx
+<Link href="#programa" variant="standalone">Ver el programa 2026</Link>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `href` (required) | `string` |  |  |
+| `external` | `boolean` | `false` | Opens in a new tab with `rel="noopener noreferrer"`, shows an icon and tells screen readers. Use it only when leaving would lose the reader's work. |
+| `variant` | `'inline' \| 'standalone'` | `'inline'` | `inline` sits in a sentence; `standalone` is a link on its own line, at least 44 px tall. |
+| …rest | `AnchorHTMLAttributes<HTMLAnchorElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Never colour alone:** links are always underlined.
+- **Contrast:** default, hover and visited colours are each checked against page and surface, in both modes.
+- **External:** `target="_blank"` with `rel="noopener noreferrer"`, an icon, and visually hidden text "(se abre en una pestaña nueva)".
+- **Target:** `standalone` links are at least 44 px tall; inline links follow the exception for links inside a sentence.
+
+#### Content
+
+- The link text says where it goes: "bases del concurso".
+
+#### Related
+
+- `Button`
+
+### SplitButton
+
+A main action and an arrow that opens a menu of related actions.
+
+```tsx
+import { SplitButton } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When one action is clearly the usual one and two or three others are variations of it.
+- Primary for the one important action of a view; outline or soft elsewhere.
+
+#### When not to
+
+- Equal actions: use a Menu or two buttons.
+- Destructive actions in the menu next to a safe main action.
+- More than five menu items.
+
+#### Examples
+
+##### Primary action and alternatives
+
+The main part runs the usual action; the arrow opens a menu of related ones. Both parts are 44 px tall. Use it when one action is clearly the common one; otherwise use a Menu.
+
+```tsx
+<Demo />
+```
+
+##### Outline
+
+Takes the same variants as a Button.
+
+```tsx
+<Demo variant="outline" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | The main action's label: a verb. |
+| `Icon` | `IconType` |  |  |
+| `variant` | `Exclude<ButtonVariant, 'vip' \| 'link'>` | `'primary'` |  |
+| `onClick` | `() => void` |  | The main action. |
+| `items` (required) | `MenuItem[]` |  | The related actions in the menu. |
+| `menuLabel` | `string` |  | Names the arrow button. Defaults to "Más acciones". |
+| `disabled` | `boolean` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Two buttons in one shape.** The main button runs the action; the arrow is a separate 44 px button named "Más acciones" with `aria-haspopup="menu"` and `aria-expanded`.
+- **The menu is the Menu component:** Enter, Space or Down open it on the first item, arrows, Home, End and typing move, Esc closes and returns focus to the arrow.
+- One shape with a line inside between the two parts. The focus ring is drawn inside each part, so neither loses it next to the other.
+
+#### Content
+
+- Main label is a verb. Menu items are verbs too, each different from the main one.
+
+#### Related
+
+- `Menu`
+- `Button`
+- `ToggleButton`
+
+### ToggleButton
+
+A button that stays pressed or not: follow, save, mute.
+
+```tsx
+import { ToggleButton } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For an on/off state that looks like an action: Seguir, Guardar, Silenciar.
+- Controlled with `pressed` and `onPressedChange`, or uncontrolled with `defaultPressed`.
+- `PressedIcon` to show the state also with an icon.
+
+#### When not to
+
+- Changing the label with the state ("Seguir" / "Dejar de seguir"): the state is already announced.
+- Settings that apply at once and read like a list: use Switch.
+- Choosing between views: use SegmentedControl.
+
+#### Examples
+
+##### Follow
+
+A button that stays pressed. The label never changes, because the state is announced by `aria-pressed`: "Seguir taller, pulsado". Do not write "Seguir" / "Dejar de seguir" as the label.
+
+```tsx
+<Demo />
+```
+
+##### Disabled
+
+Takes any Button prop.
+
+```tsx
+<ToggleButton label="Seguir taller" Icon={IconBell} defaultPressed disabled />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | The button's name. It does not change with the state: `aria-pressed` announces that. |
+| `Icon` | `IconType` |  | Icon before the label. |
+| `PressedIcon` | `IconType` |  | Icon shown instead of `Icon` while pressed, so the state is not only a colour. |
+| `pressed` | `boolean` |  |  |
+| `defaultPressed` | `boolean` | `false` |  |
+| `onPressedChange` | `(pressed: boolean) => void` |  |  |
+| …rest | `ButtonProps` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **`aria-pressed`** carries the state, so the label stays the same: "Seguir taller, pulsado".
+- **Pressed is not only a colour:** it is the filled primary variant, and with `PressedIcon` the icon changes too.
+- It is a Button: 44 px, Enter and Space toggle, disabled works.
+
+#### Content
+
+- A verb or short noun phrase that stays true in both states.
+
+#### Related
+
+- `Button`
+- `Switch`
+- `SegmentedControl`
+
+## Components: Data display
+
+### Badge
+
+A short label for a status or category, with an icon and a border on status tones.
+
+```tsx
+import { Badge } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To tell the state of something: "Inscripciones abiertas", "Agotado", "Miembros".
+
+#### When not to
+
+- As a button: a badge is not interactive. Use Chip.
+- For long text: keep it to two or three words.
+- Colour as the only difference: status tones also carry an icon.
+
+#### Examples
+
+##### Tones
+
+Status tones carry an icon and a border, so they work without colour. Neutral and brand are for categories.
+
+```tsx
+<div className="flex flex-wrap items-center gap-3">
+  <Badge>Taller</Badge>
+  <Badge tone="brand" Icon={IconCrown}>Miembros</Badge>
+  <Badge tone="info">Próximamente</Badge>
+  <Badge tone="success">Inscripciones abiertas</Badge>
+  <Badge tone="warning">Últimos cupos</Badge>
+  <Badge tone="danger">Agotado</Badge>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `BadgeTone` | `'neutral'` | The meaning. Status tones carry an icon so colour is never the only signal. |
+| `Icon` | `IconType \| null` |  | Replaces the tone's icon. Use `null` to remove it. |
+| …rest | `HTMLAttributes<HTMLSpanElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Not by colour alone:** info, success, warning and danger each have an icon and a 1 px border in the status colour (3:1 against the page).
+- **Contrast:** text is 4.5:1 or better on its tint, in both modes.
+- The icon is decorative; the text carries the meaning.
+
+#### Content
+
+- Two or three words, no full stop.
+
+#### Related
+
+- `Chip`
+
+### Avatar
+
+A person or entity as an image or initials, with an optional presence status. `AvatarGroup` overlaps several with a +N chip.
+
+```tsx
+import { Avatar } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To identify people in lists, comments and headers.
+- `AvatarGroup` to show who takes part in something in a small space.
+
+#### When not to
+
+- Decorative icons: use the icon itself.
+- When people must be reachable one by one: use a list.
+
+#### Examples
+
+##### Initials and sizes
+
+`name` is required: it is the accessible name and the source of the initials.
+
+```tsx
+<div className="flex items-center gap-4">
+  <Avatar name="Camila Pérez" size="sm" />
+  <Avatar name="Camila Pérez" />
+  <Avatar name="Camila Pérez" size="lg" />
+  <Avatar name="Altazor Taller" square />
+</div>
+```
+
+##### Photos
+
+With `src` the photo fills the circle; the name is its alt text. If the photo fails, the initials show instead. Use portraits with the person's permission.
+
+```tsx
+<div className="flex items-center gap-4">
+  <Avatar name={camila.name} src={camila.src} size="sm" />
+  <Avatar name={luis.name} src={luis.src} />
+  <Avatar name={marta.name} src={marta.src} size="lg" />
+  <Avatar name={ivan.name} src={ivan.src} status="online" />
+</div>
+```
+
+##### Image that fails to load
+
+A broken `src` shows the initials instead of a broken image.
+
+```tsx
+<Avatar name="Luis Ortega" src="/no-existe.jpg" />
+```
+
+##### Presence status
+
+The dot is announced with its own text, so colour is never the only cue. Use `decorative` when the name is already visible beside it.
+
+```tsx
+<div className="flex items-center gap-4">
+  <Avatar name="Camila Pérez" status="online" />
+  <Avatar name="Luis Ortega" status="away" />
+  <Avatar name="Marta Ríos" status="busy" />
+  <div className="flex items-center gap-2"><Avatar name="Iván Soto" status="offline" decorative /><span>Iván Soto</span></div>
+</div>
+```
+
+##### Group
+
+Overlapping avatars with a +N chip for the rest.
+
+```tsx
+<AvatarGroup people={[...photos, ...people.slice(4)]} max={3} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` (required) | `string` |  | Required: it is the accessible name and where the initials come from. |
+| `src` | `string` |  | Photo. If it fails to load, the initials show instead. |
+| `size` | `AvatarSize` | `'md'` |  |
+| `square` | `boolean` | `false` | Rounded square instead of a circle, for organisations. |
+| `status` | `AvatarStatus` |  | A presence dot. It is spoken in words, so colour is never the only cue. |
+| `statusLabel` | `string` |  | Spoken status text. Defaults to the localised label of `status`. |
+| `ring` | `boolean` | `false` | A border in the page colour, so overlapping avatars stay apart. Used by `AvatarGroup`. |
+| `decorative` | `boolean` | `false` | Set when the name is already visible as text next to the avatar, so screen readers don't hear it twice. |
+| …rest | `HTMLAttributes<HTMLSpanElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **`name` is required:** it is the accessible name and the source of the initials. Set `decorative` when the name is already visible next to the avatar.
+- If `src` fails to load, the initials show instead of a broken image.
+- **Status is spoken in words** ("En línea", "Ausente"), so the dot is never the only cue; every dot is 3:1 against its ring.
+- In a group each avatar is named and the +N chip reads "2 más".
+
+#### Content
+
+- Use the person's full name; initials come from the first two words.
+
+#### Related
+
+- `Badge`
+- `Chip`
+
+### CountBadge
+
+A small number for pending items, such as unread notifications.
+
+```tsx
+import { CountBadge } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- On an icon button or a tab to show how many items need attention.
+- Above `max` it shows "9+"; at zero it renders nothing.
+
+#### When not to
+
+- As a status: use Badge.
+- For large figures or measurements: show the number as text.
+
+#### Examples
+
+##### Counts
+
+Above `max` it shows "9+". At zero it renders nothing, unless `showZero` is set.
+
+```tsx
+<div className="flex items-center gap-4">
+  <CountBadge count={3} />
+  <CountBadge count={12} />
+  <CountBadge count={0} />
+  <CountBadge count={0} showZero />
+</div>
+```
+
+##### Neutral and danger
+
+Red marks notifications that need attention. The number is what carries the meaning; the colour only adds urgency.
+
+```tsx
+<div className="flex items-center gap-4">
+  <CountBadge count={4} />
+  <CountBadge count={4} tone="danger" label="4 notificaciones sin leer" />
+</div>
+```
+
+##### With a spoken label
+
+When the number stands alone, `label` says what it counts.
+
+```tsx
+<CountBadge count={5} label="5 mensajes sin leer" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `count` (required) | `number` |  |  |
+| `tone` | `CountBadgeTone` | `'neutral'` | `danger` is red, for notifications that need attention; `neutral` is ink. The number still carries the meaning. |
+| `max` | `number` | `9` | Above this the badge shows "max+" (for 9: "9+"). |
+| `showZero` | `boolean` | `false` | Renders a zero instead of nothing. |
+| `label` | `string` |  | What the number counts, spoken instead of the digits ("5 mensajes sin leer"). Without it the number is read as plain text. |
+| …rest | `HTMLAttributes<HTMLSpanElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **The count must be spoken:** when the badge sits on a button, put the count in the button's name ("Notificaciones, 2 sin leer") and hide the badge. Standing alone, pass `label` so the number says what it counts.
+- Number and background are 4.5:1 in both modes.
+
+#### Content
+
+- Numbers only. Don't use it for text.
+
+#### Related
+
+- `Badge`
+- `NotificationCenter`
+
+### ProgramCard
+
+A program (workshop, masterclass, membership) with a cover, badges, price, details and one action.
+
+```tsx
+import { ProgramCard } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To list what can be enrolled in, in a grid of two or three.
+- `highlight="featured"` for the one program to push; `highlight="vip"` for the membership.
+
+#### When not to
+
+- More than one `vip` card in view: the shine stops meaning anything.
+- A card without a way forward: always give it one action.
+- Long descriptions: two sentences; the details go in the list.
+
+#### Examples
+
+##### With a generated cover
+
+No image yet? The card draws a cover from an icon and a tone. The title always sits on the darkest part, so it stays readable.
+
+```tsx
+<div className="max-w-md">
+  <ProgramCard
+    title="Taller de poesía"
+    subtitle="Con Gabriel Rodríguez"
+    cover={{ Icon: IconPen, tone: 'gold' }}
+    badges={<Badge tone="success">Inscripciones abiertas</Badge>}
+    price="$200.000"
+    description="Diez sesiones para escribir, leer en voz alta y revisar tus propios poemas."
+    meta={meta}
+    action={<Button block>Inscribirme</Button>}
+  />
+</div>
+```
+
+##### With an image
+
+`image.alt` is required: a program cover is content, so it needs a description.
+
+```tsx
+<div className="max-w-md">
+  <ProgramCard
+    title="Masterclass de cuento"
+    image={{ src: '/portada.svg', alt: 'Cuaderno abierto con un manuscrito' }}
+    cover={{ Icon: IconPen, tone: 'blue' }}
+    price="$80.000"
+    description="Una sesión para pensar el cuento desde el final."
+    meta={meta.slice(0, 2)}
+    action={<Button block>Inscribirme</Button>}
+  />
+</div>
+```
+
+##### Image that fails to load
+
+A broken `image.src` falls back to the generated cover, so the card never shows a broken picture.
+
+```tsx
+<div className="max-w-md">
+  <ProgramCard
+    title="Laboratorio de lectura"
+    image={{ src: '/no-existe.jpg', alt: 'Lámpara sobre un libro' }}
+    cover={{ Icon: IconPen, tone: 'green' }}
+    description="Leemos juntos un libro durante la temporada."
+    action={<Button block variant="outline">Ver detalles</Button>}
+  />
+</div>
+```
+
+##### Featured
+
+`highlight="featured"` adds the brand-coloured border to the one program that should stand out.
+
+```tsx
+<div className="max-w-md">
+  <ProgramCard
+    highlight="featured"
+    title="Taller de narrativa"
+    cover={{ Icon: IconPen, tone: 'amber' }}
+    badges={<Badge tone="warning">Últimos cupos</Badge>}
+    price="$200.000"
+    description="Construimos una historia desde el primer párrafo hasta la revisión final."
+    meta={meta}
+    action={<Button block>Inscribirme</Button>}
+  />
+</div>
+```
+
+##### VIP
+
+`highlight="vip"` is the membership: a gold card with a crown badge and a shining edge. Use the `vip` button inside it.
+
+```tsx
+<div className="max-w-md">
+  <ProgramCard
+    highlight="vip"
+    title="Membresía anual"
+    subtitle="Todo Altazor, todo el año"
+    cover={{ Icon: IconPen, tone: 'gold' }}
+    price="$1.800.000"
+    description="Acceso a todos los talleres, masterclasses y laboratorios, y a la biblioteca de grabaciones."
+    action={<Button variant="vip" block>Hacerme miembro</Button>}
+  />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` (required) | `string` |  | The program's name. Rendered as a heading. |
+| `subtitle` | `string` |  | Who leads it, or a short tagline. |
+| `image` | `{ src: string; alt: string }` |  | A cover photo. `alt` is required. A broken `src` falls back to `cover`. |
+| `cover` | `{ Icon: IconType; tone?: CoverTone }` |  | A generated cover: an icon over a tone. Used when there is no image, or when it fails to load. |
+| `badges` | `ReactNode` |  | Badges placed on the cover, top left (status, modality). |
+| `price` | `string` |  | The price, as text: "$200.000". |
+| `description` | `string` |  |  |
+| `meta` | `Array<{ Icon: IconType; text: string }>` |  | One line each, starting with the date. |
+| `action` | `ReactNode` |  | The single way forward: a `Button` or a link. It is described by the program's title, so a list of buttons does not read "Inscribirme" five times with no context. |
+| `highlight` | `CardHighlight` | `'none'` | `featured` pushes this program; `vip` is the membership. |
+| `headingLevel` | `2 \| 3 \| 4` | `3` |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **The title is a real heading**, level 3 by default (`headingLevel`), and the card is an `article`.
+- **The title stays readable on any image:** it sits on a scrim that reaches the darkest ink at the bottom (7:1 or better for the title, 4.5:1 for the subtitle).
+- **Images need `image.alt`.** A generated cover or a broken image falls back to a decorative cover hidden from assistive technology.
+- **VIP is said in words:** the crown badge reads "Miembros", the edge shine is CSS only and stands still under reduced motion, and the hover lift is removed too.
+- The action is a normal 44 px button or link.
+
+#### Content
+
+- Title: the program's name. Subtitle: who leads it. Details: one line each, starting with the date.
+
+#### Related
+
+- `Card`
+- `Badge`
+- `Button`
+
+### Table
+
+Short data in rows and columns, inside a text or a page.
+
+```tsx
+import { Table } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For programmes, dates, editions, prices: data that is compared across a row or down a column.
+- Inside an article: it takes the width of its container and keeps the reading colours.
+
+#### When not to
+
+- To place things on the page: a table says that its cells are related.
+- For two columns of name and value: a description list (`<dl>`) reads better.
+- For hundreds of rows, sorting or selecting: this is a table for reading, not a data grid.
+
+#### Examples
+
+##### A programme
+
+The first column names each row, and the figures line up at the end. The gold edge marks where the table begins.
+
+```tsx
+<div className="max-w-xl">
+  <Table
+    caption="Sesiones del taller"
+    columns={[
+      { key: 'tema', header: 'Tema', width: '48%' },
+      { key: 'lectura', header: 'Lectura', width: '30%' },
+      { key: 'paginas', header: 'Páginas', align: 'end' },
+    ]}
+    rows={SESIONES}
+  />
+</div>
+```
+
+##### More columns than fit
+
+With `minWidth` the columns keep a readable width and the table scrolls inside its own box. The box takes keyboard focus only while there is something to scroll, so the arrow keys can move it.
+
+```tsx
+<div className="max-w-sm">
+  <Table
+    caption="Ediciones de la novela"
+    minWidth="42rem"
+    columns={[
+      { key: 'edicion', header: 'Edición' },
+      { key: 'ano', header: 'Año', align: 'end' },
+      { key: 'ciudad', header: 'Ciudad' },
+      { key: 'formato', header: 'Formato' },
+      { key: 'paginas', header: 'Páginas', align: 'end' },
+      { key: 'ejemplares', header: 'Ejemplares', align: 'end' },
+    ]}
+    rows={EDICIONES}
+  />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `caption` (required) | `ReactNode` |  | What the table is about. Always read by screen readers, and shown above the table unless `hideCaption`. |
+| `hideCaption` | `boolean` | `false` | Keeps the caption for screen readers only, when a heading right above already says the same. |
+| `columns` (required) | `ReadonlyArray<TableColumn<K>>` |  | The columns, in order. The first one names each row. |
+| `rows` (required) | `ReadonlyArray<Partial<Record<K, ReactNode>> & { id?: string }>` |  | One object per row, with a value for each column key. An empty value stays empty. |
+| `minWidth` | `string` |  | Narrowest the table may get before it scrolls sideways, as any CSS width. |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Caption:** always there. With `hideCaption` it stays for screen readers.
+- **Headers:** the column headers and the first cell of each row are real headers (`scope`), so every figure is heard with its row and its column.
+- **Narrow screens:** the table scrolls inside its box. While it does, the box is a named region that takes keyboard focus; when everything fits, it is not an extra stop.
+- **Figures:** `align: 'end'` lines them up and uses digits of the same width.
+
+#### Content
+
+- Write the unit once, in the header ("Páginas"), not in every cell.
+- Leave a cell empty when there is no value, and explain why in the text if it matters.
+- Keep headers to one or two words.
+
+#### Related
+
+- `Card`
+- `Pagination`
+
+## Components: Forms
+
+### Chip
+
+A toggle for filtering a list: a button with `aria-pressed` and a check when selected.
+
+```tsx
+import { Chip } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For filters and quick choices that toggle on and off.
+
+#### When not to
+
+- For navigation: use links or tabs.
+- For choosing one of several: use a radio group or a segmented control.
+
+#### Examples
+
+##### Filters
+
+A chip is a toggle button. A selected chip shows a check as well as a darker fill.
+
+```tsx
+<Filters />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `selected` | `boolean` | `false` | Whether the filter is on. A selected chip also shows a check, so it does not depend on colour. |
+| `Icon` | `IconType` |  | Icon before the label, shown when the chip is not selected. |
+| …rest | `ButtonHTMLAttributes<HTMLButtonElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **State:** `aria-pressed` is announced as "pressed"; a selected chip also shows a check, so it does not depend on colour.
+- **Target:** at least 44 px tall.
+- **Focus ring** and contrast for every state, in both modes.
+- Group several in a `ButtonGroup` with a label.
+
+#### Content
+
+- One or two words.
+
+#### Related
+
+- `ButtonGroup`
+- `Badge`
+
+### Field
+
+Connects a label, a hint and an error to the control inside it.
+
+```tsx
+import { Field } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Around every Input, Textarea, Select, Slider, PinInput, TagInput or FileUpload.
+
+#### When not to
+
+- Without a label: a placeholder is not a label.
+- Hiding the label for looks: if the design cannot show it, name the control with `aria-label`.
+
+#### Examples
+
+##### Label, hint and error
+
+The Field connects the label, the hint and the error to the control: no ids to repeat.
+
+```tsx
+<div className="flex max-w-sm flex-col gap-6">
+  <Field label="Correo electrónico" hint="Te escribiremos aquí para confirmar la inscripción." required>
+    <Input type="email" autoComplete="email" placeholder="nombre@correo.com" />
+  </Field>
+  <Field label="Teléfono" optional>
+    <Input type="tel" autoComplete="tel" />
+  </Field>
+  <Field label="Documento" error="Escribe solo números, sin puntos." required>
+    <Input defaultValue="12.345" inputMode="numeric" />
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | The visible label. Every control needs one. |
+| `hint` | `ReactNode` |  | Help text shown below the control and read with it. |
+| `error` | `ReactNode` |  | Error message. Its presence marks the control as invalid and it is announced politely. |
+| `required` | `boolean` |  | Marks the field as required: adds "(obligatorio)" to the label text and `aria-required` to the control. |
+| `optional` | `boolean` |  | Adds "(opcional)" to the label. Use it in forms where most fields are required. |
+| `children` (required) | `ReactNode` |  | The control. Any Kafka control inside picks up its id, description and state. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Label:** a real `<label for>` pointing at the control, so clicking it focuses the field.
+- **Description:** hint and error are linked with `aria-describedby`.
+- **Invalid:** an error sets `aria-invalid` on the control and is announced politely (a live region). The error has an icon as well as colour.
+- **Required:** the label says "(obligatorio)" in text and the control gets `aria-required`; an asterisk alone is not enough.
+
+#### Content
+
+- Say what to type, not what the field is: "Te escribiremos aquí para confirmar".
+- Write the error as a fix: "Escribe solo números, sin puntos."
+
+#### Related
+
+- `Input`
+- `Textarea`
+- `Select`
+
+### Input
+
+A one-line text field, 44 px tall, 16 px text and a 3:1 border.
+
+```tsx
+import { Input } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For short free text: names, emails, codes.
+
+#### When not to
+
+- For long text: use Textarea.
+- For choosing among known options: use Select, Radio or Checkbox.
+- A placeholder as the label.
+
+#### Examples
+
+##### Text field
+
+At least 44 px tall, 16 px text, and a 3:1 border so the field is visible without relying on a fill.
+
+```tsx
+<div className="flex max-w-sm flex-col gap-6">
+  <Field label="Nombre completo"><Input autoComplete="name" /></Field>
+  <Field label="Ciudad"><Input Icon={IconCheck} defaultValue="Bogotá" /></Field>
+  <Field label="Código"><Input disabled defaultValue="No editable" /></Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `ref` | `Ref<HTMLInputElement>` |  |  |
+| `Icon` | `IconType` |  | Icon at the start of the field. Decorative: the label names the field. |
+| `invalid` | `boolean` |  | Marks the field as invalid without a Field (inside a Field, its `error` does this). |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Size:** 44 px tall; 16 px text, so iOS does not zoom the page on focus.
+- **Border:** 3:1 against the page in both modes (WCAG 1.4.11).
+- **Invalid:** `aria-invalid` turns the border red; with a Field the error message appears too.
+- **Autofill:** pass `autoComplete` and `type` (email, tel, search): they open the right keyboard and help password managers.
+
+#### Content
+
+- Placeholders show an example, never an instruction.
+
+#### Related
+
+- `Field`
+- `Textarea`
+
+### Textarea
+
+A multi-line text field with the same look as Input.
+
+```tsx
+import { Textarea } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For answers longer than a sentence.
+
+#### When not to
+
+- For a short value: use Input.
+
+#### Examples
+
+##### Multi-line
+
+Resizable vertically. Use it for answers longer than a sentence.
+
+```tsx
+<div className="max-w-md">
+  <Field label="Cuéntanos por qué quieres participar" hint="Una o dos frases bastan.">
+    <Textarea />
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `ref` | `Ref<HTMLTextAreaElement>` |  |  |
+| `invalid` | `boolean` |  |  |
+| …rest | `TextareaHTMLAttributes<HTMLTextAreaElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- Same size, border, focus and invalid behaviour as Input.
+- The reader can resize it vertically; it never resizes beyond its container.
+
+#### Content
+
+- Say how long an answer is expected to be in the hint.
+
+#### Related
+
+- `Field`
+- `Input`
+
+### Select
+
+A native select with the Kafka field look.
+
+```tsx
+import { Select } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For choosing one of up to about a dozen known options.
+
+#### When not to
+
+- For searchable or very long lists: use a combobox (H4).
+- For two or three options: radios show them all at once.
+
+#### Examples
+
+##### Native select
+
+Uses the platform list, so mobile pickers and screen readers behave as people expect.
+
+```tsx
+<div className="max-w-sm">
+  <Field label="Modalidad">
+    <Select defaultValue="">
+      <option value="" disabled>Elige una opción</option>
+      <option value="virtual">Virtual</option>
+      <option value="presencial">Presencial</option>
+    </Select>
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `ref` | `Ref<HTMLSelectElement>` |  |  |
+| `invalid` | `boolean` |  |  |
+| …rest | `SelectHTMLAttributes<HTMLSelectElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Native:** keyboard, type-ahead and screen reader behaviour come from the platform; on phones it opens the system picker.
+- **Target and border** as Input.
+- The chevron is decorative and does not intercept clicks.
+
+#### Content
+
+- Start with a disabled placeholder option only if the field is required.
+
+#### Related
+
+- `Field`
+- `Radio`
+
+### Checkbox
+
+A native checkbox with a Kafka box and mark, an optional description and an indeterminate state.
+
+```tsx
+import { Checkbox } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For independent yes/no choices and for choosing several from a list.
+
+#### When not to
+
+- For an immediate setting: use Switch.
+- For choosing one of several: use Radio.
+
+#### Examples
+
+##### States
+
+The whole row is the target. The mark is an icon, so checked does not rely on colour.
+
+```tsx
+<div className="flex flex-col">
+  <Checkbox label="Acepto las bases" />
+  <Checkbox label="Quiero recibir novedades" description="Un correo al mes, sin spam." defaultChecked />
+  <Checkbox label="No disponible" disabled />
+  <Checkbox label="Con error" invalid />
+</div>
+```
+
+##### Parent of a list
+
+The mixed state shows a dash. It is cleared by the first toggle.
+
+```tsx
+<Parent />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | The visible label. Required: a checkbox without text is unnamed. |
+| `description` | `ReactNode` |  | Secondary text under the label, read with it. |
+| `indeterminate` | `boolean` | `false` | Shows the mixed state, for a parent that controls a list. It is cleared as soon as the person toggles it. |
+| `invalid` | `boolean` |  |  |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Native input:** Space toggles; it is a real form control.
+- **Target:** the whole row is the label, at least 44 px tall; the box itself is 24 px.
+- **Mark:** a check or dash icon, never colour alone.
+- **Indeterminate:** set on the DOM element, announced as "mixed".
+- **Invalid:** `aria-invalid` and a red border; a message belongs in the surrounding text.
+
+#### Content
+
+- Write the label as the statement the person agrees to.
+
+#### Related
+
+- `Radio`
+- `Switch`
+
+### Radio
+
+A group of options of which one is chosen, with a fieldset and legend.
+
+```tsx
+import { Radio } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When people must pick exactly one of two to five options.
+
+#### When not to
+
+- For many options: use Select.
+- Without a legend: the question is what names the group.
+
+#### Examples
+
+##### Group
+
+A `fieldset` with a `legend`. Arrow keys move and select; Tab leaves the group.
+
+```tsx
+<RadioGroup
+  label="¿Cómo quieres tomar el taller?"
+  hint="Puedes cambiarlo hasta una semana antes."
+  defaultValue="virtual"
+  options={[
+    { value: 'virtual', label: 'Virtual', description: 'Por videollamada, con grabación.' },
+    { value: 'presencial', label: 'Presencial' },
+    { value: 'mixto', label: 'Mixto', disabled: true },
+  ]}
+/>
+```
+
+##### With error
+
+The message is read when the group gets focus, and marked with an icon as well as colour.
+
+```tsx
+<RadioGroup label="Plan" required error="Elige un plan para continuar." options={[{ value: 'a', label: 'Taller' }, { value: 'b', label: 'Membresía' }]} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  |  |
+| `description` | `ReactNode` |  |  |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Group:** `fieldset` with `legend`; the description and error are read with the group.
+- **Keyboard:** arrow keys move and select; Tab enters and leaves the group (native).
+- **Target:** each row is at least 44 px tall.
+- **Mark:** a filled dot, not only colour.
+
+#### Content
+
+- Make options mutually exclusive and complete.
+
+#### Related
+
+- `Checkbox`
+- `Select`
+
+### Switch
+
+An on/off control for settings that apply immediately.
+
+```tsx
+import { Switch } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For preferences that take effect when toggled: notifications, display options.
+
+#### When not to
+
+- In a form that is submitted later: use Checkbox.
+- To open something: use a button or disclosure.
+
+#### Examples
+
+##### Settings
+
+For settings that apply immediately. The role is `switch`, so the state is announced as "on" or "off".
+
+```tsx
+<div className="flex max-w-sm flex-col">
+  <Switch label="Recordatorios por correo" description="Un día antes de cada clase." defaultChecked />
+  <Switch label="Boletín mensual" />
+  <Switch label="No disponible" disabled />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | What the switch controls, as a noun phrase ("Notificaciones por correo"). The state is announced by the role, so do not write "activar". |
+| `description` | `ReactNode` |  |  |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Role:** `switch` on a native checkbox; Space toggles.
+- **State:** the thumb shows a check when on, and the track fills: two signals besides colour.
+- **Contrast:** track border and thumb are 3:1 or better against their surroundings in every state.
+- **Target:** the row is at least 44 px tall.
+- **Reduced motion:** the thumb transition is removed.
+
+#### Content
+
+- Label what it controls ("Recordatorios por correo"), not the action.
+
+#### Related
+
+- `Checkbox`
+
+### Slider
+
+A value in a range, on the native range input.
+
+```tsx
+import { Slider } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For approximate values where precision does not matter: a number of sessions, a size.
+
+#### When not to
+
+- For exact numbers: use an Input.
+- Without showing the value.
+
+#### Examples
+
+##### Range with value
+
+The value is shown as text next to the slider and exposed as `aria-valuetext`.
+
+```tsx
+<div className="max-w-sm">
+  <Field label="Sesiones por temporada">
+    <Slider min={1} max={10} defaultValue={4} formatValue={(v) => `${v} sesiones`} />
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` |  |  |
+| `defaultValue` | `number` |  |  |
+| `onValueChange` | `(value: number) => void` |  |  |
+| `min` | `number` | `0` |  |
+| `max` | `number` | `100` |  |
+| `step` | `number` | `1` |  |
+| `formatValue` | `(value: number) => ReactNode` |  | Formats the number shown next to the slider and read as the value text, for example `(v) => \`${v} sesiones\``. |
+| `hideValue` | `boolean` |  | Hides the visible value. Keep it unless the page shows the value elsewhere. |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Native:** arrow keys, Page Up/Down, Home and End work; `aria-valuetext` reads the formatted value.
+- **Contrast:** the rail, the filled part and the thumb are each 3:1 or better against the page. The fill is a redundant cue (the thumb position and the printed value carry the meaning), because ink on the rail is only 2.6:1 apart.
+- **Target:** 44 px tall touch area.
+- The value is also shown as text next to the slider.
+
+#### Content
+
+- Format the value with its unit: "4 sesiones".
+
+#### Related
+
+- `Field`
+- `Input`
+
+### PinInput
+
+A short code, one cell per character, with paste and autofill support.
+
+```tsx
+import { PinInput } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For verification codes and short PINs.
+
+#### When not to
+
+- For passwords or long codes: use Input.
+
+#### Examples
+
+##### Six-digit code
+
+Typing advances, Backspace goes back, and pasting a code fills all the cells.
+
+```tsx
+<Field label="Código de verificación" hint="Lo enviamos a tu correo.">
+  <PinInput length={6} />
+</Field>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `length` | `number` | `6` | Number of cells. |
+| `value` | `string` |  |  |
+| `defaultValue` | `string` | `''` |  |
+| `onChange` | `(value: string) => void` |  |  |
+| `onComplete` | `(value: string) => void` |  | Called once, when every cell is filled. |
+| `mode` | `'numeric' \| 'text'` | `'numeric'` | `numeric` opens the number pad on phones and keeps digits only. |
+| `label` | `string` |  | Names the group when it is not inside a Field. |
+| `invalid` | `boolean` |  |  |
+| `disabled` | `boolean` |  |  |
+| `name` | `string` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Names:** each cell is named "Dígito 1 de 6" and the group is named by the Field label.
+- **Keyboard:** typing advances, Backspace goes back (and clears), arrows move, paste fills all cells.
+- **Autofill:** the first cell is `autocomplete="one-time-code"`; `mode="numeric"` opens the number pad.
+- **Target:** 48 px cells with 8 px gaps.
+
+#### Content
+
+- Say where the code came from in the hint.
+
+#### Related
+
+- `Field`
+- `Input`
+
+### TagInput
+
+Free-form tags that are typed and removed, each with its own button.
+
+```tsx
+import { TagInput } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For a list of short free-text values: genres, topics, keywords.
+
+#### When not to
+
+- For choosing from a closed list: use checkboxes or a select.
+
+#### Examples
+
+##### Free-form tags
+
+Each tag has its own remove button, and additions and removals are announced.
+
+```tsx
+<Demo />
+```
+
+##### Many tags
+
+Tags are small (32 px) and sit inside the field, so a few tags never make it taller. When they run out of room they wrap onto a new row and the text box wraps with them, never overflowing.
+
+```tsx
+<Many />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `string[]` |  |  |
+| `onChange` (required) | `(tags: string[]) => void` |  |  |
+| `placeholder` | `string` |  |  |
+| `max` | `number` |  | Most tags allowed. Further ones are ignored. |
+| `validate` | `(tag: string, current: string[]) => string \| void` |  | Return a message to reject a tag, or nothing to accept it. The message is shown by the Field's `error`; here it is announced. |
+| `invalid` | `boolean` |  |  |
+| `disabled` | `boolean` |  |  |
+| `id` | `string` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Keyboard:** Enter or comma adds, Backspace on an empty field removes the last, Tab reaches each remove button.
+- **Announcements:** additions and removals are read through a polite live region.
+- **Targets:** the field is 44 px tall; each tag is 32 px and its remove button is 32 × 32 px, above the 24 px minimum of WCAG 2.5.8. The whole field focuses the text box when clicked.
+- **Names:** remove buttons say "Quitar poesía", not just "Quitar".
+
+#### Content
+
+- Tell people which keys add a tag.
+
+#### Related
+
+- `Field`
+- `Chip`
+
+### FileUpload
+
+A zone to choose or drop files, with the native file input inside.
+
+```tsx
+import { FileUpload } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For documents the person must send: a story, a certificate, a photo.
+
+#### When not to
+
+- For large uploads that need progress and retry: they need a different component.
+- Without rules shown up front: say the types and size in the hint.
+
+#### Examples
+
+##### Choose or drop
+
+Files outside the accepted types or size are refused with a message that says why.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `files` (required) | `File[]` |  |  |
+| `onFilesChange` (required) | `(files: File[]) => void` |  |  |
+| `accept` | `string` |  | Same syntax as the native `accept`: `.pdf,.docx` or `image/*`. |
+| `multiple` | `boolean` | `false` |  |
+| `maxSize` | `number` |  | Largest size in bytes per file. |
+| `maxFiles` | `number` |  | Most files allowed in total. |
+| `hint` | `ReactNode` |  | Text under the zone, for example "PDF o Word, hasta 5 MB". Read with the control. |
+| `disabled` | `boolean` |  |  |
+| `id` | `string` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Native input:** Enter or Space opens the file dialog from the keyboard; screen readers announce it as a file button.
+- **Focus:** the whole zone shows the focus ring when the input is focused.
+- **Rules:** accepted types, size and count are validated; each refusal names the file and the reason, in a polite live region.
+- **Dropping** is an extra, never the only way.
+- **Remove:** each file has a 44 px button named "Quitar archivo.pdf".
+
+#### Content
+
+- State the accepted types and the maximum size in the hint.
+
+#### Related
+
+- `Field`
+
+### CheckboxGroup
+
+A list of checkboxes under one question, with an optional "select all" that shows the mixed state.
+
+```tsx
+import { CheckboxGroup } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When the reader may choose several options of the same kind: workshops, days, interests.
+- `selectAll` when the list has four or more options and choosing all is common.
+- Keep the list in your own state (an array of values); the group is controlled.
+
+#### When not to
+
+- A single yes/no: use Checkbox.
+- Exactly one choice: use RadioGroup.
+- Settings that apply at once: use Switch.
+
+#### Examples
+
+##### With select all
+
+A `fieldset` named by its legend. "Seleccionar todos" shows the mixed state when only some are chosen, and it skips disabled options. The page owns the list of chosen values.
+
+```tsx
+<Demo />
+```
+
+##### With hint and error
+
+The hint and the message are read with the group. The message disappears as soon as one option is chosen.
+
+```tsx
+<WithError />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | The question or noun the options answer. It is the group's accessible name (a `legend`). |
+| `options` (required) | `CheckboxGroupOption[]` |  |  |
+| `value` (required) | `string[]` |  | The chosen values. The page owns them. |
+| `onChange` (required) | `(value: string[]) => void` |  |  |
+| `selectAll` | `boolean` | `false` | Adds a first "Seleccionar todos" checkbox that shows the mixed state. It skips disabled options. |
+| `hint` | `ReactNode` |  |  |
+| `error` | `ReactNode` |  |  |
+| `required` | `boolean` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **A `fieldset` with a `legend`** names the group. Hint and error are tied to it with `aria-describedby`; the error is announced politely and has an icon, not only colour.
+- **"Seleccionar todos" is a real checkbox** with the mixed state (`indeterminate`) when only some options are chosen. It skips disabled options.
+- Each row is at least 44 px high; Space toggles the focused box and Tab goes through them in order.
+- `required` adds "(obligatorio)" to the legend in words.
+
+#### Content
+
+- The legend is the question or the noun ("Talleres de interés"), not an instruction.
+
+#### Related
+
+- `Checkbox`
+- `RadioGroup`
+- `Switch`
+
+### RadioCardGroup
+
+A single choice presented as cards, each with a title, a description, an icon and an optional badge. `RadioCardGroup` holds them; `RadioCard` is one card.
+
+```tsx
+import { RadioCardGroup } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To pick a plan, a modality or a ticket, where each option needs a sentence of explanation.
+- Two to four options, in a column on narrow screens.
+- A badge such as "Más elegido" to point at one option; do not use it on all of them.
+
+#### When not to
+
+- Plain short options: use RadioGroup.
+- A view switch: use SegmentedControl.
+- Making the whole card a link: it is a form control.
+
+#### Examples
+
+##### Plans
+
+Native radios shown as cards: arrow keys move and select, Tab leaves the group. The selected card has a stronger border and a filled dot, so colour is not the only signal. Use it when each option needs a title, a description or an icon; for plain options use RadioGroup.
+
+```tsx
+<Demo />
+```
+
+##### With error
+
+The message is read when the group gets focus, and marked with an icon as well as colour.
+
+```tsx
+<div className="max-w-md">
+  <RadioCardGroup label="Modalidad" required error="Elige una modalidad para continuar." options={[{ value: 'v', label: 'Virtual' }, { value: 'p', label: 'Presencial' }]} />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `ReactNode` |  | The question the options answer. It is the group's accessible name (a `legend`). |
+| `options` (required) | `RadioCardOption<T>[]` |  |  |
+| `value` | `T` |  |  |
+| `defaultValue` | `T` |  |  |
+| `onChange` | `(value: T) => void` |  |  |
+| `name` | `string` |  |  |
+| `hint` | `ReactNode` |  |  |
+| `error` | `ReactNode` |  |  |
+| `required` | `boolean` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Native radios** inside a `fieldset` with a `legend`: arrow keys move and select, Tab leaves the group, and the checked card is the only Tab stop.
+- **The name is the title.** The description is attached with `aria-describedby`, so it is read after the name, not as part of it.
+- **The selected card is not only a colour:** the dot is filled and the border is the brand colour.
+- Each card is at least 44 px high and the whole card is the target. Icons are decorative.
+- Error and hint are read with the group and the error has an icon.
+
+#### Content
+
+- Title in one to three words; description in one sentence; badge in one or two words.
+
+#### Related
+
+- `RadioGroup`
+- `SegmentedControl`
+- `Card`
+
+### RangeCalendar
+
+A month grid for choosing a first and a last day.
+
+```tsx
+import { RangeCalendar } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Inside a popover or a panel, to choose the dates of a stay, a workshop or a report.
+- With `min` and `max` when only some dates are open.
+- For a single date use Calendar; for a typed or picked date field use DatePicker.
+
+#### When not to
+
+- Ranges longer than a few months: let the reader type the dates instead.
+- Using it as the only way to enter a date a person already knows: add typed fields.
+
+#### Examples
+
+##### Pick a range
+
+Choose the first day, then the last. A third choice starts a new range, and choosing an earlier second day swaps the two. The line under the grid says what to do next and is announced; the first and last days are named in words for screen readers. Same keys as Calendar.
+
+```tsx
+<Demo />
+```
+
+##### With limits
+
+`min` and `max` disable the days outside them, as in Calendar.
+
+```tsx
+<Demo min="2026-11-05" max="2026-11-25" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `DateRange` |  |  |
+| `onValueChange` (required) | `(range: DateRange) => void` |  |  |
+| `defaultMonth` | `string` |  | The month shown first when nothing is chosen, as `YYYY-MM-DD`. Defaults to today. |
+| …rest | `Pick<CalendarProps, 'min' \| 'max' \| 'locale' \| 'weekStartsOn' \| 'className'>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **The same keys as Calendar:** arrows move by day and week, Home and End to the ends of the week, Page Up and Down by month (Shift for year), Enter or Space chooses.
+- **Every day is a button named with its full date.** The first and last days of the range add "inicio del rango" and "fin del rango" to the name, and every day in the range is `aria-selected`.
+- **A status line is announced** (`aria-live="polite"`): "Elige el primer día", then "Inicio: ..., elige el último día", then "Del ... al ...". It also shows what is chosen.
+- **The ends are not only a colour:** they use the strong selected fill and bold text; days in between use a softer band.
+- Days are 44 px; disabled days are skipped by selection.
+
+#### Content
+
+- Dates are `YYYY-MM-DD` strings, never `Date` objects. Month and day names follow `locale`.
+
+#### Related
+
+- `Calendar`
+- `DatePicker`
+- `DateRangePicker`
+
+### SegmentedControl
+
+A strip of two to five mutually exclusive options, one always selected: a view, a format, a period.
+
+```tsx
+import { SegmentedControl } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To switch how the same content is shown: day / week / month, list / calendar.
+- When the choice applies immediately and the options fit on one line.
+- For a choice that is submitted with a form, use RadioGroup.
+
+#### When not to
+
+- More than five options or long labels: use Select.
+- Moving between pages or sections: use Tabs.
+- Icon-only options by default: every option keeps its text. `iconOnly` is for a phone header or a tight toolbar, and only with universal icons.
+
+#### Examples
+
+##### Default
+
+One option is always selected. Arrow keys move and select, Home and End jump to the ends, and the strip is a single Tab stop. Use it for views of the same content; for navigation between pages use Tabs.
+
+```tsx
+<Demo />
+```
+
+##### Small
+
+`size="sm"` is 32 px high, for dense toolbars. Keep `md` (44 px) as the default for anything a thumb has to hit.
+
+```tsx
+<Demo size="sm" />
+```
+
+##### With icons
+
+The icon never replaces the text: every option keeps its visible label.
+
+```tsx
+<WithIcons />
+```
+
+##### Icons only
+
+`iconOnly` for a phone header or a tight toolbar. Each option stays 44 px wide and keeps its label as its accessible name and as a tooltip. Use it only when the icons are universal (sun, moon, screen) and the space really is missing.
+
+```tsx
+<IconsOnly />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` (required) | `SegmentedOption<T>[]` |  |  |
+| `value` (required) | `T` |  |  |
+| `onChange` (required) | `(value: T) => void` |  |  |
+| `label` (required) | `string` |  | Names the group for screen readers ("Vista del calendario"). |
+| `size` | `'sm' \| 'md'` | `'md'` | `md` is 44 px; `sm` is 32 px, for dense toolbars. |
+| `iconOnly` | `boolean` | `false` | Shows only the icons, for a phone header or a tight toolbar. The labels stay as the accessible names (and as the tooltip). Every option needs an `Icon`. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **A radio group:** `role="radiogroup"` named by `label`, with `role="radio"` and `aria-checked` on each option.
+- **One Tab stop.** Arrow keys move and select (they wrap), Home and End jump to the first and last.
+- **The active option is not only a colour:** it also gets a raised surface and a brand border.
+- **`iconOnly`** hides the text visually but keeps it as the accessible name and as the tooltip; each option stays a 44 px square.
+- Options are 44 px high (`md`); `sm` is 32 px and meets the 24 px minimum for dense toolbars.
+
+#### Content
+
+- One or two words per option, in the same part of speech.
+
+#### Related
+
+- `Tabs`
+- `Radio`
+- `ThemeToggle`
+
+### ThemeToggle
+
+Light, dark or system. `ThemeProvider` decides which theme `<html>` wears; `ThemeToggle` is the control; `useTheme` reads and sets it.
+
+```tsx
+import { ThemeToggle } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- In the header or footer of any site that offers dark mode, so readers can choose at night.
+- `ThemeProvider` once near the root; `themeInitScript()` inline in `<head>` to avoid a flash of the wrong theme.
+- The provider also keeps the contrast: `useTheme()` gives `contrast` and `setContrast`, for a `ReadingSettings` with `showContrast`.
+- `storageKey={null}` when you do not want the choice remembered.
+
+#### When not to
+
+- Two providers on one page: they fight over `data-theme`.
+- Hiding the system option: it is the default most readers want.
+- Reader settings that already include a theme control: `ReadingSettings` has its own.
+
+#### Examples
+
+##### Light, dark or system
+
+The provider sets `data-theme` on `<html>` and remembers the choice in `localStorage` (it still works if storage is blocked). With "Sistema" it follows the device and reacts when the device changes. Put `ThemeProvider` once, near the root, and inline `themeInitScript()` in `<head>` so the first paint already has the right theme.
+
+```tsx
+<ThemeProvider defaultMode={initial()} storageKey="kafka-docs-theme">
+  <div className="flex flex-col gap-3">
+    <ThemeToggle />
+    <Readout />
+  </div>
+</ThemeProvider>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md'` | `'md'` |  |
+| `iconOnly` | `boolean` | `false` | Only the sun, moon and screen icons; the names stay for screen readers and as tooltips. For a phone header. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **The toggle is a SegmentedControl:** one Tab stop, arrows move and select, named "Tema".
+- **Each option keeps its text** next to the icon; the icons are decorative. On a phone header use `iconOnly`: the names stay for screen readers and as tooltips.
+- **"Sistema" follows `prefers-color-scheme`** and updates live when the device changes.
+- Both themes pass contrast (text 4.5:1, reading 7:1, controls 3:1).
+
+#### Content
+
+- Use the labels from `useLabels()` ("Claro", "Oscuro", "Sistema"); translate them with `KafkaProvider`.
+
+#### Related
+
+- `SegmentedControl`
+- `ReadingSettings`
+
+### Combobox
+
+A text field with a filtered list of options.
+
+```tsx
+import { Combobox } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For long lists (countries, cities) where typing is faster than scrolling.
+
+#### When not to
+
+- For short lists: use Select or Radio.
+
+#### Examples
+
+##### Searchable list
+
+Type to narrow (accents are ignored). Up and Down move through options while focus stays in the field; Enter chooses, Esc closes.
+
+```tsx
+<div className="max-w-sm">
+  <Field label="País de residencia">
+    <Combobox options={options} placeholder="Escribe para buscar" />
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` (required) | `ComboboxOption[]` |  |  |
+| `value` | `string \| null` |  |  |
+| `defaultValue` | `string \| null` | `null` |  |
+| `onValueChange` | `(value: string \| null) => void` |  |  |
+| `placeholder` | `string` |  |  |
+| `emptyText` | `string` |  | Text shown when nothing matches. Defaults to the localised "Sin resultados". |
+| `invalid` | `boolean` |  |  |
+| `disabled` | `boolean` |  |  |
+| `id` | `string` |  |  |
+| `name` | `string` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** `role="combobox"` input with a `listbox`; the active option is exposed through `aria-activedescendant`, so focus stays in the field.
+- **Keyboard:** typing filters (accents ignored); Down and Up move; Enter chooses; Esc closes.
+- A polite status announces how many results are available, or that there are none.
+- Options are 44 px tall; selection is shown by a check as well as colour.
+
+#### Content
+
+- Show a "no results" message rather than an empty list.
+
+#### Related
+
+- `Select`
+- `Field`
+
+### Calendar
+
+A month grid for choosing a date.
+
+```tsx
+import { Calendar } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When the reader needs to see the date in context of the month.
+
+#### When not to
+
+- For birth dates and far dates: let them type (see Date picker).
+
+#### Examples
+
+##### Month grid
+
+Arrow keys move by day and week, Page Up and Down by month. Days outside `min` and `max` are disabled.
+
+```tsx
+<Calendar defaultValue="2026-10-21" min="2026-10-05" max="2026-12-20" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string \| null` |  |  |
+| `defaultValue` | `string \| null` | `null` |  |
+| `onValueChange` | `(iso: string) => void` |  |  |
+| `min` | `string` |  | Earliest and latest selectable dates, as `YYYY-MM-DD`. |
+| `max` | `string` |  |  |
+| `locale` | `string` |  | BCP 47 language for month and day names. |
+| `weekStartsOn` | `0 \| 1` |  | First day of the week: 0 is Sunday, 1 is Monday. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** `grid` with one roving tab stop; each day is a button labelled with its full date ("jueves, 21 de octubre de 2026").
+- **Keyboard:** arrows move by day and week; Home and End go to the week's ends; Page Up and Down change the month (Shift = year).
+- Today is marked with a border, the selected day with a filled shape; neither relies on colour alone.
+- Days are 44 px; days outside `min` and `max` are disabled.
+
+#### Content
+
+- Dates are ISO strings (`YYYY-MM-DD`) so there is no time zone.
+
+#### Related
+
+- `Date picker`
+
+### DatePicker
+
+A date field that can be typed or picked from a calendar.
+
+```tsx
+import { DatePicker } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Whenever a date is needed.
+
+#### When not to
+
+- For a date range: use two fields.
+
+#### Examples
+
+##### Typed or picked
+
+Both ways write the same value (`YYYY-MM-DD`). The calendar opens in a popover and returns focus to its button.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string \| null` |  | The date as `YYYY-MM-DD`, or `null` when empty. |
+| `onValueChange` | `(iso: string \| null) => void` |  |  |
+| `order` | `'dmy' \| 'mdy' \| 'ymd'` | `'dmy'` | Order of day, month and year when typing: `dmy` (31/12/2026), `mdy` or `ymd`. |
+| `invalid` | `boolean` |  |  |
+| `disabled` | `boolean` |  |  |
+| `id` | `string` |  |  |
+| `className` | `string` |  |  |
+| …rest | `Pick<CalendarProps, 'min' \| 'max' \| 'locale' \| 'weekStartsOn'>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- The field accepts typing in day/month/year order and validates on blur; the calendar button opens a Popover.
+- The button has its own name ("Abrir calendario"); choosing a day closes it and returns focus to the button.
+- Put it inside a Field so it has a label, hint and error.
+
+#### Content
+
+- Tell the reader the expected format in the hint.
+
+#### Related
+
+- `Calendar`
+- `Field`
+- `Popover`
+
+### DateRangePicker
+
+A field for a range of dates: a button with the chosen range that opens the calendar in a popover.
+
+```tsx
+import { DateRangePicker } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Filters and forms that ask for "from — to": report periods, workshop dates, stays.
+- Inside a `Field` so the label names the button.
+- `presets` for ranges people choose often (this month, this season).
+
+#### When not to
+
+- A single date: use DatePicker, which can also be typed.
+- Required precision to the day with the keyboard only: add two DatePickers.
+
+#### Examples
+
+##### Range with presets
+
+A button that shows the chosen range and opens the calendar in a popover. The popover closes when the second day is chosen; Escape closes it and returns focus to the button. `onValueChange` is only called with a complete range or with an empty one, never half-picked. Presets are shortcuts to common ranges.
+
+```tsx
+<Demo />
+```
+
+##### With a value
+
+The accessible name carries the label and the value: "Fechas del taller: Del 10 de nov de 2026 al 20 de nov de 2026".
+
+```tsx
+<Demo initial={{ start: '2026-11-10', end: '2026-11-20' }} />
+```
+
+##### Long value in a narrow field
+
+The value stays on one line and is cut with an ellipsis, so the field never grows taller. When it is cut, a tooltip shows the whole text on hover and on keyboard focus.
+
+```tsx
+<Demo initial={{ start: '2026-11-10', end: '2026-11-20' }} narrow />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `DateRange` |  | The chosen range. Empty is `{ start: null, end: null }`. |
+| `onValueChange` (required) | `(range: DateRange) => void` |  | Called with a complete range or an empty one, never half-picked. |
+| `presets` | `DateRangePreset[]` |  | Shortcuts to ranges people choose often. |
+| `placeholder` | `string` |  | Shown when nothing is chosen. |
+| `invalid` | `boolean` |  |  |
+| `disabled` | `boolean` |  |  |
+| `id` | `string` |  |  |
+| `className` | `string` |  |  |
+| …rest | `Pick<RangeCalendarProps, 'min' \| 'max' \| 'locale' \| 'weekStartsOn' \| 'defaultMonth'>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **The name carries the label and the value:** "Fechas del taller: Del 10 de nov ... al 20 de nov ...".
+- **A button with `aria-haspopup="dialog"`** that opens a non-modal popover: Escape closes it and returns focus to the button; a click outside closes it.
+- **Half-picked is never saved:** `onValueChange` receives a complete range or an empty one.
+- The calendar keeps all of RangeCalendar's keys and its announced status line. The button and presets are 44 px high.
+- `invalid` and `Field` errors are tied to the button like any other control.
+- **One line:** a long range is cut with an ellipsis, so the field never grows taller. When it is cut, a tooltip shows the whole text on hover and on keyboard focus (the accessible name always has it).
+
+#### Content
+
+- The placeholder says the format of the answer ("Elige las fechas"), not an instruction to click.
+
+#### Related
+
+- `RangeCalendar`
+- `DatePicker`
+- `Popover`
+
+### InlineEdit
+
+A short text that is edited in place: it looks like text, becomes a field on click and goes back when saved.
+
+```tsx
+import { InlineEdit } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To rename or retitle one thing in a page: a draft, a list, a profile line.
+- Short single-line values.
+- When saving is cheap and can be undone by editing again.
+
+#### When not to
+
+- Long or multi-line text: use Textarea in a form.
+- Several related fields: use a form with a save button.
+- Values that must be validated before saving, unless the page validates in `onChange`.
+
+#### Examples
+
+##### Edit in place
+
+A button that becomes a field. Enter or leaving the field saves; Escape cancels and returns to the button. The pencil is always visible, so touch users can see that it edits. An empty value shows the hint "Haz clic para editar". For several fields at once use a form.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` (required) | `string` |  | What is edited ("Título del relato"). It names the field and is read, not shown. |
+| `value` (required) | `string` |  |  |
+| `onChange` (required) | `(value: string) => void` |  | Called with the new value when the reader saves. An empty value is not saved. |
+| `placeholder` | `string` |  | Shown when the value is empty. Defaults to "Haz clic para editar". |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **A real button first.** It shows the value and carries a hidden "Editar {campo}" so screen readers know what it does.
+- **Enter saves, Escape cancels, and focus returns to the button.** Leaving the field with Tab or a click also saves.
+- **The pencil is always visible,** not only on hover, so touch and keyboard users see that it edits.
+- The field is named by `label`. The button and the field are at least 44 px high.
+
+#### Content
+
+- `label` names what is edited ("Título del relato"). It is read, not shown.
+
+#### Related
+
+- `Input`
+- `Field`
+- `Textarea`
+
+### InputGroup
+
+An input with fixed text, an icon or one button attached to its sides: units, prefixes, a search action.
+
+```tsx
+import { InputGroup } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Units and fixed text the reader should not type: "https://", "COP", "por persona".
+- One action that belongs to the field: Buscar, Copiar, Aplicar.
+- Always inside a `Field`, so the label names the input.
+
+#### When not to
+
+- Instructions or the field's name in the addon: that is the label's job.
+- More than one button.
+- Addons that change meaning (a currency picker): use a Select next to the field.
+
+#### Examples
+
+##### Text and icon addons
+
+The addon is part of the look, not of the name: the `Field` label still names the input. Use it for units, prefixes and fixed text ("https://", "COP"), not for instructions.
+
+```tsx
+<div className="flex max-w-md flex-col gap-4">
+  <Field label="Sitio web">
+    <InputGroup prefix="https://" suffix=".com">
+      <Input placeholder="mi-sitio" />
+    </InputGroup>
+  </Field>
+  <Field label="Precio del taller">
+    <InputGroup prefix="COP" suffix="por persona">
+      <Input inputMode="numeric" placeholder="200000" />
+    </InputGroup>
+  </Field>
+</div>
+```
+
+##### With an action
+
+A button at the end for one action that belongs to the field: search, copy, apply. The button is named by its own text.
+
+```tsx
+<div className="max-w-md">
+  <Field label="Buscar en la biblioteca">
+    <InputGroup action={<Button variant="soft">Buscar</Button>}>
+      <Input placeholder="Título o autor" />
+    </InputGroup>
+  </Field>
+</div>
+```
+
+##### With an icon addon
+
+Icon addons are decorative and hidden from assistive technology.
+
+```tsx
+<div className="max-w-md">
+  <Field label="Ciudad">
+    <InputGroup prefixIcon={IconSearch}>
+      <Input placeholder="Cali" />
+    </InputGroup>
+  </Field>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `prefix` | `string` |  | Fixed text before the input: "https://", "COP". |
+| `suffix` | `string` |  | Fixed text after the input: ".com", "por persona". |
+| `prefixIcon` | `IconType` |  | Decorative icon before the input. |
+| `suffixIcon` | `IconType` |  | Decorative icon after the input. |
+| `action` | `ReactNode` |  | One button at the end, for an action that belongs to the field: Buscar, Copiar. |
+| `children` (required) | `ReactNode` |  | The `Input`. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **The `Field` label names the input;** text addons are plain visible text read in order, icon addons are hidden from assistive technology.
+- **One focus ring.** The input keeps its own focus ring and rises above the addons so it is never clipped.
+- The group is 44 px high and the border between parts is a single line with 3:1 contrast. The action is a normal 44 px button.
+- Addon text meets 4.5:1 on its tinted background in both modes.
+
+#### Content
+
+- Short: one or two words. Put units after the number, symbols before.
+
+#### Related
+
+- `Input`
+- `Field`
+- `Button`
+
+### SearchField
+
+A search box with a magnifier, a button that clears it and a line that says what was found.
+
+```tsx
+import { SearchField } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To filter a list that is on the page: a catalogue, an archive, a glossary.
+- To search a whole site, inside a `<search>` or a form with `role="search"`.
+
+#### When not to
+
+- Inside a `Field`: it already brings its label and its status line.
+- To choose one of a known list: use Combobox, which shows the options.
+
+#### Examples
+
+##### Search with its result
+
+You filter with `onValueChange` and say what was found in `status`: it shows under the field and screen readers announce it when it changes. The button and Escape clear the search and leave the focus in the field.
+
+```tsx
+<Buscador />
+```
+
+##### Empty
+
+With nothing written there is no button to clear. The placeholder gives an example of what can be searched; the label says where.
+
+```tsx
+<div className="max-w-sm">
+  <SearchField label="Buscar en el catálogo" placeholder="Título, autor o tema" />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `ref` | `Ref<HTMLInputElement>` |  |  |
+| `label` (required) | `string` |  | What is searched ("Buscar en el archivo"). Shown above the field unless `hideLabel`. |
+| `hideLabel` | `boolean` | `false` | Keeps the label for screen readers only. The magnifier alone tells sighted readers what the field is, so use it only where the page leaves no doubt about what is searched. |
+| `value` | `string` |  | The text of the search, when your state holds it. |
+| `defaultValue` | `string` | `''` |  |
+| `onValueChange` | `(value: string) => void` |  | Called with the text on every key, and with an empty string when it is cleared. |
+| `status` | `ReactNode` |  | What the search found ("3 textos encontrados"). Shown under the field and announced politely when it changes. |
+| …rest | `InputHTMLAttributes<HTMLInputElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Name:** the label is required. `hideLabel` keeps it for screen readers.
+- **Clear:** a 44 px button with a name, only when there is text. It leaves the focus in the field, and Escape does the same.
+- **Escape:** with nothing to clear it goes on, so a dialog that holds the field still closes.
+- **Results:** `status` is a live region. Say the number and the thing ("3 textos encontrados"), and say so when nothing was found.
+
+#### Content
+
+- The label says where the search looks: "Buscar en el archivo", not "Buscar".
+- The placeholder says what can be written: "Título, autor o tema".
+- When nothing is found, say what to try next near the list.
+
+#### Related
+
+- `Input`
+- `Combobox`
+- `EmptyState`
+
+### Fieldset
+
+Groups the fields that answer one question, with a title, help and an error of their own.
+
+```tsx
+import { Fieldset } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When a field's label needs the group to make sense: the "Ciudad" of a delivery address.
+- To split a long form into parts with a name.
+
+#### When not to
+
+- Around a single field: `Field` is enough.
+- Around a set of radios or checkboxes: `RadioGroup` and `CheckboxGroup` already are a fieldset.
+- To draw a box: it has no border. If the group needs one, put it inside a `Panel` or a `Card`.
+
+#### Examples
+
+##### Fields that answer one question
+
+The legend is read before the first field, so "Ciudad" is heard as the city of the delivery address.
+
+```tsx
+<div className="max-w-md">
+  <Fieldset legend="Dirección de envío" hint="Para enviarte el libro impreso.">
+    <Field label="Calle y número"><Input autoComplete="shipping street-address" /></Field>
+    <div className="grid gap-5 sm:grid-cols-2">
+      <Field label="Ciudad"><Input autoComplete="shipping address-level2" /></Field>
+      <Field label="Código postal"><Input autoComplete="shipping postal-code" inputMode="numeric" /></Field>
+    </div>
+  </Fieldset>
+</div>
+```
+
+##### An error of the whole group
+
+When no single field is wrong but the group is, the error belongs to the group.
+
+```tsx
+<div className="max-w-md">
+  <Fieldset legend="Cómo te avisamos" error="Escribe un correo o un teléfono para confirmarte el cupo.">
+    <Field label="Correo" optional><Input type="email" autoComplete="email" /></Field>
+    <Field label="Teléfono" optional><Input type="tel" autoComplete="tel" /></Field>
+  </Fieldset>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `legend` (required) | `ReactNode` |  | The question the whole group answers ("Dirección de envío"). Read before the first field of the group. |
+| `hint` | `ReactNode` |  | Help for the group, under the legend and read with it. Help for one field goes in that field. |
+| `error` | `ReactNode` |  | An error of the group as a whole ("Escribe un correo o un teléfono"). The error of one field goes in that field. |
+| `children` (required) | `ReactNode` |  | The fields. `disabled` on the group turns all of them off. |
+| …rest | `FieldsetHTMLAttributes<HTMLFieldSetElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Legend:** screen readers say it on entering the group, before the first field.
+- **Help and error:** joined to the group with `aria-describedby`; the error is announced when it appears.
+- **Disabled:** `disabled` on the group turns off every field in it, by the browser itself.
+
+#### Content
+
+- The legend is a noun phrase or a short question: "Dirección de envío", "¿Cómo te avisamos?".
+- The help says what the data is for, not how to fill in each field.
+
+#### Related
+
+- `Field`
+- `RadioGroup`
+- `CheckboxGroup`
+
+## Components: Navigation
+
+### Tabs
+
+Switches between related panels of content in the same place.
+
+```tsx
+import { Tabs } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To split one subject into 2–6 parallel views that the reader compares or picks between.
+
+#### When not to
+
+- For steps in a sequence: use Stepper.
+- For navigating to other pages: use links or Breadcrumbs.
+- When the reader needs to see two panels at once.
+
+#### Examples
+
+##### Program details
+
+Arrow keys move between tabs and show their panel; Tab goes from the list into the panel.
+
+```tsx
+<Tabs
+  label="Detalles del programa"
+  items={[
+    { value: 'resumen', label: 'Resumen', content: <p>Cuatro sábados de lectura y escritura, de 9 a 12 m.</p> },
+    { value: 'programa', label: 'Programa', content: <p>Sesión 1: la arquitectura del texto. Sesión 2: el punto de vista.</p> },
+    { value: 'precio', label: 'Precio', content: <p>$200.000 COP, con 10 % de descuento para antiguos participantes.</p> },
+    { value: 'pronto', label: 'Próximamente', content: <p>No disponible.</p>, disabled: true },
+  ]}
+/>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `TabItem[]` |  |  |
+| `value` | `string` |  |  |
+| `defaultValue` | `string` |  |  |
+| `onValueChange` | `(value: string) => void` |  |  |
+| `label` (required) | `string` |  | Names the set of tabs for screen readers ("Detalles del programa"). |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** `tablist` / `tab` / `tabpanel`, with `aria-selected` and `aria-controls`.
+- **Keyboard:** Left and Right (and Home, End) move and activate; only the selected tab is in the Tab order; Tab then goes into the panel.
+- **Target:** each tab is 44 px tall; the selected tab is shown by an underline and bold weight, not by colour alone.
+
+#### Content
+
+- Keep tab labels to one or two words.
+- Do not hide essential content in a tab the reader may never open.
+
+#### Related
+
+- `Accordion`
+- `Stepper`
+
+### Accordion
+
+Titles that expand and collapse their content in place.
+
+```tsx
+import { Accordion } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For FAQs and long secondary content the reader scans by title.
+
+#### When not to
+
+- For content everyone needs to read: show it.
+- For parallel views: use Tabs.
+
+#### Examples
+
+##### One open at a time
+
+Each title is a button inside a heading. Up and Down move between titles.
+
+```tsx
+<Accordion items={items} headingLevel={3} defaultValue={['cert']} />
+```
+
+##### Several open
+
+With `multiple`, opening one does not close the others.
+
+```tsx
+<Accordion items={items.map((it) => ({ ...it, title: `${it.title} (varias abiertas)` }))} multiple headingLevel={3} defaultValue={['cert', 'pago']} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `AccordionItem[]` |  |  |
+| `multiple` | `boolean` | `false` | Several sections can be open at once. By default opening one closes the others. |
+| `value` | `string[]` |  |  |
+| `defaultValue` | `string[]` | `[]` |  |
+| `onValueChange` | `(value: string[]) => void` |  |  |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the headings that wrap each title (2 to 6). Pick the one that follows the heading above the accordion. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** a heading containing a button with `aria-expanded` and `aria-controls`; the panel is a `region` labelled by its title.
+- **Keyboard:** Enter and Space toggle; Up, Down, Home and End move between titles.
+- Set `headingLevel` so the outline stays correct.
+- The chevron is decorative; state is conveyed by `aria-expanded`.
+
+#### Content
+
+- Write titles as the question or topic, not as "Más información".
+
+#### Related
+
+- `Tabs`
+
+### Breadcrumbs
+
+The path from the home page to where the reader is.
+
+```tsx
+import { Breadcrumbs } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- On pages two or more levels deep.
+
+#### When not to
+
+- As the only navigation, or on top-level pages.
+
+#### Examples
+
+##### Site path
+
+The last item is the current page: it is text, not a link.
+
+```tsx
+<Breadcrumbs items={[{ label: 'Inicio', href: '#inicio' }, { label: 'Educación', href: '#educacion' }, { label: 'La arquitectura del texto' }]} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `BreadcrumbItem[]` |  |  |
+| `label` | `string` |  | Accessible name of the navigation. Defaults to the localised "Ruta de navegación". |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Pattern:** `nav` labelled "Ruta de navegación" with an ordered list; the last item is `aria-current="page"` and is not a link.
+- Separators are decorative and hidden from screen readers.
+- Each link is 44 px tall.
+
+#### Content
+
+- Use the page's short name, not its full title.
+
+#### Related
+
+- `Link`
+- `Pagination`
+
+### Pagination
+
+Moves between numbered pages of a long list.
+
+```tsx
+import { Pagination } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For lists that are split into pages, such as the blog or the programme archive.
+
+#### When not to
+
+- For short lists: show them all.
+- For endless feeds: use a "load more" button.
+
+#### Examples
+
+##### In-page paging
+
+With `onPageChange` the items are buttons. The current page is `aria-current="page"`.
+
+```tsx
+<Demo />
+```
+
+##### As links
+
+With `hrefFor` the items are real links, so every page has its own address.
+
+```tsx
+<Pagination page={2} pageCount={6} hrefFor={(p) => `#pagina-${p}`} label="Páginas del blog" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `page` (required) | `number` |  | Current page, starting at 1. |
+| `pageCount` (required) | `number` |  |  |
+| `onPageChange` | `(page: number) => void` |  | Called with the new page. Use it for in-page paging (buttons). |
+| `hrefFor` | `(page: number) => string` |  | Builds the URL of a page. When given, items are real links (`<a href>`): better for search engines and "open in a new tab". |
+| `siblings` | `number` | `1` | Pages shown on each side of the current one. |
+| `label` | `string` |  |  |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Pattern:** `nav` labelled "Paginación" with the current page `aria-current="page"`.
+- With `hrefFor` the items are real links, so pages are addressable and work without scripts; with `onPageChange` they are buttons.
+- Previous and next say where they go; they are disabled at the ends.
+- Every item is 44×44 px.
+
+#### Content
+
+- Show at most seven items; the rest collapse into an ellipsis.
+
+#### Related
+
+- `Breadcrumbs`
+
+### Stepper
+
+Shows progress through a sequence of steps.
+
+```tsx
+import { Stepper } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Multi-step flows such as enrolment and checkout.
+
+#### When not to
+
+- For free navigation between views: use Tabs.
+
+#### Examples
+
+##### Enrolment steps
+
+Completed steps show a check, the current one is dark, and screen readers hear "paso 2 de 4, paso actual".
+
+```tsx
+<Stepper
+  current={1}
+  steps={[
+    { label: 'Datos', description: 'Quién eres' },
+    { label: 'Programa', description: 'Qué quieres tomar' },
+    { label: 'Pago', description: 'Tarjeta o PSE' },
+    { label: 'Confirmación' },
+  ]}
+/>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `steps` (required) | `Step[]` |  |  |
+| `current` (required) | `number` |  | Index of the current step, starting at 0. Earlier steps are shown as completed. |
+| …rest | `HTMLAttributes<HTMLOListElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Pattern:** an ordered list; the current step is `aria-current="step"`.
+- Each step has hidden text that says "paso 2 de 4" and whether it is done or current, so state is never only colour.
+- It shows progress; it is not interactive.
+
+#### Content
+
+- Name steps with nouns ("Pago"), one or two words.
+
+#### Related
+
+- `Tabs`
+- `Progress`
+
+### NavMenu
+
+The vertical navigation of an app or dashboard: links with icons, groups that open, the current page marked.
+
+```tsx
+import { NavMenu } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- As the sidebar of the Altazor CRM or any app with more than five destinations.
+- Two levels at most: a group and its pages.
+- `onNavigate` for single-page apps; without it the links work as ordinary links.
+
+#### When not to
+
+- The top navigation of a reading site: use plain links in a header.
+- Deeper than two levels.
+- Using it for steps (Stepper) or sections of one page (TableOfContents).
+
+#### Examples
+
+##### Side navigation
+
+Real links: `href` is required on every item that goes somewhere, and `value` marks the current one with `aria-current="page"`. `onNavigate` lets a single-page app handle the click itself; Ctrl, Cmd and middle clicks still open the link normally. A parent with `children` is a button that opens its group; it opens by itself when the current page is inside it.
+
+```tsx
+<Demo start="narrativa" />
+```
+
+##### Collapsed
+
+`collapsed` shows only the icons. Names stay in the page for screen readers, and a native tooltip shows the name on hover. Use it for flat menus: a parent without its own `href` has nowhere to go when collapsed, so it is left out.
+
+```tsx
+<Demo collapsed />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `NavMenuItem[]` |  |  |
+| `value` (required) | `string` |  | The `key` of the current page. |
+| `onNavigate` | `(key: string) => void` |  | Lets a single-page app handle the click. Ctrl, Cmd, Shift and middle clicks are left to the browser. |
+| `label` | `string` |  | Names the landmark. Defaults to "Navegación principal"; give each one a different name when the page has more than one. |
+| `collapsed` | `boolean` | `false` | Icons only. The names stay in the page for screen readers and appear as a tooltip. A group without its own `href` is left out. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **A `nav` landmark** named by `label`; give each one a different name if the page has more than one.
+- **Real links.** The current page has `aria-current="page"`, a stronger fill and a brand-coloured marker on the left, so it is not only a colour.
+- **Groups are disclosure buttons** with `aria-expanded` and `aria-controls`; Enter and Space open and close them. Tab visits every link in order; there is no roving focus to learn.
+- Items are 44 px high. A disabled item is plain text with `aria-disabled`, outside the Tab order.
+- **Collapsed:** the names remain in the page for screen readers and become a tooltip for the eye.
+
+#### Content
+
+- One or two words per item, nouns for places ("Personas"), not verbs.
+
+#### Related
+
+- `Breadcrumbs`
+- `Tabs`
+- `Pagination`
+
+### SkipLink
+
+The first link of the page. It takes keyboard readers past the menu to the text.
+
+```tsx
+import { SkipLink } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- On every page with a menu or a header that repeats, as the first thing in the `<body>`.
+
+#### When not to
+
+- Hidden for good: a link that never shows when it has the focus leaves keyboard readers lost.
+- One for each region: one or two are useful, ten are another menu.
+
+#### Examples
+
+##### The first link of the page
+
+Put it before the menu. Press Tab to see it: it appears at the top corner of the window, and Enter takes the focus to the text.
+
+```tsx
+<div>
+  <SkipLink href="#texto-del-ejemplo" />
+  <nav aria-label="Menú del ejemplo">
+    <ul className="m-0 flex list-none gap-4 p-0">
+      <li><a href="#revista">Revista</a></li>
+      <li><a href="#talleres">Talleres</a></li>
+    </ul>
+  </nav>
+  <div id="texto-del-ejemplo" tabIndex={-1} className="kafka-focus mt-4">El texto empieza aquí.</div>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `href` (required) | `string` |  | Where the content starts: `#` and the id of the `<main>`. Give that element `tabIndex={-1}` so it can take the focus. |
+| …rest | `AnchorHTMLAttributes<HTMLAnchorElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Keyboard:** it answers WCAG 2.4.1 (bypass blocks). It is in the tab order all the time and shows only with the focus.
+- **Target:** give the content an `id` and `tabIndex={-1}`, so the focus really moves there and not only the scroll.
+- **Single-page apps:** if the `#` is your router's, handle the click: `preventDefault()` and `focus()` on the content.
+- **Above everything:** it sits in the highest layer, over a sticky header.
+
+#### Content
+
+- "Saltar al contenido" by default. Name the target when it helps: "Saltar al poema".
+
+#### Related
+
+- `NavMenu`
+- `VisuallyHidden`
+
+## Components: Overlays
+
+### Popover
+
+A small non-modal panel anchored to a button.
+
+```tsx
+import { Popover } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For extra controls or information that belong to one button, such as filters.
+
+#### When not to
+
+- For anything that must be answered first: use Modal.
+- For a short hint: use Tooltip.
+- For a list of actions: use Menu.
+
+#### Examples
+
+##### Filter panel
+
+Not modal: Esc, a click outside or moving focus away closes it, and focus returns to the button.
+
+```tsx
+<Popover label="Filtrar programas" trigger={(p) => <Button variant="outline" {...p}>Filtrar</Button>}>
+  <div className="flex w-64 flex-col gap-4">
+    <Field label="Buscar"><Input placeholder="Título del programa" /></Field>
+    <Button>Aplicar</Button>
+  </div>
+</Popover>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` (required) | `(props: PopoverTriggerProps) => ReactNode` |  | Renders the button that opens the panel. |
+| `label` (required) | `string` |  | Names the panel for screen readers. |
+| `children` (required) | `ReactNode` |  |  |
+| `placement` | `Placement` | `'bottom-start'` |  |
+| `open` | `boolean` |  |  |
+| `defaultOpen` | `boolean` | `false` |  |
+| `onOpenChange` | `(open: boolean) => void` |  |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** the button gets `aria-expanded` and `aria-controls`; the panel is `role="dialog"` in the top layer.
+- **Keyboard:** opening moves focus to the first control; Esc closes and returns focus to the button; moving focus out closes it.
+- A click outside closes it without stealing focus.
+
+#### Content
+
+- Keep it short; if it needs scrolling, use a Drawer.
+
+#### Related
+
+- `Menu`
+- `Modal`
+- `Tooltip`
+
+### Menu
+
+A list of actions opened from a button.
+
+```tsx
+import { Menu } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For three or more related actions that don't need to be always visible.
+
+#### When not to
+
+- For navigation: use links or Breadcrumbs.
+- For choosing a value: use Select or Combobox.
+
+#### Examples
+
+##### Actions menu
+
+Opens with Enter, Space or the arrow keys. Type a letter to jump to an item. Items that navigate are links.
+
+```tsx
+<Menu
+  label="Acciones de la inscripción"
+  trigger={(p) => <Button variant="outline" TrailingIcon={IconChevronDown} {...p}>Acciones</Button>}
+  items={[
+    { label: 'Ver detalle', href: '#detalle' },
+    { label: 'Marcar como pagada', Icon: IconCheck, onSelect: () => undefined },
+    { label: 'Reenviar correo', disabled: true },
+    { separator: true },
+    { label: 'Cancelar inscripción', Icon: IconClose, tone: 'danger', onSelect: () => undefined },
+  ]}
+/>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` (required) | `(props: MenuTriggerProps) => ReactNode` |  |  |
+| `items` (required) | `MenuItem[]` |  |  |
+| `label` (required) | `string` |  | Names the menu for screen readers. |
+| `placement` | `Placement` | `'bottom-start'` |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** `menu` with `menuitem` entries; the button has `aria-haspopup="menu"` and `aria-expanded`.
+- **Keyboard:** Enter, Space, Down or Up open it; arrows, Home and End move; typing a letter jumps to a matching item; Esc closes and returns focus; Tab closes it.
+- Items that navigate are links. Dangerous items use the danger colour and the label says what it does; disabled items stay in the list.
+- Items are 44 px tall.
+
+#### Content
+
+- Start labels with a verb. Put the destructive action last, after a separator.
+
+#### Related
+
+- `Popover`
+- `Button`
+
+### Tooltip
+
+A short label that describes a control on focus or hover.
+
+```tsx
+import { Tooltip } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To add a brief description to an icon button.
+
+#### When not to
+
+- For essential information: put it in the page.
+- For interactive content: use Popover.
+- On touch-only features: hover doesn't exist there.
+
+#### Examples
+
+##### On an icon button
+
+Shown on keyboard focus or after hovering; Esc hides it. The icon button already has a name: the tooltip adds a short description.
+
+```tsx
+<div className="flex h-24 items-end">
+  <Tooltip content="Cierra el panel y descarta los cambios">
+    <IconButton Icon={IconClose} label="Cerrar" variant="outline" />
+  </Tooltip>
+</div>
+```
+
+##### Placements
+
+The arrow always points at the control it describes. The tooltip flips to the opposite side when there is no room.
+
+```tsx
+<div className="flex flex-wrap items-center justify-center gap-24 px-24 py-16">
+  {(['top', 'bottom', 'left', 'right'] as const).map((placement) => {
+    const label = { top: 'Arriba', bottom: 'Abajo', left: 'Izquierda', right: 'Derecha' }[placement]
+    return (
+      <Tooltip key={placement} placement={placement} content={`Aparece ${label.toLowerCase()}`}>
+        <IconButton Icon={IconClose} label={label} variant="outline" />
+      </Tooltip>
+    )
+  })}
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `content` (required) | `string` |  | The text. Short, and never the only place a fact appears: touch and some screen readers will not show it. |
+| `children` (required) | `ReactElement<Record<string, unknown>>` |  | The one control it describes. It receives `aria-describedby`. |
+| `placement` | `Placement` | `'top'` |  |
+| `anchorClassName` | `string` |  | Classes for the wrapper around the control, for example `flex w-full` when the control fills its row. |
+| `delay` | `number` | `400` | Milliseconds before it shows on hover. Focus shows it at once. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Pattern:** `role="tooltip"` linked with `aria-describedby`, so it is read as a description.
+- It shows on keyboard focus and after a short hover delay; Esc hides it; the pointer can move onto it (WCAG 1.4.13).
+- It never holds links or buttons.
+- **Arrow:** it always points at the centre of the control, on any side (`top`, `bottom`, `left`, `right`). When there is no room the tooltip flips to the opposite side and the arrow follows.
+
+#### Content
+
+- One short sentence, no full stop needed.
+
+#### Related
+
+- `Icon button`
+- `Popover`
+
+### Modal
+
+A dialog that blocks the page until it is answered or closed.
+
+```tsx
+import { Modal } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For a task or decision that needs the reader's full attention.
+
+#### When not to
+
+- For information the reader can ignore: use Alert or Popover.
+- For marketing prompts on page load.
+
+#### Examples
+
+##### Form in a dialog
+
+The page behind is inert, Tab stays inside, Esc closes, and focus returns to the button that opened it.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` (required) | `boolean` |  |  |
+| `onOpenChange` (required) | `(open: boolean) => void` |  | Called with `false` when the dialog is closed by Esc, the close button or a click on the backdrop. |
+| `title` (required) | `ReactNode` |  | The dialog's name, shown as its heading. Required: a dialog without a name is announced as just "dialog". |
+| `description` | `ReactNode` |  | Short text under the title, read as the dialog's description. |
+| `children` | `ReactNode` |  |  |
+| `actions` | `ReactNode` |  | Buttons at the bottom. Put the main action last. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |  |
+| `dismissible` | `boolean` | `true` | Whether a click on the backdrop closes the dialog. Turn it off when closing would lose work. |
+| `role` | `'dialog' \| 'alertdialog'` |  | `alertdialog` interrupts with a message that needs an answer (ConfirmDialog uses it when the action destroys something). |
+| `side` | `'center' \| 'start' \| 'end' \| 'bottom'` | `'center'` | Used by Drawer. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Built on the native `<dialog>`:** the page behind is inert, focus stays inside, Esc closes.
+- It is labelled by its title and described by its description; focus starts on the first control and returns to the opener on close.
+- The page doesn't scroll while it's open. Motion is removed under reduced motion.
+- The close button is 44 px.
+
+#### Content
+
+- Title says what the dialog is for. Primary action on the right.
+
+#### Related
+
+- `Drawer`
+- `Confirm dialog`
+
+### Drawer
+
+A modal panel anchored to an edge of the screen.
+
+```tsx
+import { Drawer } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For filters, settings or longer forms that keep context with the page.
+
+#### When not to
+
+- For short confirmations: use Confirm dialog.
+
+#### Examples
+
+##### Side panel
+
+Same behaviour as a modal, anchored to an edge.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `side` | `'start' \| 'end' \| 'bottom'` | `'end'` | Edge it slides from. `end` is the right edge in left-to-right languages. |
+| …rest | `ModalProps` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- Same behaviour as Modal.
+- `side` is `start`, `end` or `bottom`; on small screens it takes the full width.
+
+#### Content
+
+- Use `bottom` for phone-first flows.
+
+#### Related
+
+- `Modal`
+
+### ConfirmDialog
+
+Asks the reader to confirm an action.
+
+```tsx
+import { ConfirmDialog } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Before actions that are hard to undo.
+
+#### When not to
+
+- For routine actions that can be undone.
+
+#### Examples
+
+##### Destructive action
+
+In the `danger` tone, focus starts on Cancel and a click outside does not close the dialog.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` (required) | `boolean` |  |  |
+| `onOpenChange` (required) | `(open: boolean) => void` |  |  |
+| `title` (required) | `string` |  |  |
+| `description` (required) | `ReactNode` |  | What will happen, in a sentence. Say the consequence, not "Are you sure?". |
+| `onConfirm` (required) | `() => void` |  | Called when the person confirms. The dialog closes afterwards. |
+| `confirmLabel` | `string` |  |  |
+| `cancelLabel` | `string` |  |  |
+| `tone` | `'default' \| 'danger'` | `'default'` | `danger` is for actions that destroy something: focus starts on Cancel, and a click outside does not close the dialog. |
+
+#### Accessibility
+
+- Built on Modal.
+- In the `danger` tone focus starts on Cancel and a click outside does not close it, so the destructive action takes a deliberate step.
+- The confirm button repeats the action ("Eliminar relato"), not "Aceptar".
+
+#### Content
+
+- Say what will be lost.
+
+#### Related
+
+- `Modal`
+
+### NotificationCenter
+
+A bell with an unread count that opens a list of notifications the reader can review later.
+
+```tsx
+import { NotificationCenter } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- App-level notifications that stay until the reader deals with them: payments confirmed, schedule changes.
+- Controlled: the page owns the items, the read state and what dismissing means.
+
+#### When not to
+
+- Feedback that must appear right now: use Toast.
+- A long history: link to a page with "Ver todas" in the footer.
+
+#### Examples
+
+##### With unread items
+
+The bell's name includes the count. The page owns the list, what "read" means and what dismissing does.
+
+```tsx
+<Demo />
+```
+
+##### Nothing yet
+
+With no items the panel says so, in words, instead of opening empty.
+
+```tsx
+<NotificationCenter items={[]} onRead={() => {}} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `NotificationItem[]` |  |  |
+| `onRead` (required) | `(id: string) => void` |  | Called when the reader marks one as read. The page owns the list and the read state. |
+| `onReadAll` | `() => void` |  |  |
+| `onDismiss` | `(id: string) => void` |  | Adds a Dismiss button to every item. |
+| `footer` | `ReactNode` |  | Content under the list, such as a "Ver todas" link. |
+| `placement` | `'bottom-start' \| 'bottom-end'` | `'bottom-end'` |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **The bell's name includes the count** ("Notificaciones, 2 sin leer"); unread items say "Sin leer" in text, not only by weight and tint.
+- **Built on Popover:** it is not modal. Opening moves focus inside; Esc closes and returns focus to the bell.
+- **Focus is never lost:** marking an item read or dismissing it keeps focus inside the panel even when the item disappears.
+- Each item has named buttons ("Marcar como leída: Pago confirmado", "Descartar: …"), both 44 px. Title, body and time are 4.5:1 on the panel and on the unread tint.
+
+#### Content
+
+- Titles say what happened; times arrive already formatted for the reader ("Hace 5 min").
+
+#### Related
+
+- `Toast`
+- `Popover`
+- `CountBadge`
+
+## Components: Reading
+
+### Prose
+
+The reading column: styles paragraphs, headings, lists, links, block quotes and rules inside a 66-character line.
+
+```tsx
+import { Prose } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For any text longer than a paragraph: articles, blog posts, programme descriptions, contest rules.
+- As the container that the other reading components (epigraph, drop cap, pull quote, footnotes) live in.
+
+#### When not to
+
+- For interface text such as labels and buttons: those use the UI type and the components themselves.
+- With `fullWidth` on long texts: past 75 characters the eye loses its place when it returns to the margin.
+- To style content you do not control by overriding it: change the content, or add a token.
+
+#### Examples
+
+##### A full text
+
+The reading column styles headings, lead, paragraphs, lists, links and rules. It composes with the other reading components.
+
+```tsx
+<Prose as="article" aria-label="Ejemplo de texto">
+  <Epigraph attribution="Texto de ejemplo">Escribir es aprender a quedarse un rato más en la frase.</Epigraph>
+  <h2>La arquitectura del texto</h2>
+  <p className={proseLead}>Un buen comienzo no explica: coloca al lector en una habitación y le deja ver qué hay en ella.</p>
+  <DropCap>
+    Todo texto empieza con una decisión sobre dónde poner la cámara. Quien escribe elige qué se ve primero, qué queda fuera de campo y cuánto tarda la luz en llegar al fondo<Footnote n={1} />.
+  </DropCap>
+  <p>
+    La medida de la línea importa tanto como la frase: entre 45 y 75 caracteres, el ojo vuelve al margen izquierdo sin perderse. Más información en el{' '}
+    <a href="#programa">programa del taller</a>.
+  </p>
+  <PullQuote attribution="Cuaderno de clase">La puntuación es la respiración del texto.</PullQuote>
+  <h3>Tres ejercicios</h3>
+  <ul>
+    <li>Describe una cocina sin nombrar ningún objeto que se use para cocinar.</li>
+    <li>Reescribe el primer párrafo quitando todos los adjetivos.</li>
+    <li>Cuenta la misma escena desde el objeto más pequeño de la habitación<Footnote n={2} />.</li>
+  </ul>
+  <hr />
+  <Figure src="/portada.svg" alt="Una luna dorada sobre dos colinas oscuras" caption="La luz llega siempre tarde al fondo del cuadro." credit="Ilustración de ejemplo" />
+  <Footnotes>
+    <FootnoteItem n={1}>La imagen es una licencia de trabajo: sirve para pensar la escena, no para citarla.</FootnoteItem>
+    <FootnoteItem n={2}>Es un ejercicio clásico de los talleres de narrativa breve.</FootnoteItem>
+  </Footnotes>
+</Prose>
+```
+
+##### Full width
+
+By default a column stops at 66 characters. `fullWidth` lets short texts, such as a card description, fill their container.
+
+```tsx
+<Prose fullWidth>
+  <p>Un párrafo corto dentro de un contenedor que ya fija su ancho.</p>
+</Prose>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` |  | Element to render. Use `article` for a full text, `div` inside a layout that already has one. |
+| `fullWidth` | `boolean` | `false` | Lets the text fill its container instead of stopping at the reading measure (66ch). Prefer the default for anything longer than a paragraph. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Measure:** 66 characters by default (`measure.reading`), inside the 45–75 comfort range. `readingStyle()` narrows or widens it to 45 or 75. The Fraunces font set uses 61 (42 to 69), because Inter is wider.
+- **Contrast:** text is held to 7:1 (WCAG AAA) on page and surface, in both modes.
+- **Links** are always underlined (not distinguished by colour alone), with distinct hover and visited colours, all checked for contrast.
+- **Headings** keep their native level (`h2`–`h4`); the visual size is separate from the level, so the outline stays correct. `text-wrap: balance` avoids one-word last lines.
+- **Zoom and size:** sizes are relative to the reading size preference (`--kafka-reading-scale`), and text reflows up to 400 % zoom.
+- Block quotes directly inside the column get the gold rule; `PullQuote` and `Epigraph` are figures and do not.
+
+#### Content
+
+- Write one idea per paragraph and let the paragraph break do the work of white space.
+- Put the first heading at `h2`; the page title is the `h1`.
+- Link text says where the link goes ("programa del taller"), never "aquí".
+
+#### Related
+
+- `DropCap`
+- `PullQuote`
+- `Footnotes`
+- `ReadingSettings`
+
+### PullQuote
+
+A quotation set apart from the text with a gold rule, in the reading typeface and italic.
+
+```tsx
+import { PullQuote } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To lift one memorable line out of a long text, or to quote a source at length.
+- At most one or two per article; they are a pause, not a rhythm.
+
+#### When not to
+
+- As a replacement for the original sentence: if it is only in the pull quote, a reader who skips it misses it. Repeat, do not move.
+- For testimonials with a photo and a name: use a card.
+- Gold text. The rule is gold (3:1 border gold); the words stay ink.
+
+#### Examples
+
+##### With attribution
+
+Use it for a line you want the reader to remember, taken from the text itself or from a source.
+
+```tsx
+<PullQuote attribution="Cuaderno de clase, 2026">Escribir es decidir qué no se dice.</PullQuote>
+```
+
+##### Without attribution
+
+A line taken from the same text needs no attribution.
+
+```tsx
+<PullQuote>La puntuación es la respiración del texto.</PullQuote>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  | The quoted text. |
+| `attribution` | `ReactNode` |  | Who said it: a name, or a name and a work. Rendered in a `figcaption`. |
+| `cite` | `string` |  | URL of the source, exposed as the `cite` attribute of the block quote. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Semantics:** `figure` with a `blockquote`, and a `figcaption` for the attribution. `cite` carries the source URL.
+- **Contrast:** quote and attribution are 7:1; the rule is 3:1 against the page (non-text contrast).
+- Screen readers announce it as a figure with a caption; the dash before the author is decorative text and reads as a pause.
+
+#### Content
+
+- Keep it under about 20 words.
+- Attribute with a name and, if useful, a work: "Cuaderno de clase, 2026".
+
+#### Related
+
+- `Prose`
+- `Epigraph`
+
+### Footnote
+
+A numbered call in the text, a list of notes at the end, and a link back from each note.
+
+```tsx
+import { Footnote } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For sources, asides and clarifications that would interrupt the sentence.
+- In long texts that will be read on screen and cited.
+
+#### When not to
+
+- For essential information: if the reader must know it, it belongs in the text.
+- For many notes in a short text: the back-and-forth costs more than the note.
+- Numbering by hand in two places: use the same `n` and `idPrefix` on the call and the item.
+
+#### Examples
+
+##### Notes in a text
+
+The call links to the note and the note links back. Use the same `n` and `idPrefix` on both sides.
+
+```tsx
+<Prose>
+  <p>
+    El taller usa una selección de cuentos breves<Footnote n={1} /> y algunos fragmentos de novelas<Footnote n={2} />.
+  </p>
+  <Footnotes>
+    <FootnoteItem n={1}>Los cuentos se envían por correo una semana antes de cada sesión.</FootnoteItem>
+    <FootnoteItem n={2}>Los fragmentos se leen en voz alta durante la clase.</FootnoteItem>
+  </Footnotes>
+</Prose>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `n` (required) | `number \| string` |  | The note number, as shown in the text and in the list. |
+| `idPrefix` | `string` | `'fn'` | Id prefix shared with `Footnotes` and `FootnoteItem`. Defaults to `fn`. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Call:** a link with an accessible name ("Nota 1") that jumps to the note. It is 24 px square, which meets WCAG 2.5.8 (inline links in a sentence are exempt from the 44 px target of other controls); its hover state is token-backed.
+- **Note:** a `doc-endnotes` section named "Notas" (not an `aside`, which would nest a landmark inside the article), with an ordered list.
+- **Back link:** each note ends with a 44 px link named "Volver al texto" that returns focus to the call.
+- **Target:** the note you jumped to is highlighted (`:target`), with 7:1 contrast.
+
+#### Content
+
+- Put the call after the punctuation or the word it refers to, with no space before it.
+- Keep each note to one or two sentences.
+
+#### Related
+
+- `Prose`
+
+### Verse
+
+A poem: verse breaks and stanzas are kept, and long verses wrap with a hanging indent.
+
+```tsx
+import { Verse } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For poems and song lyrics you have the right to publish, and for any text where line breaks are part of the meaning.
+
+#### When not to
+
+- For prose with hard line breaks: it will not reflow on narrow screens.
+- For an excerpt you do not have the rights to show.
+- As a table of two columns: a poem is not a layout.
+
+#### Examples
+
+##### A poem
+
+One verse per line, a blank line between stanzas. The last verse is long on purpose: it shows the hanging indent.
+
+```tsx
+<div className="max-w-sm">
+  <Verse text={poem} attribution="Poema de ejemplo" />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` (required) | `string` |  | The poem as plain text: one verse per line, a blank line between stanzas. |
+| `attribution` | `ReactNode` |  | Author, title or source, shown below the poem. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Structure:** one `p` per stanza and one block per verse, so screen readers pause between stanzas and verses.
+- **Hanging indent:** a wrapped verse indents so it reads as one line, not two.
+- **Contrast:** 7:1, in the reading typeface.
+- Set `lang` on the component if the poem is not in the language of the page.
+
+#### Content
+
+- Pass the poem as plain text: a blank line between stanzas, one verse per line.
+- Put the author and title in `attribution`, not in the text.
+
+#### Related
+
+- `Epigraph`
+
+### Epigraph
+
+A short quotation that opens a text, set to the right in a softer tone.
+
+```tsx
+import { Epigraph } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To open an essay, a story or a chapter with one or two lines from another writer.
+
+#### When not to
+
+- For a quotation in the middle of the text: use `PullQuote` or a block quote.
+- For more than two or three lines: it stops being an epigraph.
+
+#### Examples
+
+##### Opening a text
+
+Short, set to the right, before the first heading.
+
+```tsx
+<Epigraph attribution="Texto de ejemplo">Todo comienzo es una promesa que el final tendrá que cumplir.</Epigraph>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` (required) | `ReactNode` |  |  |
+| `attribution` | `ReactNode` |  | Author and, optionally, the work. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Semantics:** `figure`, `blockquote` and `figcaption`.
+- **Contrast:** the text and the attribution are 4.5:1 or better in both modes (softer than body text, by design, and still passing).
+- The softer tone is the only difference from body text; the size stays at the reading quote size.
+
+#### Content
+
+- Attribute with the author and, when it helps, the work.
+- Credit the translator if the quotation is translated.
+
+#### Related
+
+- `PullQuote`
+- `Verse`
+
+### DropCap
+
+A paragraph whose first letter is a large gold initial, made with CSS so the text stays one ordinary paragraph.
+
+```tsx
+import { DropCap } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Once, at the start of a long text, to mark the entrance.
+
+#### When not to
+
+- More than once per text, or on short texts: it stops marking a beginning.
+- On a paragraph that starts with a number or a symbol.
+- Inside a narrow column (under about 30 characters): the initial takes too much of the line.
+
+#### Examples
+
+##### First paragraph
+
+One per text, at its start. Quotes and dashes before the first letter are taken into the initial by the browser.
+
+```tsx
+<div className="max-w-xl">
+  <DropCap>
+    Cuando abrió la puerta, la casa ya había empezado a hablar. Eran ruidos pequeños, de tablas que se acomodan y de agua que baja por las paredes, y ella los escuchó con la atención de quien aprende un idioma.
+  </DropCap>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+
+#### Accessibility
+
+- **Assistive tech:** nothing is added or split: the paragraph reads exactly as written, because the initial is `::first-letter`, not a separate element.
+- **Contrast:** the initial is 4.5:1 or better on the page (it is large text) in both modes.
+- Opening quotes or dashes before the first letter are included in the initial by the browser.
+
+#### Content
+
+- Start with a full word, not a single-letter word, so the initial is not read as a word of its own.
+
+#### Related
+
+- `Prose`
+
+### ReadingProgress
+
+A thin bar that fills as the reader moves through the text.
+
+```tsx
+import { ReadingProgress } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- At the top of long reads (more than a few screens) to show how much is left.
+
+#### When not to
+
+- As the only way to know where you are: a table of contents or headings also help.
+- On short pages.
+- To show progress of a task such as a form: it is for reading position.
+
+#### Examples
+
+##### Controlled value
+
+Pass `value` (0 to 100) when you track progress yourself. `position="static"` keeps the bar in the flow.
+
+```tsx
+<div className="flex max-w-md flex-col gap-4">
+  <ReadingProgress value={0} position="static" label="Progreso 0" />
+  <ReadingProgress value={40} position="static" label="Progreso 40" />
+  <ReadingProgress value={100} position="static" label="Progreso 100" />
+</div>
+```
+
+##### Follows the scroll
+
+Without `value`, the bar fixes itself to the top of the viewport and follows the page (or `targetRef`, the element being read).
+
+```tsx
+<ReadingProgress label="Progreso de la página" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` |  | Progress from 0 to 100. When omitted, the bar follows the scroll position through `targetRef` (or the whole page). |
+| `targetRef` | `RefObject<HTMLElement \| null>` |  | The element being read. Progress is how far its content has scrolled past the top of the viewport. |
+| `position` | `'fixed' \| 'static'` | `'fixed'` | `fixed` sticks to the top of the viewport; `static` sits in the flow (for layouts that place it themselves). |
+| `label` | `string` |  | Accessible name. Defaults to the localised "Reading progress". |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Role:** `progressbar` with an accessible name, `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (rounded).
+- **Contrast:** the gold fill is 3:1 against the page (non-text contrast).
+- **Reduced motion:** the width transition is removed under `prefers-reduced-motion`.
+- **Performance:** scroll updates are throttled to one per animation frame, with passive listeners.
+
+#### Content
+
+- Give it an accessible name that says what it measures ("Progreso de lectura").
+
+#### Related
+
+- `TableOfContents`
+
+### TableOfContents
+
+A navigation list of the sections of a text, with the current one marked.
+
+```tsx
+import { TableOfContents } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For texts with three or more sections, beside or above the article.
+
+#### When not to
+
+- For a short text: headings are enough.
+- To navigate between pages: use the navigation of the site.
+
+#### Examples
+
+##### With a current section
+
+Pass `activeId` to mark a section yourself. Without it, the component watches the headings while the reader scrolls.
+
+```tsx
+<div className="max-w-xs">
+  <TableOfContents items={items} activeId="toc-metodo" />
+  <Prose className="sr-only">
+    <h2 id="toc-intro">Introducción</h2>
+    <h2 id="toc-metodo">El método</h2>
+    <h3 id="toc-ejercicios">Ejercicios</h3>
+    <h2 id="toc-cierre">Cierre</h2>
+  </Prose>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `TocItem[]` |  |  |
+| `title` | `string` |  | Heading above the list. Defaults to the localised "On this page". |
+| `activeId` | `string` |  | Id of the section that is current. When omitted, the component watches the headings as the reader scrolls. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Landmark:** a `nav` named by its title, with an ordered list of links to `#id`.
+- **Current section:** `aria-current="location"` plus a gold marker and bold text (not colour alone). Follows the headings while scrolling, or is controlled with `activeId`.
+- **Targets:** each link is at least 44 px tall.
+- **Order:** the same as the headings, so the keyboard order matches the visual order.
+
+#### Content
+
+- Use the heading text, shortened if needed.
+- Two levels at most.
+
+#### Related
+
+- `Prose`
+- `ReadingProgress`
+
+### ReadingSettings
+
+The reader's controls: text size, line width, typeface, theme and contrast.
+
+```tsx
+import { ReadingSettings } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- On long reads where comfort matters: articles, books, the library.
+
+#### When not to
+
+- For site-wide preferences: this panel is about the text being read.
+- With no way to save the choice: tell the user it will reset, or persist the object in your own storage.
+
+#### Examples
+
+##### Controlled panel
+
+The panel reports a `ReadingPreferences` object; `readingStyle(prefs)` turns it into the CSS variables that `Prose` reads. Save the object in your own storage if you want it to persist.
+
+```tsx
+<Demo />
+```
+
+##### With contrast
+
+`showContrast` adds the contrast group. "Automático" needs nothing from you: the tokens follow the device. For the other two, set `data-contrast` on `<html>` to `normal` or `more`, or let `ThemeProvider` do it.
+
+```tsx
+<Contraste />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `ReadingPreferences` |  |  |
+| `onChange` (required) | `(next: ReadingPreferences) => void` |  |  |
+| `showTheme` | `boolean` | `true` | Hide the theme group when the page already has its own toggle. |
+| `showContrast` | `boolean` | `false` | Show the contrast group: automatic, normal or high. Only when the page applies the choice with `data-contrast`. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Groups:** each choice is a `fieldset` with a `legend`; options are native radio inputs, so arrow keys and the group semantics are free.
+- **Size:** minus and plus buttons with accessible names, disabled at the limits, and a live value ("113%").
+- **Targets:** every option is at least 44 px tall.
+- **Focus:** the ring shows on the visible option, not on the hidden input.
+- **Theme** is reported but not applied by the component: apply it where you manage the page theme (`data-theme`).
+- **Contrast:** hidden unless you ask for it with `showContrast`, because the page has to apply it (`data-contrast`). "Automatic" follows the contrast the reader's device asks for (`prefers-contrast`).
+- **Typeface:** "serif" is Literata and "sans" is the interface face, in every font set. Under `data-kafka-font-set="fraunces"` the text starts in Inter, so start the panel at `font: 'sans'`; headings and quotes keep Fraunces whatever the reader picks.
+
+#### Content
+
+- Keep labels to one or two words.
+
+#### Related
+
+- `Prose`
+
+### PrevNext
+
+Links to the texts before and after this one, with their titles.
+
+```tsx
+import { PrevNext } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- At the end of an article that belongs to a series or a sequence.
+
+#### When not to
+
+- For "related articles": it is a sequence, not a recommendation.
+
+#### Examples
+
+##### Previous and next
+
+Use real titles, not "Previous article".
+
+```tsx
+<PrevNext prev={{ href: '#anterior', title: 'La arquitectura del texto' }} next={{ href: '#siguiente', title: 'Umbrales de lo cotidiano' }} />
+```
+
+##### First text of a series
+
+With no previous text, the next one keeps its place on the right.
+
+```tsx
+<PrevNext label="Primer texto de la serie" next={{ href: '#siguiente', title: 'Umbrales de lo cotidiano' }} />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `prev` | `PrevNextLink` |  |  |
+| `next` | `PrevNextLink` |  |  |
+| `label` | `string` |  | Accessible name of the navigation. Defaults to the localised "More to read". Give each one a different name if a page has more than one. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Landmark:** a `nav` with an accessible name; give each one a different name if a page has several.
+- **Links:** real `<a href>` with `rel="prev"` and `rel="next"`; the whole card is the link, at least 44 px tall.
+- **Arrows** are decorative; the direction is in text.
+
+#### Content
+
+- Show the real title of the destination.
+
+#### Related
+
+- `TableOfContents`
+
+### Figure
+
+An image with a caption and a credit, cropped to a ratio.
+
+```tsx
+import { Figure } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For photographs and illustrations that belong to the text.
+
+#### When not to
+
+- For decorative images in the layout: use a CSS background, or `alt=""`.
+- For a screenshot of text: put the text in the page.
+
+#### Examples
+
+##### Image with caption and credit
+
+The alt text says what the image shows; the caption says why it is here.
+
+```tsx
+<div className="max-w-xl">
+  <Figure src="/portada.svg" alt="Una luna dorada sobre dos colinas oscuras" caption="La luz llega siempre tarde al fondo del cuadro." credit="Ilustración de ejemplo" />
+</div>
+```
+
+##### Ratios
+
+Crop to a ratio so a page does not jump while images load.
+
+```tsx
+<div className="grid max-w-xl grid-cols-2 gap-4">
+  <Figure src="/portada.svg" alt="Una luna dorada sobre dos colinas oscuras" ratio="1/1" />
+  <Figure src="/portada.svg" alt="Una luna dorada sobre dos colinas oscuras" ratio="3/4" />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` (required) | `string` |  |  |
+| `alt` (required) | `string` |  | Describes the image for people who cannot see it. Required. Pass `""` only when the image is purely decorative. |
+| `caption` | `ReactNode` |  | Caption below the image: what it shows and why it is here. |
+| `credit` | `ReactNode` |  | Photographer or source, shown after the caption. |
+| `ratio` | `FigureRatio` | `'16/10'` | Crops the image to a ratio. `auto` keeps the image's own. |
+| …rest | `ImgHTMLAttributes<HTMLImageElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Alt text is required.** Say what the image shows; pass `""` only if it is purely decorative.
+- **Layout stability:** pass `width` and `height` or a ratio so the page does not jump while the image loads.
+- **Loading:** lazy and async by default.
+- The caption and the credit are text, 4.5:1 or better.
+
+#### Content
+
+- The caption says why the image is there; the alt text says what is in it.
+- Credit the photographer or source.
+
+#### Related
+
+- `Prose`
+
+### Author
+
+A byline: portrait or initials, name, role and an optional bio.
+
+```tsx
+import { Author } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Under the title of an article and at the end of a text.
+
+#### When not to
+
+- For members or contacts: it is for authorship.
+- Adding a portrait that adds no recognition: initials are fine.
+
+#### Examples
+
+##### Initials and role
+
+Without a portrait, the initials stand in.
+
+```tsx
+<Author name="Gabriel Rodríguez" role="Director de Altazor" />
+```
+
+##### Portrait, link and bio
+
+The portrait is decorative: the name beside it carries the meaning.
+
+```tsx
+<div className="max-w-md">
+  <Author name="Gabriel Rodríguez" role="Director de Altazor" image="/avatar.svg" href="#equipo" bio="Escritor y tallerista. Dirige Altazor, un espacio de escritura creativa." />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `name` (required) | `string` |  |  |
+| `role` | `string` |  | Role or tagline, for example "Coordinador de Altazor". |
+| `image` | `string` |  | Portrait. If missing, the initials are shown. |
+| `href` | `string` |  | Link to the author's page. |
+| `bio` | `ReactNode` |  | A short biography, shown below the byline. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Portrait is decorative** (`alt=""`): the name beside it carries the meaning. Initials are `aria-hidden`.
+- **Link:** if `href` is given, the name is a real underlined link with `rel="author"`.
+- **Contrast:** all text is 4.5:1 or better.
+
+#### Content
+
+- Keep the role to one line.
+
+#### Related
+
+- `ReadingTime`
+
+### ReadingTime
+
+Estimated reading time, calculated from the word count.
+
+```tsx
+import { ReadingTime } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Beside the date and author of an article, so readers can decide whether to start now.
+
+#### When not to
+
+- For video or audio: it measures words.
+- As a promise: it is an estimate.
+
+#### Examples
+
+##### From the text
+
+Pass the text, or the word count if you already have it. The result is rounded up and never less than one minute.
+
+```tsx
+<div className="flex flex-wrap gap-6">
+  <ReadingTime text="Un texto muy corto." />
+  <ReadingTime words={1450} />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` |  | The text to measure (plain string). Or pass `words`. |
+| `words` | `number` |  | Word count, if you already have it. |
+| `wordsPerMinute` | `number` | `200` | Reading speed in words per minute. 200 is a careful pace for literary text in Spanish. |
+| …rest | `HTMLAttributes<HTMLSpanElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Machine-readable:** the text is inside a `<time datetime="PT5M">`.
+- **Localised:** the phrase comes from `KafkaProvider` labels.
+- **Icon** is decorative.
+- Rounds up, never below one minute; 200 words per minute by default (a careful pace for literary Spanish).
+
+#### Content
+
+- Compute it once at build time with `countWords` if the text is long.
+
+#### Related
+
+- `Author`
+
+### Embed
+
+A titled, sandboxed frame for third-party content (Genially, video, maps), with a link to open it on its own.
+
+```tsx
+import { Embed } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For interactive pieces that cannot be reproduced in the page.
+
+#### When not to
+
+- For content that is just text or an image.
+- Without a title: an untitled frame is a silent box for screen reader users.
+
+#### Examples
+
+##### Loaded frame
+
+A titled, sandboxed frame with a link to open the content on its own.
+
+```tsx
+<div className="max-w-xl">
+  <Embed src="/embed-demo.html" title="Contenido de ejemplo" caption="Presentación interactiva." ratio="4/3" />
+</div>
+```
+
+##### Click to load
+
+With `deferred`, nothing is requested from the provider until the reader asks for it.
+
+```tsx
+<div className="max-w-xl">
+  <Embed src="/embed-demo.html" title="Presentación interactiva" caption="Se carga al pulsar el botón." ratio="16/9" deferred />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` (required) | `string` |  | URL of the content to embed. |
+| `title` (required) | `string` |  | Names the content for screen readers. Required: an iframe without a title is a silent box. |
+| `ratio` | `'16/9' \| '4/3' \| '1/1'` | `'16/9'` | Shape of the frame. Interactive pieces are usually 16/9 or 4/3. |
+| `caption` | `ReactNode` |  | Caption below the frame. |
+| `deferred` | `boolean` | `false` | Waits for a click before loading the third-party page: faster reading, and nothing is sent to the provider until the reader asks. |
+| `sandbox` | `string` | `'allow-scripts allow-same-origin allow-forms allow-presentation allow-popups'` | Sandbox rules. The default allows scripts, forms, presentation and pop-ups, but not top navigation. |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **Title is required** and becomes the iframe `title`.
+- **Sandbox:** scripts, forms, presentation and pop-ups are allowed; top navigation is not.
+- **Privacy:** with `deferred`, nothing is requested from the provider until the reader clicks. Lazy loading and a strict referrer policy otherwise.
+- **Escape hatch:** an "Open in a new tab" link, 44 px tall, for readers who cannot use the frame.
+- **Keyboard:** focus enters and leaves the frame normally; the frame is not a trap.
+
+#### Content
+
+- Say in the caption what the piece is and what to do with it.
+
+#### Related
+
+- `Figure`
+
+## Components: Feedback
+
+### Alert
+
+A message inside the page that informs, confirms, warns or reports a problem, without interrupting.
+
+```tsx
+import { Alert } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To tell the reader something about the page they are on: a schedule change, a confirmed payment, a form error summary.
+- With one action when the reader can do something about it.
+
+#### When not to
+
+- When the reader must answer before going on: use ConfirmDialog.
+- For a message that disappears by itself: a message that vanishes can't be read at the reader's pace.
+- Stacking several alerts: group them or keep the most important.
+
+#### Examples
+
+##### Tones
+
+Every tone carries an icon and a border, so none depends on colour. Use `urgent` only when the reader must hear it now.
+
+```tsx
+<div className="flex max-w-xl flex-col gap-4">
+  <Alert tone="info" title="Inscripciones abiertas">Quedan 8 cupos para el taller de poesía.</Alert>
+  <Alert tone="success" title="Pago confirmado">Recibimos tu comprobante de Nequi.</Alert>
+  <Alert tone="warning" title="Últimos cupos">El taller cierra el viernes.</Alert>
+  <Alert tone="danger" urgent title="No pudimos enviar tu inscripción">Revisa tu conexión e inténtalo de nuevo.</Alert>
+</div>
+```
+
+##### Dismissible, with an action
+
+The close button is 44 px. The page decides where focus goes after it closes.
+
+```tsx
+<div className="max-w-xl"><Dismissible /></div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `AlertTone` | `'info'` | The meaning. Every tone carries an icon and a border, so colour is never the only signal. |
+| `title` | `ReactNode` |  | A short heading in the tone's colour. |
+| `Icon` | `IconType` |  | Replaces the tone's icon. |
+| `urgent` | `boolean` | `false` | Use `role="alert"` so screen readers interrupt and read it now. Only for what the reader must hear immediately. |
+| `onDismiss` | `() => void` |  | Shows a 44 px close button and calls this when it is pressed. The component does not manage focus afterwards. |
+| `action` | `ReactNode` |  | A button or link at the end, for the one thing the reader can do about it. |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Polite by default:** `role="status"` is announced when it changes, without interrupting. `urgent` switches to `role="alert"`; use it only for what the reader must hear now.
+- **Not by colour alone:** every tone has an icon and a border in the status colour (3:1 against the page). Title 4.5:1 on its tint, body text 4.5:1, in both modes.
+- The close button is 44 px and named by the provider's `close` label. The alert does not move focus; the page decides where it goes after it closes.
+
+#### Content
+
+- Title in a few words that say what happened; the body says what to do next. No full stop in the title.
+
+#### Related
+
+- `Badge`
+- `Confirm dialog`
+
+### Skeleton
+
+A placeholder shaped like the content that is loading.
+
+```tsx
+import { Skeleton } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- When content takes more than a moment and its shape is known: lists, cards, an article.
+- Compose lines, blocks and circles so the layout does not jump when the content arrives.
+
+#### When not to
+
+- For waits shorter than a moment: show nothing.
+- When the shape is unknown or the wait is long: use a message that says what is happening.
+- For an action in progress: use the Button's loading state.
+
+#### Examples
+
+##### Text lines
+
+One announcement ("Cargando") for the whole group; the shapes are hidden from assistive technology.
+
+```tsx
+<div className="max-w-md"><Skeleton lines={3} /></div>
+```
+
+##### Shapes
+
+Compose circle, block and line to mirror the layout that is loading.
+
+```tsx
+<div className="flex max-w-md items-start gap-4">
+  <Skeleton shape="circle" />
+  <div className="flex-1"><Skeleton lines={2} /></div>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `shape` | `'line' \| 'block' \| 'circle'` | `'line'` | `line` is a row of text, `block` a rectangle (an image, a card), `circle` an avatar. |
+| `lines` | `number` | `1` | How many lines of text. The last one is shorter. Only for `shape="line"`. |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **One announcement:** the group is `role="status"` with `aria-busy="true"` and reads "Cargando" once; the shapes are hidden from assistive technology.
+- **Reduced motion:** the shimmer stops and the shapes stay still.
+- The shapes are decorative placeholders, not content, so they have no text-contrast requirement. They still have to be seen: tests hold them at 1.4:1 against the page and against a card, in light and dark.
+
+#### Content
+
+- Replace the whole group when the content loads; never leave it next to the real content.
+
+#### Related
+
+- `Button`
+- `Empty state`
+
+### EmptyState
+
+What to show when there is nothing to show yet: what is missing and the one next step.
+
+```tsx
+import { EmptyState } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- A list, search or section with no items: no enrollments yet, no results.
+- With one action when there is something the reader can do about it.
+
+#### When not to
+
+- As an error: if something failed, use Alert.
+- Several actions: one next step is clearer.
+- An icon as the only message.
+
+#### Examples
+
+##### With an action
+
+Say what is missing, why, and the one next step.
+
+```tsx
+<EmptyState
+  Icon={IconFile}
+  title="Aún no tienes inscripciones"
+  description="Cuando te inscribas en un taller, lo verás aquí con el estado de tu pago."
+  action={<Button>Ver talleres</Button>}
+/>
+```
+
+##### Heading level
+
+Set `headingLevel` so the title fits the page outline.
+
+```tsx
+<EmptyState headingLevel={3} title="Sin resultados" description="Prueba con otra palabra." />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` (required) | `ReactNode` |  | What is missing, in a few words. |
+| `description` | `ReactNode` |  | Why it is empty and what happens next. |
+| `Icon` | `IconType` |  | A decorative icon. It never carries the message on its own. |
+| `action` | `ReactNode` |  | The one next step: usually a `Button`. |
+| `headingLevel` | `2 \| 3 \| 4` | `2` | Heading level of the title, so it fits the page outline. |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **The title is a real heading**, level 2 by default; set `headingLevel` so it fits the page outline.
+- The icon is decorative and hidden from assistive technology; title and description carry the message (4.5:1 in both modes).
+- The action is a normal button or link, with its 44 px target.
+
+#### Content
+
+- Title says what is missing ("Aún no tienes inscripciones"). Description says why and what happens next.
+
+#### Related
+
+- `Alert`
+- `Skeleton`
+
+### Progress
+
+A bar showing how far a task has got.
+
+```tsx
+import { Progress } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Uploads, imports and multi-step jobs where you know the percentage.
+
+#### When not to
+
+- Unknown duration: use Spinner.
+- Where the reader is in an article: use ReadingProgress.
+- Steps the reader can go back to: use Stepper.
+
+#### Examples
+
+##### With a label and value
+
+`label` names the bar for assistive technology (required). `showValue` repeats the percentage as text.
+
+```tsx
+<div className="max-w-md"><Progress label="Subiendo inscripciones.csv" value={64} showValue /></div>
+```
+
+##### Readable value
+
+`valueText` replaces the percentage in what screen readers hear: "Paso 2 de 5".
+
+```tsx
+<div className="max-w-md"><Progress label="Inscripción" value={40} valueText="Paso 2 de 5" /></div>
+```
+
+##### Tones
+
+Tone changes the fill only; the text or the label says what it means.
+
+```tsx
+<div className="flex max-w-md flex-col gap-4">
+  <Progress label="Cupos ocupados" value={30} />
+  <Progress label="Pago confirmado" value={100} tone="success" />
+  <Progress label="Cupos casi llenos" value={85} tone="warning" />
+  <Progress label="Espacio agotado" value={100} tone="danger" />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` (required) | `number` |  | From 0 to 100. Values outside the range are clamped. |
+| `label` (required) | `string` |  | Accessible name, and what the bar measures ("Subiendo inscripciones.csv"). Required: a bar without a name is just a number. |
+| `valueText` | `string` |  | What screen readers hear instead of the percentage, e.g. "Paso 2 de 5". |
+| `showValue` | `boolean` | `false` | Repeats the percentage as text beside the bar. |
+| `tone` | `ProgressTone` | `'brand'` |  |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **`role="progressbar"`** with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `label` is required: a bar without a name is just a number.
+- `valueText` gives screen readers a readable value such as "Paso 2 de 5".
+- The fill is 3:1 against the track in every tone and both modes; the tone never carries the meaning alone.
+- The fill animates smoothly and snaps under reduced motion.
+
+#### Content
+
+- The label says what is progressing ("Subiendo inscripciones.csv"), not "Progreso".
+
+#### Related
+
+- `Spinner`
+- `Stepper`
+- `ReadingProgress`
+
+### Spinner
+
+Progress with no known duration.
+
+```tsx
+import { Spinner } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- A short wait whose length you can't tell: loading a section, saving.
+- Inside a region that updates; use Skeleton when the layout is known.
+
+#### When not to
+
+- When you know the percentage: use Progress.
+- Inside a button: use the Button's loading state.
+
+#### Examples
+
+##### Sizes
+
+It announces "Cargando" by default. Under reduced motion it turns slowly instead of stopping, so it still reads as "in progress".
+
+```tsx
+<div className="flex items-center gap-6">
+  <Spinner size="sm" />
+  <Spinner />
+  <Spinner size="lg" />
+</div>
+```
+
+##### Specific label
+
+Say what is happening when "Cargando" is too vague.
+
+```tsx
+<Spinner label="Guardando tu inscripción…" />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `SpinnerSize` | `'md'` |  |
+| `label` | `string` |  | What is happening, announced to screen readers. Defaults to the localised "Loading". |
+| …rest | `HTMLAttributes<HTMLSpanElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **A `role="status"` with a text name** ("Cargando"), so it is announced; pass `label` for something more specific.
+- **Reduced motion:** it turns slowly instead of stopping, so it still reads as "in progress".
+- The arc is 3:1 against the page and against a surface, in both modes.
+
+#### Content
+
+- The label says what is happening: "Guardando tu inscripción…".
+
+#### Related
+
+- `Progress`
+- `Skeleton`
+- `Button`
+
+### Toast
+
+A brief notice that appears without taking the reader away from what they were doing. `ToastStack` is the region that holds them.
+
+```tsx
+import { Toast } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Immediate feedback on something the reader just did: saved, copied, sent.
+- With one follow-up action such as Undo; pressing it also closes the toast.
+- Render `ToastStack` once near the root and feed it the list your page owns.
+
+#### When not to
+
+- Anything the reader must answer or can't afford to miss: use Alert or ConfirmDialog.
+- Messages the reader will want to review later: use NotificationCenter.
+- Several stacks on one page.
+
+#### Examples
+
+##### Manual, automatic and error
+
+By default a toast stays until the reader closes it, and one follow-up action such as Undo also closes it. Set `duration` (milliseconds) for low-stakes feedback: the timer pauses while the pointer is over the toast or focus is inside it. A danger toast ignores `duration` and is announced as an alert.
+
+```tsx
+<Demo />
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `item` (required) | `ToastItem` |  |  |
+| `onDismiss` (required) | `(id: string) => void` |  |  |
+
+#### Accessibility
+
+- **Announced on its own:** each toast is an atomic `role="status"`; a `danger` toast is a `role="alert"`. The stack is a labelled region, named "Notificaciones" by default.
+- **Time to read (WCAG 2.2.1):** a toast stays until the reader closes it. `duration` is optional, pauses while the pointer is over the toast or focus is inside it, resumes with the time that was left, and is ignored for `danger`.
+- **Not by colour alone:** every tone has an icon and a border. Title, body and action are 4.5:1 on the tint in both modes.
+- The close button and the action are 44 px. The entrance fade is removed under reduced motion.
+
+#### Content
+
+- Title says what happened in a few words ("Cambios guardados"); the description says what to do if it matters. Keep the action to one verb.
+
+#### Related
+
+- `Alert`
+- `NotificationCenter`
+- `ConfirmDialog`
+
+### NewsBox
+
+A small box of community news: events, congratulations, notices and open calls. It can float in a corner of the screen.
+
+```tsx
+import { NewsBox } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To tell the community what is happening without taking over the page: up to three items at a time.
+- Four kinds: `evento`, `felicitacion`, `aviso`, `convocatoria`. Each has an icon and a name in words.
+- `floating` for the corner of the screen; leave it off to place the box inside the page.
+
+#### When not to
+
+- Anything urgent or that needs an answer: use Alert or ConfirmDialog.
+- More than one box per page.
+- Long titles: one line of news, the details go in the list or on the page it links to.
+
+#### Examples
+
+##### Several news
+
+Shows up to three items, one at a time. The dots change the item; nothing rotates by itself. Closing an item removes it and the next one takes its place. Give it four items and only three are shown.
+
+```tsx
+<div className="max-w-md"><Demo /></div>
+```
+
+##### One news
+
+With a single item the dots are not shown.
+
+```tsx
+<div className="max-w-md"><Demo items={ITEMS.slice(3)} label="Un aviso" /></div>
+```
+
+##### Floating
+
+`floating` pins the box to the bottom right of the screen (full width minus a margin on phones). The frame below stands in for the screen. Put it once per page, at the end of the page.
+
+```tsx
+<div className="relative h-96 overflow-hidden rounded-media bg-(--kafka-color-bg-sunken) [transform:translateZ(0)]">
+  <Demo items={ITEMS.slice(0, 2)} floating label="Novedades en pantalla" />
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` (required) | `NewsItem[]` |  |  |
+| `onDismiss` (required) | `(id: string) => void` |  | Called when the reader closes an item. The page owns the list and removes it. |
+| `viewAllHref` | `string` |  | Where "Ver todas" goes. Without it the link is not shown. |
+| `floating` | `boolean` | `false` | Pins the box to the bottom right of the screen. |
+| `label` | `string` |  | The region's name. Defaults to "Novedades"; change it only if the page has more than one box. |
+| `headingLevel` | `2 \| 3 \| 4` | `3` |  |
+| `className` | `string` |  |  |
+
+#### Accessibility
+
+- **A labelled region** ("Novedades"), not a dialog: it does not trap focus or block the page. Use `label` if a page ever has more than one box.
+- **It never rotates by itself.** The dots change the item, and the change is announced politely. They are real buttons ("Ver noticia 2 de 3") with `aria-current` on the active one.
+- **The kind is said in words**, not only by the icon.
+- The close button is 44 px and its name includes the title. Closing removes the item and the next one takes its place; when the last one is closed the box disappears, so move focus somewhere sensible in `onDismiss`.
+- The entrance animation is removed under reduced motion.
+
+#### Content
+
+- Title: what happened, in one line. Details: the date first, then the place or the group.
+
+#### Related
+
+- `NotificationCenter`
+- `Toast`
+- `Alert`
+
+## Components: Layout
+
+### Divider
+
+A line that separates content, with or without a label.
+
+```tsx
+import { Divider } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To split two groups that belong to the same page: sections of a form, "o continúa con".
+- Vertical between inline items such as "Taller | Poesía | Jueves".
+
+#### When not to
+
+- As spacing: use space, not a line.
+- Between every item of a list: whitespace is quieter.
+
+#### Examples
+
+##### Horizontal
+
+A real `<hr>`: screen readers announce a separator.
+
+```tsx
+<div className="max-w-xl">
+  <p>Primer bloque</p>
+  <Divider className="my-4" />
+  <p>Segundo bloque</p>
+</div>
+```
+
+##### With a label
+
+The text is read as normal content; the two rules are hidden from assistive technology.
+
+```tsx
+<div className="max-w-xl"><Divider label="o continúa con" /></div>
+```
+
+##### Vertical and decorative
+
+`decorative` removes the separator role when the line only adds ornament.
+
+```tsx
+<div className="flex h-8 items-center gap-4">
+  <span>Taller</span>
+  <Divider orientation="vertical" />
+  <span>Poesía</span>
+  <Divider orientation="vertical" decorative />
+  <span>Jueves</span>
+</div>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |  |
+| `label` | `ReactNode` |  | Text between two rules ("o continúa con"). Horizontal only. |
+| `decorative` | `boolean` | `false` | The line is ornament only: it is not announced as a separator. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **A real `<hr>`** when horizontal, so screen readers announce a separator. `decorative` removes the role when the line only adds ornament.
+- With a `label` the two rules are hidden from assistive technology and the text is read as normal content.
+- The rule is decorative contrast-wise (1 px, `border.default`); the meaning never depends on seeing it.
+
+#### Content
+
+- Labels are two or three words in lower case: "o continúa con".
+
+#### Related
+
+- `Card`
+
+### Card
+
+A bordered surface with a resting shadow for grouping related content.
+
+```tsx
+import { Card } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- To group related content that sits on the page background: a program, an announcement, a profile.
+- `highlight="featured"` for the one card that should stand out; `highlight="vip"` for the membership card.
+
+#### When not to
+
+- Nesting cards inside cards.
+- Content that needs a header and actions: use Panel.
+- Making the whole card a link without a real link inside it.
+
+#### Examples
+
+##### Default
+
+A plain surface with a border and a resting shadow. Put a heading inside so the section has a name.
+
+```tsx
+<Card className="max-w-md">
+  <h3 className="kafka-type-reading-heading-sm">Taller de poesía</h3>
+  <p>Diez sesiones para escribir y revisar tus propios poemas.</p>
+</Card>
+```
+
+##### Featured
+
+A brand-coloured border for the one card that should stand out. It only adds emphasis; nothing depends on it.
+
+```tsx
+<Card highlight="featured" className="max-w-md">
+  <h3 className="kafka-type-reading-heading-sm">Taller de narrativa</h3>
+  <p>Inscripciones abiertas hasta el viernes.</p>
+</Card>
+```
+
+##### VIP
+
+The membership card: gold background, dark text and a gold edge that shines. The shine is CSS only and stands still under reduced motion.
+
+```tsx
+<Card highlight="vip" className="max-w-md">
+  <h3 className="kafka-type-reading-heading-sm">Membresía anual</h3>
+  <p>Acceso a todos los talleres y laboratorios del año.</p>
+  <Button variant="vip" block>Hacerme miembro</Button>
+</Card>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `highlight` | `CardHighlight` | `'none'` | `featured`: a brand-coloured, thicker border for the one card that should stand out. `vip`: the membership card, gold with a shining edge. |
+| `as` | `'div' \| 'article' \| 'li' \| 'section'` | `'div'` | The element to render. Use `article` for a self-standing item and `li` inside a list. |
+| `padded` | `boolean` | `true` | Set to false when the content (a cover image, say) must reach the edges of the card. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Presentational:** the card has no role and is not focusable. Put a heading inside so the section has a name.
+- `featured` uses the brand-coloured border (1.5 px instead of 1 px); it only adds emphasis, so no meaning depends on it.
+- **VIP:** gold background with dark text. Its edge shine is CSS only and stands still under reduced motion.
+- The border is decorative against the page; the content (text 4.5:1) is what has to be readable.
+
+#### Content
+
+- Start with a heading. One idea per card.
+
+#### Related
+
+- `Panel`
+- `Divider`
+
+### Panel
+
+A card with a header, body, footer and optional collapse.
+
+```tsx
+import { Panel } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- Settings sections, grouped forms and any block that needs a title, actions or a footer.
+- `collapsible` for secondary sections the reader may skip.
+
+#### When not to
+
+- A plain wrapper: use Card.
+- Several collapsible panels in a stack: use Accordion, which manages them as a group.
+
+#### Examples
+
+##### Header, body and footer
+
+The title is a heading (level 3 by default). Actions sit in the header; the footer holds the buttons that save or cancel.
+
+```tsx
+<Panel
+  className="max-w-xl"
+  title="Recordatorios"
+  description="Cuándo te avisamos antes de cada sesión"
+  Icon={IconClock}
+  actions={<Button variant="outline">Editar</Button>}
+  footer={<><Button variant="outline">Cancelar</Button><Button>Guardar</Button></>}
+>
+  <p>Te escribimos un día antes y dos horas antes de cada sesión.</p>
+</Panel>
+```
+
+##### Collapsible
+
+The chevron is a 44 px button with `aria-expanded`, named by the title.
+
+```tsx
+<Panel className="max-w-xl" title="Política de inscripción" iconTone="info" Icon={IconInfo} collapsible headingLevel={4}>
+  <p>Puedes cancelar hasta 48 horas antes del primer encuentro.</p>
+</Panel>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` (required) | `string` |  | The panel's name, shown as its heading. |
+| `description` | `string` |  | A line under the title that says what the section controls. |
+| `Icon` | `IconType` |  | A decorative icon in a tinted box. |
+| `iconTone` | `PanelIconTone` | `'brand'` |  |
+| `actions` | `ReactNode` |  | Buttons or links at the end of the header. |
+| `footer` | `ReactNode` |  | Row at the bottom, aligned to the end: put the main action last. |
+| `collapsible` | `boolean` | `false` | Adds a 44 px button that collapses the body. |
+| `defaultCollapsed` | `boolean` | `false` | Starts collapsed. Only with `collapsible`. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5` | `3` | Heading level of the title, so it fits the page outline. |
+| …rest | `HTMLAttributes<HTMLDivElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **The title is a real heading**, level 3 by default; set `headingLevel` to fit the page outline.
+- **Collapse:** the chevron is a 44 px button with `aria-expanded` and `aria-controls`, named by the title; Enter and Space toggle it and the body is hidden from everyone when collapsed.
+- The header icon is decorative; status colours of the icon box are paired with the title text.
+
+#### Content
+
+- Title in two or three words; description says what the section controls. Put the main action last in the footer.
+
+#### Related
+
+- `Card`
+- `Accordion`
+
+### VisuallyHidden
+
+Text that only screen readers say.
+
+```tsx
+import { VisuallyHidden } from '@kafka-ds/react'
+```
+
+#### When to use it
+
+- For the word that a number, an icon or a colour leaves out: "sin leer", "página actual".
+- For the heading of a region that sighted readers recognise by its place.
+
+#### When not to
+
+- For something everyone needs: if the page is not clear without it, show it.
+- For something that takes the focus, such as a link or a button: a focus that cannot be seen is a trap. For a link past the menu use `SkipLink`.
+- To hide from everyone: use `hidden`.
+- As the name of a button with an icon: `IconButton` has `label`.
+
+#### Examples
+
+##### The word a number leaves out
+
+What is seen is "Notas 3". What is heard is "Notas, 3 sin leer".
+
+```tsx
+<Chip>
+  Notas<VisuallyHidden>, </VisuallyHidden> <span aria-hidden="true"><CountBadge count={3} /></span><VisuallyHidden>3 sin leer</VisuallyHidden>
+</Chip>
+```
+
+##### A heading for a region with none
+
+A list whose place on the page already explains it still needs a name in the outline that screen readers move through.
+
+```tsx
+<section aria-labelledby="etiquetas-del-texto">
+  <VisuallyHidden as="div"><h4 id="etiquetas-del-texto">Etiquetas del texto</h4></VisuallyHidden>
+  <div className="flex gap-2"><Chip>Poesía</Chip><Chip>Siglo XIX</Chip></div>
+</section>
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `'span' \| 'div'` |  | The element it renders. `div` when it holds block content, such as a heading. |
+| …rest | `HTMLAttributes<HTMLElement>` | | Everything else is passed to the underlying element. |
+
+#### Accessibility
+
+- **Order:** it is read where it is in the page, so put it next to what it completes.
+- **Spaces:** write the space or the comma that separates it from the visible word, or both are read together.
+- **Not `display: none`:** it is clipped to one pixel, which keeps it in the accessibility tree.
+
+#### Content
+
+- Use as few words as the eye needs: it completes the visible text, it does not repeat it.
+
+#### Related
+
+- `SkipLink`
+- `IconButton`
+
+## Tokens: primitives
+
+Raw values. Only other tokens read them.
+
+- `color.*`: 61 tokens
+- `fontFamily.*`: 4 tokens
+- `fontSize.*`: 9 tokens
+- `lineHeight.*`: 5 tokens
+- `measure.*`: 3 tokens
+- `space.*`: 12 tokens
+- `radius.*`: 6 tokens
+- `borderWidth.*`: 4 tokens
+- `size.*`: 13 tokens
+- `duration.*`: 4 tokens
+- `ease.*`: 1 tokens
+- `shadow.*`: 5 tokens
+- `fontWeight.*`: 4 tokens
+- `letterSpacing.*`: 4 tokens
+- `opacity.*`: 1 tokens
+- `zIndex.*`: 7 tokens
+- `breakpoint.*`: 4 tokens
+- `physical.*`: 30 tokens
+
+## Tokens: semantic
+
+What a value is for. Use these in a product.
+
+- `color.*`: 69 tokens (`color.bg.page`, `color.bg.surface`, `color.bg.sunken`, `color.bg.inverse`, `color.bg.brand`, `color.bg.hover`, `color.bg.active`, `color.bg.sunken-hover`, `color.bg.sunken-active`, `color.bg.placeholder`, `color.bg.brand-hover`, `color.bg.brand-active`, `color.bg.scrim`, `color.bg.track`, `color.fg.default`, `color.fg.soft`, `color.fg.muted`, `color.fg.brand`, `color.fg.link`, `color.fg.inverse`, `color.fg.on-brand`, `color.fg.link-hover`, `color.fg.link-visited`, `color.border.default`, `color.border.strong`, `color.border.focus`, `color.border.brand`, `color.border.on-brand`, `color.border.on-sunken`, `color.reading.bg`, `color.reading.text`, `color.reading.text-secondary`, `color.reading.progress-track`, `color.reading.progress-fill`, `color.reading.quote-rule`, `color.reading.footnote-rule`, `color.reading.dropcap`, `color.selection.bg`, `color.selection.fg`, `color.highlight.bg`, `color.highlight.fg`, `color.vip.fg`, `color.vip.shine`, `color.vip.badge-bg`, `color.vip.badge-fg`, `color.vip.button-bg`, `color.vip.button-bg-hover`, `color.vip.button-bg-active`, `color.status.danger.fg`, `color.status.danger.bg`, `color.status.danger.border`, `color.status.success.fg`, `color.status.success.bg`, `color.status.success.border`, `color.status.warning.fg`, `color.status.warning.bg`, `color.status.warning.border`, `color.status.info.fg`, `color.status.info.bg`, `color.status.info.border`, `color.cover.bg`, `color.cover.fg`, `color.cover.fg-soft`, `color.cover.price-bg`, `color.cover.price-fg`, `color.cover.tone-gold`, `color.cover.tone-amber`, `color.cover.tone-blue`, `color.cover.tone-green`)
+- `radius.*`: 5 tokens (`radius.tile`, `radius.control`, `radius.card`, `radius.media`, `radius.pill`)
+- `elevation.*`: 3 tokens (`elevation.card`, `elevation.floating`, `elevation.glow`)
+- `focus.*`: 2 tokens (`focus.width`, `focus.offset`)
+- `typography.*`: 23 tokens (`typography.reading.body`, `typography.reading.title`, `typography.reading.lead`, `typography.reading.heading-lg`, `typography.reading.heading-md`, `typography.reading.heading-sm`, `typography.reading.quote`, `typography.reading.footnote`, `typography.reading.dropcap`, `typography.ui.button`, `typography.ui.label`, `typography.ui.caption`, `typography.ui.overline`, `typography.ui.input`, `typography.print.body`, `typography.print.lead`, `typography.print.footnote`, `typography.print.caption`, `typography.print.heading`, `typography.print.heading-lg`, `typography.print.title`, `typography.print.folio`, `typography.print.running-head`)
+- `gradient.*`: 1 tokens (`gradient.vip`)
+- `opacity.*`: 1 tokens (`opacity.disabled`)
+- `motion.*`: 5 tokens (`motion.duration.fast`, `motion.duration.base`, `motion.duration.slow`, `motion.duration.shine`, `motion.easing.standard`)
+- `layer.*`: 7 tokens (`layer.base`, `layer.sticky`, `layer.dropdown`, `layer.overlay`, `layer.modal`, `layer.toast`, `layer.tooltip`)
+- `layout.*`: 3 tokens (`layout.reading-width`, `layout.page-width`, `layout.gutter`)
+- `print.*`: 19 tokens (`print.bleed`, `print.baseline`, `print.widows`, `print.orphans`, `print.book.width`, `print.book.height`, `print.book.margin-top`, `print.book.margin-bottom`, `print.book.margin-inner`, `print.book.margin-outer`, `print.magazine.width`, `print.magazine.height`, `print.magazine.margin-top`, `print.magazine.margin-bottom`, `print.magazine.margin-inner`, `print.magazine.margin-outer`, `print.sheet.width`, `print.sheet.height`, `print.sheet.margin`)
+
+## Tokens: components
+
+What each component reads. Override one to change one component.
+
+- `article.*`: 5 tokens
+- `button.*`: 28 tokens
+- `badge.*`: 22 tokens
+- `chip.*`: 11 tokens
+- `card.*`: 10 tokens
+- `vip.*`: 8 tokens
+- `news.*`: 23 tokens
+- `prose.*`: 22 tokens
+- `pull-quote.*`: 8 tokens
+- `footnote.*`: 14 tokens
+- `verse.*`: 7 tokens
+- `epigraph.*`: 7 tokens
+- `drop-cap.*`: 3 tokens
+- `reading-progress.*`: 5 tokens
+- `toc.*`: 14 tokens
+- `reading-settings.*`: 20 tokens
+- `prev-next.*`: 13 tokens
+- `figure.*`: 6 tokens
+- `author.*`: 10 tokens
+- `reading-time.*`: 3 tokens
+- `embed.*`: 9 tokens
+- `icon-button.*`: 3 tokens
+- `button-group.*`: 3 tokens
+- `link.*`: 5 tokens
+- `field.*`: 8 tokens
+- `input.*`: 17 tokens
+- `textarea.*`: 1 tokens
+- `select.*`: 3 tokens
+- `checkbox.*`: 16 tokens
+- `radio.*`: 18 tokens
+- `switch.*`: 18 tokens
+- `slider.*`: 12 tokens
+- `pin-input.*`: 5 tokens
+- `tag-input.*`: 12 tokens
+- `file-upload.*`: 19 tokens
+- `tabs.*`: 15 tokens
+- `accordion.*`: 14 tokens
+- `breadcrumbs.*`: 7 tokens
+- `pagination.*`: 10 tokens
+- `stepper.*`: 18 tokens
+- `popover.*`: 9 tokens
+- `menu.*`: 20 tokens
+- `combobox.*`: 18 tokens
+- `tooltip.*`: 10 tokens
+- `modal.*`: 17 tokens
+- `drawer.*`: 3 tokens
+- `confirm-dialog.*`: 4 tokens
+- `calendar.*`: 20 tokens
+- `date-picker.*`: 2 tokens
+- `alert.*`: 19 tokens
+- `divider.*`: 5 tokens
+- `skeleton.*`: 8 tokens
+- `empty-state.*`: 9 tokens
+- `panel.*`: 31 tokens
+- `avatar.*`: 19 tokens
+- `progress.*`: 13 tokens
+- `spinner.*`: 6 tokens
+- `toast.*`: 25 tokens
+- `count-badge.*`: 8 tokens
+- `notification-center.*`: 25 tokens
+- `program-card.*`: 25 tokens
+- `segmented-control.*`: 17 tokens
+- `checkbox-group.*`: 4 tokens
+- `radio-card.*`: 19 tokens
+- `input-group.*`: 5 tokens
+- `inline-edit.*`: 8 tokens
+- `split-button.*`: 1 tokens
+- `nav-menu.*`: 17 tokens
+- `date-range-picker.*`: 5 tokens
+- `table.*`: 14 tokens
+- `search-field.*`: 7 tokens
+- `fieldset.*`: 6 tokens
+- `skip-link.*`: 8 tokens
