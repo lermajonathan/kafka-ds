@@ -9,7 +9,7 @@ const page = await H.mk({ name: 'Article page', dir: 'VERTICAL', gap: 32, width:
       { inst: 'Prose' },
       { inst: 'PullQuote', variant: 'Attribution=Yes', fillW: true },
       { inst: 'Footnote', variant: 'Kind=Notes', fillW: true },
-      { inst: 'Divider', variant: 'Orientation=Horizontal', fillW: true },
+      { inst: 'Divider', variant: 'Orientation=Horizontal, Label=False', fillW: true },
       { inst: 'PrevNext', variant: 'Direction=Next, State=Default', fillW: true }] },
     { frame: true, name: 'Side rail', dir: 'VERTICAL', gap: 24, children: [{ inst: 'TableOfContents' }, { inst: 'ReadingSettings' }] }] }] }, host)
 return [page]
