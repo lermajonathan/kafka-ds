@@ -1,16 +1,16 @@
 # Roadmap hacia Kafka v1
 
-Alcance: [DDR-KF-004](decisions/DDR-KF-004-alcance-v1.md) y [DDR-KF-005](decisions/DDR-KF-005-modulo-de-impresion.md). Estado a 27 de octubre de 2026.
+Alcance: [DDR-KF-004](decisions/DDR-KF-004-alcance-v1.md) y [DDR-KF-005](decisions/DDR-KF-005-modulo-de-impresion.md). Estado a 27 de diciembre de 2026.
 
 ## Estado actual
 
 | Capa | Hecho | Falta |
 |---|---|---|
-| Tokens | 1129 en tres niveles, claro y oscuro, tema Altazor, compilador, contraste medido (336 pares claro, 335 oscuro) | Nada para 1.0.0 |
-| Código | 70 componentes, módulo de impresión, sitio de documentación, Literata autoalojada; pruebas de teclado, axe y lector de pantalla | Chip pequeño (K-44), después de 1.0.0 |
-| Paquetes | `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` 1.0.0 en npm, con procedencia | Nada |
+| Tokens | 1132 en tres niveles, claro y oscuro, tema Altazor, compilador, contraste medido (336 pares claro, 335 oscuro) | Nada para 1.0.0 |
+| Código | 70 componentes, módulo de impresión, sitio de documentación, dos sets tipográficos autoalojados; pruebas de teclado, axe y lector de pantalla | Chip pequeño (K-44), después de 1.0.0 |
+| Paquetes | `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` en npm, con procedencia; 1.1.0 suma el set Fraunces y más aire en papel ([DDR-KF-020](decisions/DDR-KF-020-sets-tipograficos.md)) | Nada |
 | Figma | Variables, estilos y páginas de componentes construidas desde el repo | Segunda revisión visual del autor y publicación en Figma Community |
-| Gobierno | LICENSE, README, CONTRIBUTING, GOVERNANCE, SECURITY, CODE_OF_CONDUCT, CHANGELOG, 19+ DDR | Nada |
+| Gobierno | LICENSE, README, CONTRIBUTING, GOVERNANCE, SECURITY, CODE_OF_CONDUCT, CHANGELOG, 20+ DDR | Nada |
 
 ## Hitos
 

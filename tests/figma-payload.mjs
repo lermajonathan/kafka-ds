@@ -12,7 +12,7 @@ const names = new Map()
 for (const c of p.collections) for (const v of c.variables) names.set(`${c.key}/${v.name}`, { c, v })
 
 const cols = Object.fromEntries(p.collections.map((c) => [c.name, c]))
-if (!cols.Primitives || !cols.Semantic || !cols.Components) fail('collections must be Primitives, Semantic, Components')
+if (!cols.Primitives || !cols.Semantic || !cols.Components) fail('collections must include Primitives, Semantic, Components')
 if (cols.Semantic && cols.Semantic.modes.join() !== 'Light,Dark') fail('Semantic modes must be Light, Dark')
 if (cols.Primitives && cols.Primitives.modes.join() !== 'Value') fail('Primitives has one mode: Value')
 
@@ -46,6 +46,23 @@ if (!op45 || op45.values.Value.value !== 45) fail(`opacity/45 must be 45 (percen
 for (const [n, pct] of [['wide', 1], ['wider', 2]]) {
   const ls = cols.Primitives.variables.find((v) => v.name === 'letterSpacing/' + n)
   if (!ls || ls.values.Value.value !== pct) fail(`letterSpacing/${n} must be ${pct} (percent), got ${ls && JSON.stringify(ls.values.Value)}`)
+}
+
+// Font sets (DDR-KF-020): one collection with a mode per set. Text styles bind to it, so switching the mode of a page or a frame
+// switches its type. Every value is a plain one (Figma reads bound sizes, leading and tracking as pixels, and print points as pixels).
+const ty = cols.Typography
+if (!ty) fail('missing the Typography collection (one mode per font set)')
+else {
+  if (ty.modes.join() !== 'Literata,Fraunces') fail(`Typography modes must be Literata, Fraunces; got ${ty.modes.join()}`)
+  const at = (n, mode) => ty.variables.find((v) => v.name === `typography/${n}`)?.values[mode]?.value
+  const roles = new Set(ty.variables.map((v) => v.name.split('/').slice(1, 3).join('/')))
+  if (roles.size !== 23) fail(`Typography must cover the 23 roles, it has ${roles.size}`)
+  for (const [n, a, b] of [
+    ['reading/title/font-family', 'Literata', 'Fraunces'], ['reading/title/font-weight', 700, 500], ['reading/title/font-size', 44, 44], ['reading/title/line-height', 52.8, 48.4], ['reading/title/letter-spacing', -0.44, -0.44],
+    ['reading/body/font-family', 'Literata', 'Inter'], ['reading/body/line-height', 28.8, 28.8], ['reading/quote/font-family', 'Literata', 'Fraunces'],
+    ['ui/label/font-family', 'Inter', 'Inter'], ['ui/overline/font-family', 'Inter', 'Geist Mono'], ['ui/overline/letter-spacing', 0.24, 1.68],
+    ['print/body/font-size', 10.5, 10], ['print/body/line-height', 17, 17],
+  ]) if (at(n, 'Literata') !== a || at(n, 'Fraunces') !== b) fail(`typography/${n} must be ${a} / ${b}, got ${at(n, 'Literata')} / ${at(n, 'Fraunces')}`)
 }
 
 // Scale of the library: every colour, dimension, number, duration and opacity token is a variable

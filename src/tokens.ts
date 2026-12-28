@@ -176,6 +176,7 @@ export const tokens = {
   },
   "fontFamily": {
     "reading": "Literata, Georgia, serif",
+    "display": "Literata, Georgia, serif",
     "ui": "system-ui, -apple-system, 'Segoe UI', sans-serif",
     "mono": "ui-monospace, Menlo, Consolas, monospace"
   },
@@ -340,16 +341,18 @@ export const tokens = {
       }
     },
     "bleed": "3mm",
-    "baseline": "3.5pt",
+    "baseline": "4.25pt",
     "margin": {
       "15": "15mm",
       "18": "18mm",
       "20": "20mm",
-      "22": "22mm"
+      "22": "22mm",
+      "24": "24mm"
     },
     "type": {
       "caption": "8pt",
       "footnote": "8.5pt",
+      "body-sans": "10pt",
       "body": "10.5pt",
       "lead": "12pt",
       "heading": "13pt",
@@ -357,13 +360,13 @@ export const tokens = {
       "title": "28pt"
     },
     "leading": {
-      "caption": "10.5pt",
-      "footnote": "10.5pt",
-      "body": "14pt",
-      "lead": "17.5pt",
-      "heading": "14pt",
-      "heading-lg": "21pt",
-      "title": "28pt"
+      "caption": "12.75pt",
+      "footnote": "12.75pt",
+      "body": "17pt",
+      "lead": "21.25pt",
+      "heading": "17pt",
+      "heading-lg": "25.5pt",
+      "title": "34pt"
     },
     "widows": 2,
     "orphans": 2
@@ -569,7 +572,7 @@ export const tokens = {
         ],
         "fontSize": "10.5pt",
         "fontWeight": 400,
-        "lineHeight": "14pt",
+        "lineHeight": "17pt",
         "letterSpacing": "0em"
       },
       "lead": {
@@ -580,7 +583,7 @@ export const tokens = {
         ],
         "fontSize": "12pt",
         "fontWeight": 400,
-        "lineHeight": "17.5pt",
+        "lineHeight": "21.25pt",
         "letterSpacing": "0em"
       },
       "footnote": {
@@ -591,7 +594,7 @@ export const tokens = {
         ],
         "fontSize": "8.5pt",
         "fontWeight": 400,
-        "lineHeight": "10.5pt",
+        "lineHeight": "12.75pt",
         "letterSpacing": "0em"
       },
       "caption": {
@@ -602,7 +605,7 @@ export const tokens = {
         ],
         "fontSize": "8pt",
         "fontWeight": 400,
-        "lineHeight": "10.5pt",
+        "lineHeight": "12.75pt",
         "letterSpacing": "0em"
       },
       "heading": {
@@ -613,7 +616,7 @@ export const tokens = {
         ],
         "fontSize": "13pt",
         "fontWeight": 700,
-        "lineHeight": "14pt",
+        "lineHeight": "17pt",
         "letterSpacing": "0em"
       },
       "heading-lg": {
@@ -624,7 +627,7 @@ export const tokens = {
         ],
         "fontSize": "18pt",
         "fontWeight": 700,
-        "lineHeight": "21pt",
+        "lineHeight": "25.5pt",
         "letterSpacing": "-0.01em"
       },
       "title": {
@@ -635,7 +638,7 @@ export const tokens = {
         ],
         "fontSize": "28pt",
         "fontWeight": 700,
-        "lineHeight": "28pt",
+        "lineHeight": "34pt",
         "letterSpacing": "-0.01em"
       },
       "folio": {
@@ -647,7 +650,7 @@ export const tokens = {
         ],
         "fontSize": "8pt",
         "fontWeight": 500,
-        "lineHeight": "10.5pt",
+        "lineHeight": "12.75pt",
         "letterSpacing": "0.01em"
       },
       "running-head": {
@@ -659,7 +662,7 @@ export const tokens = {
         ],
         "fontSize": "8pt",
         "fontWeight": 600,
-        "lineHeight": "10.5pt",
+        "lineHeight": "12.75pt",
         "letterSpacing": "0.02em"
       }
     }
@@ -710,21 +713,21 @@ export const tokens = {
   },
   "print": {
     "bleed": "3mm",
-    "baseline": "3.5pt",
+    "baseline": "4.25pt",
     "widows": 2,
     "orphans": 2,
     "book": {
       "width": "148mm",
       "height": "210mm",
-      "margin-top": "18mm",
-      "margin-bottom": "22mm",
+      "margin-top": "20mm",
+      "margin-bottom": "24mm",
       "margin-inner": "20mm",
-      "margin-outer": "15mm"
+      "margin-outer": "18mm"
     },
     "magazine": {
       "width": "210mm",
       "height": "297mm",
-      "margin-top": "15mm",
+      "margin-top": "18mm",
       "margin-bottom": "18mm",
       "margin-inner": "18mm",
       "margin-outer": "15mm"

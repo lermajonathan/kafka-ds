@@ -1,6 +1,8 @@
 // Figma payload: turns tokens/*.json into the variable collections of the Kafka Figma library.
 //   Primitives (1 mode: Value, hidden scopes)  ·  Semantic (Light / Dark)  ·  Components (aliases only; follows Semantic's mode)
-// Typography, shadow and gradient tokens are not variables: they become text, effect and paint styles (scripts/figma/styles.mjs).
+//   Typography (one mode per font set, DDR-KF-020: Literata, Fraunces): family, size, weight, leading and tracking of each role
+// Shadow and gradient tokens are not variables: they become effect and paint styles. Text styles bind to Typography; what Figma cannot
+// bind (capitals, the optical size axis) is not in the payload.
 import fs from 'node:fs'
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../../tokens/${f}.json`, import.meta.url), 'utf8'))
@@ -88,6 +90,53 @@ function floatScopes(path, kind) {
   return kind === 'dimension' ? ['WIDTH_HEIGHT', 'GAP'] : []
 }
 
+// ── Typography: a role's parts, resolved for the base set and for each tokens/font-sets/<name>.json ──
+const SETS = [{ mode: 'Literata', file: null }, { mode: 'Fraunces', file: 'font-sets/fraunces' }]
+const PART = {
+  fontFamily: { leaf: 'font-family', scope: 'FONT_FAMILY' },
+  fontSize: { leaf: 'font-size', scope: 'FONT_SIZE' },
+  fontWeight: { leaf: 'font-weight', scope: 'FONT_WEIGHT' },
+  lineHeight: { leaf: 'line-height', scope: 'LINE_HEIGHT' },
+  letterSpacing: { leaf: 'letter-spacing', scope: 'LETTER_SPACING' },
+}
+function typographyCollection(tokens) {
+  const own = (file) => {
+    const map = new Map()
+    const walk = (node, path) => {
+      if ('$value' in node) { map.set(path.join('.'), node.$value); return }
+      for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...path, k])
+    }
+    if (file) walk(read(file), [])
+    return map
+  }
+  const round = (n) => Math.round(n * 1000) / 1000
+  const valuesOf = (key, set) => {
+    const follow = (v) => { const m = typeof v === 'string' && v.match(REF); return m ? follow(set.get(m[1]) ?? tokens.get(m[1]).value) : v }
+    const raw = { ...tokens.get(key).value, ...(set.get(key) ?? {}) }
+    const px = (v) => parseFloat(v) * (/rem$/.test(v) ? 16 : 1) // points stay as they are: Figma has no pt
+    const family = [follow(raw.fontFamily)].flat()[0]
+    const size = px(follow(raw.fontSize)), leading = follow(raw.lineHeight)
+    return {
+      fontFamily: family === 'system-ui' ? 'Inter' : family, // Figma has no system font; the library draws it with Inter
+      fontSize: size,
+      fontWeight: Number(follow(raw.fontWeight)),
+      lineHeight: round(typeof leading === 'number' ? leading * size : px(leading)),
+      letterSpacing: round(parseFloat(follow(raw.letterSpacing)) * size),
+    }
+  }
+  const sets = SETS.map((s) => ({ ...s, own: own(s.file) }))
+  const variables = []
+  for (const tok of tokens.values()) {
+    if (tok.tier !== 'semantic' || tok.type !== 'typography') continue
+    const byMode = Object.fromEntries(sets.map((s) => [s.mode, valuesOf(tok.key, s.own)]))
+    for (const [part, { leaf, scope }] of Object.entries(PART)) {
+      const name = [...tok.path, leaf].join('/')
+      variables.push({ name, type: part === 'fontFamily' ? 'STRING' : 'FLOAT', scopes: [scope], syntax: `var(--kafka-${kebab(name.replace(/\//g, '-'))})`, values: Object.fromEntries(sets.map((s) => [s.mode, { value: byMode[s.mode][part] }])) })
+    }
+  }
+  return { key: 'Typography', name: 'Typography', modes: sets.map((s) => s.mode), variables }
+}
+
 export function buildPayload() {
   const tokens = loadTokens()
   const info = Object.fromEntries(TIERS.map((t) => [t.tier, t]))
@@ -114,5 +163,5 @@ export function buildPayload() {
     }
     return { key: name, name, modes, variables }
   })
-  return { collections }
+  return { collections: [...collections, typographyCollection(tokens)] }
 }

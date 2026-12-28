@@ -42,6 +42,7 @@ The panel reports a `ReadingPreferences` object; `readingStyle(prefs)` turns it 
 - **Targets:** every option is at least 44 px tall.
 - **Focus:** the ring shows on the visible option, not on the hidden input.
 - **Theme** is reported but not applied by the component: apply it where you manage the page theme (`data-theme`).
+- **Typeface:** "serif" is Literata and "sans" is the interface face, in every font set. Under `data-kafka-font-set="fraunces"` the text starts in Inter, so start the panel at `font: 'sans'`; headings and quotes keep Fraunces whatever the reader picks.
 
 ## Content
 

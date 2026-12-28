@@ -72,7 +72,7 @@ By default a column stops at 66 characters. `fullWidth` lets short texts, such a
 
 ## Accessibility
 
-- **Measure:** 66 characters by default (`measure.reading`), inside the 45–75 comfort range. `readingStyle()` narrows or widens it to 45 or 75.
+- **Measure:** 66 characters by default (`measure.reading`), inside the 45–75 comfort range. `readingStyle()` narrows or widens it to 45 or 75. The Fraunces font set uses 61 (42 to 69), because Inter is wider.
 - **Contrast:** text is held to 7:1 (WCAG AAA) on page and surface, in both modes.
 - **Links** are always underlined (not distinguished by colour alone), with distinct hover and visited colours, all checked for contrast.
 - **Headings** keep their native level (`h2`–`h4`); the visual size is separate from the level, so the outline stays correct. `text-wrap: balance` avoids one-word last lines.

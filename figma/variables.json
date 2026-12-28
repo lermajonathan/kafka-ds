@@ -683,6 +683,18 @@
           "description": "Literata (variable, OFL). One family for body and titles; see DDR-KF-001. Use font-optical-sizing: auto so titles get the large optical size."
         },
         {
+          "name": "fontFamily/display",
+          "type": "STRING",
+          "scopes": [],
+          "syntax": "var(--kafka-font-family-display)",
+          "values": {
+            "Value": {
+              "value": "Literata, Georgia, serif"
+            }
+          },
+          "description": "Títulos, citas y capitular. De fábrica es la misma Literata; un set tipográfico (DDR-KF-020) puede darles otra fuente."
+        },
+        {
           "name": "fontFamily/ui",
           "type": "STRING",
           "scopes": [],
@@ -1653,10 +1665,10 @@
           "syntax": "var(--kafka-physical-baseline)",
           "values": {
             "Value": {
-              "value": "3.5pt"
+              "value": "4.25pt"
             }
           },
-          "description": "Unidad de la rejilla de líneas base. Todo interlineado es múltiplo de 3,5 pt."
+          "description": "Unidad de la rejilla de líneas base. Todo interlineado es múltiplo de 4,25 pt."
         },
         {
           "name": "physical/margin/15",
@@ -1703,6 +1715,17 @@
           }
         },
         {
+          "name": "physical/margin/24",
+          "type": "STRING",
+          "scopes": [],
+          "syntax": "var(--kafka-physical-margin-24)",
+          "values": {
+            "Value": {
+              "value": "24mm"
+            }
+          }
+        },
+        {
           "name": "physical/type/caption",
           "type": "STRING",
           "scopes": [],
@@ -1723,6 +1746,18 @@
               "value": "8.5pt"
             }
           }
+        },
+        {
+          "name": "physical/type/body-sans",
+          "type": "STRING",
+          "scopes": [],
+          "syntax": "var(--kafka-physical-type-body-sans)",
+          "values": {
+            "Value": {
+              "value": "10pt"
+            }
+          },
+          "description": "Cuerpo de texto en una fuente sin serifa: a 10 pt, Inter se ve del mismo tamaño que Literata a 10,5 pt."
         },
         {
           "name": "physical/type/body",
@@ -1786,7 +1821,7 @@
           "syntax": "var(--kafka-physical-leading-caption)",
           "values": {
             "Value": {
-              "value": "10.5pt"
+              "value": "12.75pt"
             }
           }
         },
@@ -1797,7 +1832,7 @@
           "syntax": "var(--kafka-physical-leading-footnote)",
           "values": {
             "Value": {
-              "value": "10.5pt"
+              "value": "12.75pt"
             }
           }
         },
@@ -1808,7 +1843,7 @@
           "syntax": "var(--kafka-physical-leading-body)",
           "values": {
             "Value": {
-              "value": "14pt"
+              "value": "17pt"
             }
           }
         },
@@ -1819,7 +1854,7 @@
           "syntax": "var(--kafka-physical-leading-lead)",
           "values": {
             "Value": {
-              "value": "17.5pt"
+              "value": "21.25pt"
             }
           }
         },
@@ -1830,7 +1865,7 @@
           "syntax": "var(--kafka-physical-leading-heading)",
           "values": {
             "Value": {
-              "value": "14pt"
+              "value": "17pt"
             }
           }
         },
@@ -1841,7 +1876,7 @@
           "syntax": "var(--kafka-physical-leading-heading-lg)",
           "values": {
             "Value": {
-              "value": "21pt"
+              "value": "25.5pt"
             }
           }
         },
@@ -1852,7 +1887,7 @@
           "syntax": "var(--kafka-physical-leading-title)",
           "values": {
             "Value": {
-              "value": "28pt"
+              "value": "34pt"
             }
           }
         },
@@ -3460,10 +3495,10 @@
           "syntax": "var(--kafka-print-book-margin-top)",
           "values": {
             "Light": {
-              "alias": "Primitives/physical/margin/18"
+              "alias": "Primitives/physical/margin/20"
             },
             "Dark": {
-              "alias": "Primitives/physical/margin/18"
+              "alias": "Primitives/physical/margin/20"
             }
           }
         },
@@ -3474,10 +3509,10 @@
           "syntax": "var(--kafka-print-book-margin-bottom)",
           "values": {
             "Light": {
-              "alias": "Primitives/physical/margin/22"
+              "alias": "Primitives/physical/margin/24"
             },
             "Dark": {
-              "alias": "Primitives/physical/margin/22"
+              "alias": "Primitives/physical/margin/24"
             }
           }
         },
@@ -3503,10 +3538,10 @@
           "syntax": "var(--kafka-print-book-margin-outer)",
           "values": {
             "Light": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             }
           }
         },
@@ -3545,10 +3580,10 @@
           "syntax": "var(--kafka-print-magazine-margin-top)",
           "values": {
             "Light": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             },
             "Dark": {
-              "alias": "Primitives/physical/margin/15"
+              "alias": "Primitives/physical/margin/18"
             }
           }
         },
@@ -13397,6 +13432,1856 @@
           "values": {
             "Default": {
               "alias": "Primitives/borderWidth/hairline"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "Typography",
+      "name": "Typography",
+      "modes": [
+        "Literata",
+        "Fraunces"
+      ],
+      "variables": [
+        {
+          "name": "typography/reading/body/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-body-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/body/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-body-font-size)",
+          "values": {
+            "Literata": {
+              "value": 18
+            },
+            "Fraunces": {
+              "value": 18
+            }
+          }
+        },
+        {
+          "name": "typography/reading/body/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-body-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/reading/body/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-body-line-height)",
+          "values": {
+            "Literata": {
+              "value": 28.8
+            },
+            "Fraunces": {
+              "value": 28.8
+            }
+          }
+        },
+        {
+          "name": "typography/reading/body/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-body-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/title/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-title-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/title/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-title-font-size)",
+          "values": {
+            "Literata": {
+              "value": 44
+            },
+            "Fraunces": {
+              "value": 44
+            }
+          }
+        },
+        {
+          "name": "typography/reading/title/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-title-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/reading/title/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-title-line-height)",
+          "values": {
+            "Literata": {
+              "value": 52.8
+            },
+            "Fraunces": {
+              "value": 48.4
+            }
+          }
+        },
+        {
+          "name": "typography/reading/title/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-title-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": -0.44
+            },
+            "Fraunces": {
+              "value": -0.44
+            }
+          }
+        },
+        {
+          "name": "typography/reading/lead/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-lead-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/lead/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-lead-font-size)",
+          "values": {
+            "Literata": {
+              "value": 20
+            },
+            "Fraunces": {
+              "value": 20
+            }
+          }
+        },
+        {
+          "name": "typography/reading/lead/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-lead-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/reading/lead/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-lead-line-height)",
+          "values": {
+            "Literata": {
+              "value": 32
+            },
+            "Fraunces": {
+              "value": 32
+            }
+          }
+        },
+        {
+          "name": "typography/reading/lead/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-lead-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-lg/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-lg-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-lg/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-lg-font-size)",
+          "values": {
+            "Literata": {
+              "value": 32
+            },
+            "Fraunces": {
+              "value": 32
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-lg/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-lg-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-lg/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-lg-line-height)",
+          "values": {
+            "Literata": {
+              "value": 38.4
+            },
+            "Fraunces": {
+              "value": 38.4
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-lg/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-lg-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": -0.32
+            },
+            "Fraunces": {
+              "value": -0.32
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-md/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-md-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-md/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-md-font-size)",
+          "values": {
+            "Literata": {
+              "value": 24
+            },
+            "Fraunces": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-md/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-md-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-md/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-md-line-height)",
+          "values": {
+            "Literata": {
+              "value": 28.8
+            },
+            "Fraunces": {
+              "value": 28.8
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-md/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-md-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-sm/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-sm-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-sm/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-sm-font-size)",
+          "values": {
+            "Literata": {
+              "value": 20
+            },
+            "Fraunces": {
+              "value": 20
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-sm/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-sm-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-sm/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-sm-line-height)",
+          "values": {
+            "Literata": {
+              "value": 24
+            },
+            "Fraunces": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "name": "typography/reading/heading-sm/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-heading-sm-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/quote/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-quote-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/quote/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-quote-font-size)",
+          "values": {
+            "Literata": {
+              "value": 20
+            },
+            "Fraunces": {
+              "value": 20
+            }
+          }
+        },
+        {
+          "name": "typography/reading/quote/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-quote-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/reading/quote/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-quote-line-height)",
+          "values": {
+            "Literata": {
+              "value": 32
+            },
+            "Fraunces": {
+              "value": 32
+            }
+          }
+        },
+        {
+          "name": "typography/reading/quote/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-quote-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/footnote/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-footnote-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/footnote/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-footnote-font-size)",
+          "values": {
+            "Literata": {
+              "value": 14
+            },
+            "Fraunces": {
+              "value": 14
+            }
+          }
+        },
+        {
+          "name": "typography/reading/footnote/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-footnote-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/reading/footnote/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-footnote-line-height)",
+          "values": {
+            "Literata": {
+              "value": 21
+            },
+            "Fraunces": {
+              "value": 21
+            }
+          }
+        },
+        {
+          "name": "typography/reading/footnote/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-footnote-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/reading/dropcap/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-reading-dropcap-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/reading/dropcap/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-reading-dropcap-font-size)",
+          "values": {
+            "Literata": {
+              "value": 64
+            },
+            "Fraunces": {
+              "value": 64
+            }
+          }
+        },
+        {
+          "name": "typography/reading/dropcap/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-dropcap-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/reading/dropcap/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-reading-dropcap-line-height)",
+          "values": {
+            "Literata": {
+              "value": 51.2
+            },
+            "Fraunces": {
+              "value": 51.2
+            }
+          }
+        },
+        {
+          "name": "typography/reading/dropcap/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-reading-dropcap-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/ui/button/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-ui-button-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/ui/button/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-ui-button-font-size)",
+          "values": {
+            "Literata": {
+              "value": 16
+            },
+            "Fraunces": {
+              "value": 16
+            }
+          }
+        },
+        {
+          "name": "typography/ui/button/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-button-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 600
+            },
+            "Fraunces": {
+              "value": 600
+            }
+          }
+        },
+        {
+          "name": "typography/ui/button/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-button-line-height)",
+          "values": {
+            "Literata": {
+              "value": 22.4
+            },
+            "Fraunces": {
+              "value": 22.4
+            }
+          }
+        },
+        {
+          "name": "typography/ui/button/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-ui-button-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/ui/label/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-ui-label-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/ui/label/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-ui-label-font-size)",
+          "values": {
+            "Literata": {
+              "value": 14
+            },
+            "Fraunces": {
+              "value": 14
+            }
+          }
+        },
+        {
+          "name": "typography/ui/label/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-label-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 500
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/ui/label/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-label-line-height)",
+          "values": {
+            "Literata": {
+              "value": 19.6
+            },
+            "Fraunces": {
+              "value": 19.6
+            }
+          }
+        },
+        {
+          "name": "typography/ui/label/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-ui-label-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/ui/caption/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-ui-caption-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/ui/caption/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-ui-caption-font-size)",
+          "values": {
+            "Literata": {
+              "value": 12
+            },
+            "Fraunces": {
+              "value": 12
+            }
+          }
+        },
+        {
+          "name": "typography/ui/caption/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-caption-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 600
+            },
+            "Fraunces": {
+              "value": 600
+            }
+          }
+        },
+        {
+          "name": "typography/ui/caption/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-caption-line-height)",
+          "values": {
+            "Literata": {
+              "value": 16.8
+            },
+            "Fraunces": {
+              "value": 16.8
+            }
+          }
+        },
+        {
+          "name": "typography/ui/caption/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-ui-caption-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0.12
+            },
+            "Fraunces": {
+              "value": 0.12
+            }
+          }
+        },
+        {
+          "name": "typography/ui/overline/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-ui-overline-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Geist Mono"
+            }
+          }
+        },
+        {
+          "name": "typography/ui/overline/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-ui-overline-font-size)",
+          "values": {
+            "Literata": {
+              "value": 12
+            },
+            "Fraunces": {
+              "value": 12
+            }
+          }
+        },
+        {
+          "name": "typography/ui/overline/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-overline-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/ui/overline/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-overline-line-height)",
+          "values": {
+            "Literata": {
+              "value": 16.8
+            },
+            "Fraunces": {
+              "value": 16.8
+            }
+          }
+        },
+        {
+          "name": "typography/ui/overline/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-ui-overline-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0.24
+            },
+            "Fraunces": {
+              "value": 1.68
+            }
+          }
+        },
+        {
+          "name": "typography/ui/input/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-ui-input-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/ui/input/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-ui-input-font-size)",
+          "values": {
+            "Literata": {
+              "value": 16
+            },
+            "Fraunces": {
+              "value": 16
+            }
+          }
+        },
+        {
+          "name": "typography/ui/input/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-input-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/ui/input/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-ui-input-line-height)",
+          "values": {
+            "Literata": {
+              "value": 22.4
+            },
+            "Fraunces": {
+              "value": 22.4
+            }
+          }
+        },
+        {
+          "name": "typography/ui/input/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-ui-input-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/body/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-body-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/body/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-body-font-size)",
+          "values": {
+            "Literata": {
+              "value": 10.5
+            },
+            "Fraunces": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "name": "typography/print/body/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-body-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/print/body/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-body-line-height)",
+          "values": {
+            "Literata": {
+              "value": 17
+            },
+            "Fraunces": {
+              "value": 17
+            }
+          }
+        },
+        {
+          "name": "typography/print/body/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-body-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/lead/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-lead-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/lead/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-lead-font-size)",
+          "values": {
+            "Literata": {
+              "value": 12
+            },
+            "Fraunces": {
+              "value": 12
+            }
+          }
+        },
+        {
+          "name": "typography/print/lead/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-lead-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/print/lead/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-lead-line-height)",
+          "values": {
+            "Literata": {
+              "value": 21.25
+            },
+            "Fraunces": {
+              "value": 21.25
+            }
+          }
+        },
+        {
+          "name": "typography/print/lead/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-lead-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/footnote/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-footnote-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/footnote/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-footnote-font-size)",
+          "values": {
+            "Literata": {
+              "value": 8.5
+            },
+            "Fraunces": {
+              "value": 8.5
+            }
+          }
+        },
+        {
+          "name": "typography/print/footnote/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-footnote-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/print/footnote/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-footnote-line-height)",
+          "values": {
+            "Literata": {
+              "value": 12.75
+            },
+            "Fraunces": {
+              "value": 12.75
+            }
+          }
+        },
+        {
+          "name": "typography/print/footnote/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-footnote-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/caption/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-caption-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/caption/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-caption-font-size)",
+          "values": {
+            "Literata": {
+              "value": 8
+            },
+            "Fraunces": {
+              "value": 8
+            }
+          }
+        },
+        {
+          "name": "typography/print/caption/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-caption-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 400
+            },
+            "Fraunces": {
+              "value": 400
+            }
+          }
+        },
+        {
+          "name": "typography/print/caption/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-caption-line-height)",
+          "values": {
+            "Literata": {
+              "value": 12.75
+            },
+            "Fraunces": {
+              "value": 12.75
+            }
+          }
+        },
+        {
+          "name": "typography/print/caption/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-caption-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-font-size)",
+          "values": {
+            "Literata": {
+              "value": 13
+            },
+            "Fraunces": {
+              "value": 13
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-line-height)",
+          "values": {
+            "Literata": {
+              "value": 17
+            },
+            "Fraunces": {
+              "value": 17
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0
+            },
+            "Fraunces": {
+              "value": 0
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading-lg/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-lg-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading-lg/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-lg-font-size)",
+          "values": {
+            "Literata": {
+              "value": 18
+            },
+            "Fraunces": {
+              "value": 18
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading-lg/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-lg-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading-lg/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-lg-line-height)",
+          "values": {
+            "Literata": {
+              "value": 25.5
+            },
+            "Fraunces": {
+              "value": 25.5
+            }
+          }
+        },
+        {
+          "name": "typography/print/heading-lg/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-heading-lg-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": -0.18
+            },
+            "Fraunces": {
+              "value": -0.18
+            }
+          }
+        },
+        {
+          "name": "typography/print/title/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-title-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Literata"
+            },
+            "Fraunces": {
+              "value": "Fraunces"
+            }
+          }
+        },
+        {
+          "name": "typography/print/title/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-title-font-size)",
+          "values": {
+            "Literata": {
+              "value": 28
+            },
+            "Fraunces": {
+              "value": 28
+            }
+          }
+        },
+        {
+          "name": "typography/print/title/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-title-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 700
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/print/title/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-title-line-height)",
+          "values": {
+            "Literata": {
+              "value": 34
+            },
+            "Fraunces": {
+              "value": 34
+            }
+          }
+        },
+        {
+          "name": "typography/print/title/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-title-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": -0.28
+            },
+            "Fraunces": {
+              "value": -0.28
+            }
+          }
+        },
+        {
+          "name": "typography/print/folio/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-folio-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/folio/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-folio-font-size)",
+          "values": {
+            "Literata": {
+              "value": 8
+            },
+            "Fraunces": {
+              "value": 8
+            }
+          }
+        },
+        {
+          "name": "typography/print/folio/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-folio-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 500
+            },
+            "Fraunces": {
+              "value": 500
+            }
+          }
+        },
+        {
+          "name": "typography/print/folio/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-folio-line-height)",
+          "values": {
+            "Literata": {
+              "value": 12.75
+            },
+            "Fraunces": {
+              "value": 12.75
+            }
+          }
+        },
+        {
+          "name": "typography/print/folio/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-folio-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0.08
+            },
+            "Fraunces": {
+              "value": 0.08
+            }
+          }
+        },
+        {
+          "name": "typography/print/running-head/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "syntax": "var(--kafka-typography-print-running-head-font-family)",
+          "values": {
+            "Literata": {
+              "value": "Inter"
+            },
+            "Fraunces": {
+              "value": "Inter"
+            }
+          }
+        },
+        {
+          "name": "typography/print/running-head/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "syntax": "var(--kafka-typography-print-running-head-font-size)",
+          "values": {
+            "Literata": {
+              "value": 8
+            },
+            "Fraunces": {
+              "value": 8
+            }
+          }
+        },
+        {
+          "name": "typography/print/running-head/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-running-head-font-weight)",
+          "values": {
+            "Literata": {
+              "value": 600
+            },
+            "Fraunces": {
+              "value": 600
+            }
+          }
+        },
+        {
+          "name": "typography/print/running-head/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "syntax": "var(--kafka-typography-print-running-head-line-height)",
+          "values": {
+            "Literata": {
+              "value": 12.75
+            },
+            "Fraunces": {
+              "value": 12.75
+            }
+          }
+        },
+        {
+          "name": "typography/print/running-head/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "syntax": "var(--kafka-typography-print-running-head-letter-spacing)",
+          "values": {
+            "Literata": {
+              "value": 0.16
+            },
+            "Fraunces": {
+              "value": 0.16
             }
           }
         }

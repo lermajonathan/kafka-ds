@@ -55,6 +55,19 @@ checkFonts(kt, 'fonts.css', '@kafka-ds/tokens fonts.css')
 checkFonts(kr, 'styles.css', '@kafka-ds/react styles.css')
 checkFonts(kr, 'tailwind.css', '@kafka-ds/react tailwind.css')
 for (const [dir, label] of [[kt, '@kafka-ds/tokens'], [kr, '@kafka-ds/react']]) check(fs.existsSync(path.join(dir, 'dist/fonts/OFL.txt')), `${label} ships the OFL licence next to the fonts`)
+// 2c · font sets (DDR-KF-020): an optional stylesheet in both packages, importable by name, with its files and licences beside it.
+// The default stylesheets never carry a set, so whoever does not ask for one downloads nothing new.
+for (const [dir, label] of [[kt, '@kafka-ds/tokens'], [kr, '@kafka-ds/react']]) {
+  let resolved = ''
+  try { resolved = sh(`node --input-type=module -e "console.log(import.meta.resolve('${label}/font-sets/fraunces.css'))"`, app).trim() } catch { /* not exported */ }
+  check(resolved.endsWith(`/${label}/dist/font-sets/fraunces.css`), `${label}/font-sets/fraunces.css must be importable by name, got "${resolved}"`)
+  const file = path.join(dir, 'dist/font-sets/fraunces.css')
+  const urls = fs.existsSync(file) ? fontUrls(file) : []
+  check(urls.length === 10 && urls.every((u) => u.startsWith(dir) && fs.existsSync(u)), `${label}: the ten files of the Fraunces set exist inside the package (${urls.filter((u) => fs.existsSync(u)).length} of ${urls.length})`)
+  for (const f of ['Fraunces', 'Inter', 'GeistMono']) check(fs.existsSync(path.join(dir, `dist/fonts/OFL-${f}.txt`)), `${label} ships the licence of ${f}`)
+}
+for (const f of [path.join(kr, 'dist/styles.css'), path.join(kr, 'dist/tailwind.css'), path.join(kt, 'dist/fonts.css'), path.join(kt, 'dist/tokens.css')]) check(!/Fraunces|Geist Mono/.test(fs.readFileSync(f, 'utf8')), `${path.basename(f)} must not carry the optional set`)
+for (const f of [path.join(kr, 'dist/styles.css'), path.join(kr, 'dist/tailwind.css'), path.join(kt, 'dist/typography.css')]) check(/\.kafka-type-reading-heading-sm/.test(fs.readFileSync(f, 'utf8')), `${path.basename(f)} ships the short role classes that the components use`)
 // 3 · the library renders on the server, with Spanish labels from the provider
 const { registry } = await (await import('tsx/esm/api')).tsImport('../examples/index.ts', import.meta.url)
 const names = Object.values(registry).map((e) => e.name)

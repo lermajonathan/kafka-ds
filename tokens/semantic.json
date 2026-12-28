@@ -495,7 +495,7 @@
       "title": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.44}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{lineHeight.heading}",
@@ -515,7 +515,7 @@
       "heading-lg": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.32}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{lineHeight.heading}",
@@ -525,7 +525,7 @@
       "heading-md": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.24}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{lineHeight.heading}",
@@ -535,7 +535,7 @@
       "heading-sm": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.20}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{lineHeight.heading}",
@@ -545,7 +545,7 @@
       "quote": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.20}",
           "fontWeight": "{fontWeight.regular}",
           "lineHeight": "{lineHeight.reading}",
@@ -566,7 +566,7 @@
       "dropcap": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{fontSize.64}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{lineHeight.dropcap}",
@@ -671,7 +671,7 @@
       "heading": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{physical.type.heading}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{physical.leading.heading}",
@@ -681,7 +681,7 @@
       "heading-lg": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{physical.type.heading-lg}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{physical.leading.heading-lg}",
@@ -691,7 +691,7 @@
       "title": {
         "$type": "typography",
         "$value": {
-          "fontFamily": "{fontFamily.reading}",
+          "fontFamily": "{fontFamily.display}",
           "fontSize": "{physical.type.title}",
           "fontWeight": "{fontWeight.bold}",
           "lineHeight": "{physical.leading.title}",
@@ -834,17 +834,17 @@
         "$value": "{physical.page.a5.height}"
       },
       "margin-top": {
-        "$value": "{physical.margin.18}"
+        "$value": "{physical.margin.20}"
       },
       "margin-bottom": {
-        "$value": "{physical.margin.22}"
+        "$value": "{physical.margin.24}"
       },
       "margin-inner": {
         "$value": "{physical.margin.20}",
         "$description": "Lado del lomo: más ancho para la encuadernación."
       },
       "margin-outer": {
-        "$value": "{physical.margin.15}"
+        "$value": "{physical.margin.18}"
       }
     },
     "magazine": {
@@ -855,7 +855,7 @@
         "$value": "{physical.page.a4.height}"
       },
       "margin-top": {
-        "$value": "{physical.margin.15}"
+        "$value": "{physical.margin.18}"
       },
       "margin-bottom": {
         "$value": "{physical.margin.18}"

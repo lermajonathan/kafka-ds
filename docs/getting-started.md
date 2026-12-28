@@ -2,7 +2,7 @@
 
 Kafka es un sistema de diseño para la literatura en pantalla: tipografía de lectura primero, interfaz accesible después. Tiene tres piezas que se pueden usar por separado: los **tokens** (variables CSS), los **componentes** de React y el **módulo de impresión**.
 
-> **Estado: 1.0.0.** Los paquetes `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` están en npm. También puedes usar Kafka desde el repositorio, como se explica abajo.
+> **Estado: 1.1.0.** Los paquetes `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` están en npm. También puedes usar Kafka desde el repositorio, como se explica abajo.
 
 ## Instalar desde npm
 
@@ -37,6 +37,24 @@ Los tokens salen como variables CSS con el prefijo `--kafka-`. Usa siempre los s
 ```
 
 El modo oscuro sigue al sistema. Para forzarlo, `<html data-theme="dark">`; para forzar el claro, `data-theme="light"`.
+
+### Cambia el set tipográfico
+
+Kafka trae dos sets de fuentes libres. El de fábrica es Literata con la fuente del sistema; el segundo usa Fraunces en los títulos, Inter en el texto y la interfaz, y Geist Mono en las etiquetas pequeñas. Importa su archivo y pon el atributo en la página o en una sección:
+
+```css
+@import '@kafka-ds/tokens/tokens.css';
+@import '@kafka-ds/tokens/fonts.css';
+@import '@kafka-ds/tokens/font-sets/fraunces.css';
+```
+
+```html
+<html data-kafka-font-set="fraunces">
+```
+
+Si usas los componentes de React, importa el mismo archivo desde `@kafka-ds/react/font-sets/fraunces.css`. En papel el atributo va siempre en `<html>`, porque de ahí leen la cabeza y el folio.
+
+Con este set, el texto se lee en Inter. Si ofreces los ajustes de lectura, empieza con `{ ...defaultReadingPreferences, font: 'sans' }` para que el panel marque lo que se ve.
 
 ## 3. Usa los componentes
 

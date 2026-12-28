@@ -21,6 +21,15 @@ import { Button, KafkaProvider, labelsEs } from '@kafka-ds/react'
 @import '@kafka-ds/react/tailwind.css';
 ```
 
+¿Otra voz tipográfica? El set Fraunces (Fraunces, Inter y Geist Mono, libres) es opcional:
+
+```tsx
+import '@kafka-ds/react/styles.css'
+import '@kafka-ds/react/font-sets/fraunces.css'
+
+<html data-kafka-font-set="fraunces">
+```
+
 Los íconos son una selección de [Phosphor](https://phosphoricons.com) (1.000+ íconos); cualquier ícono de Phosphor funciona donde un componente recibe `Icon`.
 
 MIT © Jonathan Lerma.

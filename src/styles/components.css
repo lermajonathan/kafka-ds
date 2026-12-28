@@ -27,7 +27,8 @@ mark {
   }
 }
 
-/* ── Prose: styles the elements inside a reading column. Only component tokens. ── */
+/* ── Prose: styles the elements inside a reading column. Only component tokens. ──
+   A font set (data-kafka-font-set) may keep its display face in headings and quotes while the reader changes the text: --kafka-reading-display-family. */
 .kafka-prose {
   color: var(--kafka-prose-text);
   max-width: var(--kafka-reading-measure, var(--kafka-prose-measure));
@@ -40,9 +41,9 @@ mark {
 .kafka-prose.kafka-prose-wide { max-width: none; }
 .kafka-prose > * + * { margin-top: var(--kafka-prose-paragraph-gap); }
 .kafka-prose h2, .kafka-prose h3, .kafka-prose h4 { color: var(--kafka-prose-text); text-wrap: balance; }
-.kafka-prose h2 { font: inherit; font-family: var(--kafka-reading-family, var(--kafka-prose-h2-type-font-family)); font-size: calc(var(--kafka-prose-h2-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h2-type-font-weight); line-height: var(--kafka-prose-h2-type-line-height); letter-spacing: var(--kafka-prose-h2-type-letter-spacing); }
-.kafka-prose h3 { font: inherit; font-family: var(--kafka-reading-family, var(--kafka-prose-h3-type-font-family)); font-size: calc(var(--kafka-prose-h3-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h3-type-font-weight); line-height: var(--kafka-prose-h3-type-line-height); letter-spacing: var(--kafka-prose-h3-type-letter-spacing); }
-.kafka-prose h4 { font: inherit; font-family: var(--kafka-reading-family, var(--kafka-prose-h4-type-font-family)); font-size: calc(var(--kafka-prose-h4-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h4-type-font-weight); line-height: var(--kafka-prose-h4-type-line-height); letter-spacing: var(--kafka-prose-h4-type-letter-spacing); }
+.kafka-prose h2 { font: inherit; font-family: var(--kafka-reading-display-family, var(--kafka-reading-family, var(--kafka-prose-h2-type-font-family))); font-size: calc(var(--kafka-prose-h2-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h2-type-font-weight); line-height: var(--kafka-prose-h2-type-line-height); letter-spacing: var(--kafka-prose-h2-type-letter-spacing); }
+.kafka-prose h3 { font: inherit; font-family: var(--kafka-reading-display-family, var(--kafka-reading-family, var(--kafka-prose-h3-type-font-family))); font-size: calc(var(--kafka-prose-h3-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h3-type-font-weight); line-height: var(--kafka-prose-h3-type-line-height); letter-spacing: var(--kafka-prose-h3-type-letter-spacing); }
+.kafka-prose h4 { font: inherit; font-family: var(--kafka-reading-display-family, var(--kafka-reading-family, var(--kafka-prose-h4-type-font-family))); font-size: calc(var(--kafka-prose-h4-type-font-size) * var(--kafka-reading-scale, 1)); font-weight: var(--kafka-prose-h4-type-font-weight); line-height: var(--kafka-prose-h4-type-line-height); letter-spacing: var(--kafka-prose-h4-type-letter-spacing); }
 .kafka-prose h2 { margin-top: var(--kafka-prose-section-gap); }
 .kafka-prose h3, .kafka-prose h4 { margin-top: var(--kafka-prose-paragraph-gap); }
 .kafka-prose h2 + *, .kafka-prose h3 + *, .kafka-prose h4 + * { margin-top: var(--kafka-prose-heading-gap); }
@@ -54,7 +55,7 @@ mark {
 .kafka-prose ul { list-style: disc; }
 .kafka-prose ol { list-style: decimal; }
 .kafka-prose li + li { margin-top: var(--kafka-prose-list-gap); }
-.kafka-prose > blockquote { border-left: var(--kafka-prose-quote-rule-width) solid var(--kafka-prose-quote-rule); padding-left: var(--kafka-prose-quote-padding); font-style: italic; }
+.kafka-prose > blockquote { border-left: var(--kafka-prose-quote-rule-width) solid var(--kafka-prose-quote-rule); padding-left: var(--kafka-prose-quote-padding); font-family: var(--kafka-reading-display-family, inherit); font-style: italic; }
 .kafka-prose hr { border: 0; border-top: var(--kafka-prose-rule-width) solid var(--kafka-prose-rule); margin-block: var(--kafka-prose-section-gap); }
 .kafka-prose em { font-style: italic; }
 .kafka-prose strong { font-weight: 700; }

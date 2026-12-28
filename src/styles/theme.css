@@ -32,6 +32,7 @@
   --color-line-brand: var(--kafka-color-border-brand);
 
   --font-reading: var(--kafka-font-family-reading);
+  --font-display: var(--kafka-font-family-display);
   --font-ui: var(--kafka-font-family-ui);
   --font-mono: var(--kafka-font-family-mono);
   --text-12: var(--kafka-font-size-12);

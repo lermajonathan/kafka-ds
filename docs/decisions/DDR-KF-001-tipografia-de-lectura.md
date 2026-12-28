@@ -11,7 +11,7 @@
 
 ## Por qué una sola familia
 
-El eje de tamaño óptico de Literata hace que el mismo diseño se vea robusto en cuerpo y refinado en títulos. Una familia menos son menos bytes, menos decisiones y una voz más coherente. Una segunda fuente de títulos queda como excepción por tema (p. ej. un tema Altazor), no como regla del sistema.
+El eje de tamaño óptico de Literata hace que el mismo diseño se vea robusto en cuerpo y refinado en títulos. Una familia menos son menos bytes, menos decisiones y una voz más coherente. Una segunda fuente de títulos queda como excepción por tema (p. ej. un tema Altazor), no como regla del sistema. *Ampliado por [DDR-KF-020](DDR-KF-020-sets-tipograficos.md): desde 1.1.0 hay un segundo set opcional.*
 
 ## Consecuencias
 

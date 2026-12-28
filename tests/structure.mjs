@@ -57,13 +57,16 @@ increasing('layers', ['zIndex.base', 'zIndex.sticky', 'zIndex.dropdown', 'zIndex
 increasing('durations', ['duration.fast', 'duration.base', 'duration.slow', 'duration.shine'])
 increasing('type scale', ['fontSize.12', 'fontSize.14', 'fontSize.16', 'fontSize.18', 'fontSize.20', 'fontSize.24', 'fontSize.32', 'fontSize.44', 'fontSize.64'])
 increasing('radius', ['radius.4', 'radius.8', 'radius.12', 'radius.16', 'radius.20'])
-// print leading must sit on the baseline grid (multiples of 3.5pt)
+// print leading must sit on the baseline grid (multiples of 4.25pt)
 const base = parseFloat(resolve('{physical.baseline}', 'light', 'physical.baseline'))
 for (const [key, tok] of tokens) {
   if (!key.startsWith('physical.leading.')) continue
   const n = parseFloat(tok.value) / base
   if (Math.abs(n - Math.round(n)) > 1e-9) fail(`${key}: ${tok.value} is not a multiple of the ${base}pt baseline`)
 }
+// a printed paragraph breathes as much as one on screen (1.6), and never so much that its lines come apart
+const printRatio = num('physical.leading.body') / num('physical.type.body')
+if (printRatio < 1.6 || printRatio > 1.7) fail(`print body leading is ${printRatio.toFixed(2)} times its size; it must stay between 1.6 and 1.7`)
 // 5 · state tokens must be visible: a hover or pressed fill can never equal the fill it replaces or the surface it sits on
 const val = (k, mode) => String(resolve(`{${k}}`, mode, k)).toLowerCase()
 const STATES = [

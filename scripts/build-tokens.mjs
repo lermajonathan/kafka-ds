@@ -7,6 +7,8 @@
  *   tokens/components.json ┘   src/tokens.ts           Fully resolved values for JS
  *                              tokens/dist/tokens.json Flat, resolved — for Figma and other platforms
  *                              docs/tokens.md          Human-readable reference
+ *   tokens/themes/*.json     ─▶ src/styles/themes/      colour, shape: scope [data-kafka-theme]
+ *   tokens/font-sets/*.json  ─▶ src/styles/font-sets/   type: scope [data-kafka-font-set]
  *
  * Format: W3C Design Tokens ($value / $type / $description). Aliases use {path.to.token}.
  * Dark values live in $extensions["kafka.modes"].dark. Same architecture as Pance.
@@ -171,13 +173,79 @@ for (const name of themeNames) {
   write(`src/styles/themes/${name}.css`, themeCss)
 }
 
+// ── font sets: tokens/font-sets/<name>.json → src/styles/font-sets/<name>.css ──
+// A font set changes type and nothing else (DDR-KF-020): families, measures and typography roles. A role lists only the parts
+// it changes. As with themes, everything that depends on a change is redeclared inside the scope, part by part. The scope also
+// matches <html> with the weight of :root, so the set wins over tokens.css whatever the import order.
+// Its own variables live under "reading." and serve the reader's typeface choice (see ReadingSettings).
+// Every class of a typography token: roles have a short name (.kafka-type-reading-body), the long one is kept from 1.0.0.
+function typeClasses(key) {
+  const long = `.kafka-type-${key.split('.').map(kebab).join('-')}`
+  return key.startsWith('typography.') ? [long.replace('typography-', ''), long] : [long]
+}
+// Places that read a role through its variables instead of its class.
+const ROLE_SELECTORS = {
+  'typography.print.title': ['.kafka-print h1', '.kafka-print .kafka-print__piece-head h2'],
+  'typography.reading.dropcap': ['.kafka-drop-cap::first-letter'],
+}
+const setDir = resolve(root, 'tokens/font-sets')
+const setNames = existsSync(setDir) ? readdirSync(setDir).filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')).sort() : []
+for (const name of setNames) {
+  const own = new Map()
+  const walkSet = (node, path, inheritedType) => {
+    const type = node.$type ?? inheritedType
+    if ('$value' in node) { own.set(path.join('.'), { path, value: node.$value, type, ext: node.$extensions ?? {} }); return }
+    for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && typeof v === 'object' && v !== null) walkSet(v, [...path, k], type)
+  }
+  walkSet(read(`tokens/font-sets/${name}.json`), [], undefined)
+  for (const key of own.keys()) {
+    if (key.startsWith('reading.')) continue
+    if (!tokens.has(key)) throw new Error(`Font set ${name}: "${key}" does not exist in the base tokens (the reader's variables go under "reading.")`)
+    if (!/^(fontFamily|measure|typography)\./.test(key)) throw new Error(`Font set ${name}: "${key}" is not type; a set only overrides fontFamily, measure and typography`)
+  }
+  const refs = (v) => (typeof v === 'string' ? [...v.matchAll(REF_G)].map((m) => m[1]) : [])
+  const reaches = (key) => own.has(key) || refs(target(key, `font set ${name}`).value).some(reaches)
+  const sourceKey = (tok) => { const m = typeof tok.value === 'string' && tok.value.match(REF); return m ? sourceKey(target(m[1], tok.path.join('.'))) : tok.path.join('.') }
+  const decl = [], rules = new Map()
+  for (const [key, tok] of tokens) {
+    const id = cssName(tok.path)
+    if (finalType(tok) !== 'typography') {
+      if (own.has(key)) decl.push(`${id}: ${toCss(own.get(key))};`)
+      else if (refs(tok.value).some(reaches)) decl.push(`${id}: ${toCss(tok)};`)
+      continue
+    }
+    const src = sourceKey(tok), over = own.get(src), alias = typeof tok.value === 'string' && tok.value.match(REF)
+    for (const [k, part] of Object.entries(TYPO_PARTS)) {
+      const value = over?.value[k] ?? tokens.get(src).value[k]
+      if (value === undefined || !(over?.value[k] !== undefined || refs(value).some(reaches))) continue
+      decl.push(`${id}-${part}: ${alias ? `var(${cssName(alias[1])}-${part})` : cssRef(String(value))};`)
+    }
+    // what a variable cannot carry: the optical size of the largest titles and the capitals of the small labels
+    for (const [ext, css] of [['kafka.opticalSize', (n) => `font-variation-settings: 'opsz' ${n}`], ['kafka.textTransform', (t) => `text-transform: ${t}`]]) {
+      if (over?.ext[ext] === undefined) continue
+      const rule = css(over.ext[ext])
+      rules.set(rule, [...(rules.get(rule) ?? []), ...typeClasses(key), ...(ROLE_SELECTORS[key] ?? [])])
+    }
+  }
+  for (const [key, t] of own) if (key.startsWith('reading.')) decl.push(`${cssName(t.path)}: ${toCss(t)};`)
+  // Tailwind's families are resolved on :root too, so a section needs its own
+  for (const f of ['display', 'reading', 'ui', 'mono']) decl.push(`--font-${f}: var(${cssName(`fontFamily.${f}`)});`)
+  const scope = `[data-kafka-font-set='${name}']`
+  const fonts = `src/styles/font-sets/${name}-fonts.css`
+  let out = header(`Kafka font set "${name}" — scope [data-kafka-font-set="${name}"]`)
+  if (existsSync(resolve(root, fonts))) out += `\n${readFileSync(resolve(root, fonts), 'utf8')}`
+  out += `\n:root${scope}, ${scope} {\n${decl.map((d) => `  ${d}`).join('\n')}\n}\n/* text that inherits its family starts from the set's own */\n:where(${scope}) { font-family: var(${cssName('fontFamily.ui')}); }\n`
+  for (const [rule, sels] of rules) out += `${sels.flatMap((x) => (x.startsWith('.kafka-print') ? [`${scope} ${x}`, `${scope}${x}`] : [`${scope} ${x}`])).join(',\n')} { ${rule}; }\n`
+  write(`src/styles/font-sets/${name}.css`, out)
+}
+
 // ── typography.css: one class per typography token (e.g. .kafka-type-reading-body, .kafka-type-button-type) ──
 let typo = header('Kafka typography classes — one per typography token')
 for (const tok of tokens.values()) {
   if (finalType(tok) !== 'typography') continue
   const name = cssName(tok.path)
   const parts = Object.entries(TYPO_PARTS).filter(([k]) => typoSource(tok).value[k] !== undefined)
-  typo += `.kafka-type-${tok.path.map(kebab).join('-')} {\n${parts.map(([, part]) => `  ${part}: var(${name}-${part});`).join('\n')}\n}\n`
+  typo += `${typeClasses(tok.path.join('.')).join(', ')} {\n${parts.map(([, part]) => `  ${part}: var(${name}-${part});`).join('\n')}\n}\n`
 }
 write('src/styles/typography.css', typo)
 
@@ -190,7 +258,7 @@ const COLOR_UTILS = {
   'color.fg.default': 'ink', 'color.fg.soft': 'ink-soft', 'color.fg.muted': 'ink-muted', 'color.fg.brand': 'ink-brand', 'color.fg.link': 'link', 'color.fg.inverse': 'ink-inverse', 'color.fg.on-brand': 'on-brand',
   'color.border.default': 'line', 'color.border.strong': 'line-strong', 'color.border.focus': 'line-focus', 'color.border.brand': 'line-brand',
 }
-const fam = ['reading', 'ui', 'mono'].map((f) => `  --font-${f}: ${v(`fontFamily.${f}`)};`)
+const fam = ['reading', 'display', 'ui', 'mono'].map((f) => `  --font-${f}: ${v(`fontFamily.${f}`)};`)
 const sizes = [...tokens.keys()].filter((k) => /^fontSize\.\d+$/.test(k)).map((k) => `  --text-${k.split('.')[1]}: ${v(k)};`)
 const weights = ['regular', 'medium', 'semibold', 'bold'].map((w) => `  --font-weight-${w}: ${v(`fontWeight.${w}`)};`)
 const leadings = ['heading', 'ui', 'reading'].map((l) => `  --leading-${l}: ${v(`lineHeight.${l}`)};`)

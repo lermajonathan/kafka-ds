@@ -6,22 +6,23 @@
 
 Sistema de diseño para la literatura en pantalla: legibilidad, contraste y tipografía editorial pensados para medios digitales, con un módulo para medios impresos. Su primer uso es el sitio de [Altazor Taller de Escritura Creativa](https://altazorescrituracreativa.com), que es un tema de Kafka.
 
-Kafka parte de la arquitectura de [Pance](https://github.com/lermajonathan/pance-ds) (tokens en tres capas, geometría, lista de componentes y controles de calidad) con una identidad propia: papel cálido, tinta y oro, y tipografía de lectura Literata.
+Kafka parte de la arquitectura de [Pance](https://github.com/lermajonathan/pance-ds) (tokens en tres capas, geometría, lista de componentes y controles de calidad) con una identidad propia: papel cálido, tinta y oro, y tipografía de lectura Literata. Desde 1.1.0 hay un segundo set tipográfico, también libre: Fraunces, Inter y Geist Mono.
 
 > **Documentación: [kafka-ds.jonathanlerma.com](https://kafka-ds.jonathanlerma.com/).**
 
-> **Estado: 1.0.0.** Kafka cumple el criterio de «completo» de [DDR-KF-004](docs/decisions/DDR-KF-004-alcance-v1.md) y se publica en npm bajo `@kafka-ds`: `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`. El avance está en el [roadmap](docs/roadmap.md).
+> **Estado: 1.1.0.** Kafka cumple el criterio de «completo» de [DDR-KF-004](docs/decisions/DDR-KF-004-alcance-v1.md) y se publica en npm bajo `@kafka-ds`: `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`. El avance está en el [roadmap](docs/roadmap.md).
 
 ## Qué hay hoy
 
 | | Qué | Dónde |
 |---|---|---|
-| 🎨 | **Tokens**: 1129 en tres niveles (primitivos → semánticos → componentes), formato W3C DTCG, claro y oscuro | [`tokens/`](tokens) · [referencia](docs/tokens.md) |
+| 🎨 | **Tokens**: 1132 en tres niveles (primitivos → semánticos → componentes), formato W3C DTCG, claro y oscuro | [`tokens/`](tokens) · [referencia](docs/tokens.md) |
+| 🔤 | **Sets tipográficos**: Literata de fábrica y Fraunces + Inter + Geist Mono opcional, que se cambian con un atributo | [`tokens/font-sets/`](tokens/font-sets) · [DDR-KF-020](docs/decisions/DDR-KF-020-sets-tipograficos.md) |
 | 🖨️ | **Tokens de impresión**: página, sangrado, márgenes, tipografía en puntos y rejilla de líneas base | [`tokens/`](tokens) (`physical.*`, `print.*`) |
 | 🧩 | **Librería React**: `@kafka-ds/react`, con 70 componentes terminados según el criterio de «completo» (lectura, UI esencial, navegación y capas, retroalimentación y superficies, y la paridad con Pance)); el resto llega por hitos | [`src/components/`](src/components) · [documentación](docs/components/README.md) |
-| 📦 | **Paquetes en npm** (1.0.0): `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`, probados instalándolos en un proyecto nuevo | [`packages/`](packages) |
+| 📦 | **Paquetes en npm** (1.1.0): `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`, probados instalándolos en un proyecto nuevo | [`packages/`](packages) |
 | 🧪 | **Pruebas**: contraste (336 pares en claro y 335 en oscuro), estructura de tokens, lint, teclado y ARIA, axe-core, ejemplos de la documentación, paquetes y diferencia visual | [`tests/`](tests) |
-| 📐 | **Figma**: variables (Primitives, Semantic, Components), estilos y 6 conjuntos de componentes | [archivo en Figma](https://www.figma.com/design/S3WoutgiyT1a5kwahRaKJ2) |
+| 📐 | **Figma**: variables (Primitives, Semantic, Components, Typography), estilos y 6 conjuntos de componentes | [archivo en Figma](https://www.figma.com/design/S3WoutgiyT1a5kwahRaKJ2) |
 | 📝 | **Decisiones de diseño** (DDR-KF) | [`docs/decisions/`](docs/decisions) |
 | 🌐 | **Sitio de documentación**: componentes con ejemplos vivos, decisiones y tokens (`pnpm run dev:site`) | [`site/`](site) · [DDR-KF-019](docs/decisions/DDR-KF-019-sitio-de-documentacion.md) |
 

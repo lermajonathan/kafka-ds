@@ -12,6 +12,7 @@ export const familyOf = new Map(data.families.flatMap((f) => f.ids.map((id) => [
 /** Everything a reader can look for: components (with their family) and the fixed pages. */
 const searchOptions = [
   ...data.pages.map((p) => ({ value: p.path, label: p.title })),
+  { value: 'typography', label: 'Tipografía' },
   ...data.families.flatMap((f) => f.ids.map((id) => ({ value: 'components/' + id, label: `${byId.get(id)!.name} · ${familyName(f.name)}` }))),
 ]
 const componentOptions = data.families.flatMap((f) => f.ids.map((id) => ({ value: 'components/' + id, label: `${byId.get(id)!.name} · ${familyName(f.name)}` })))

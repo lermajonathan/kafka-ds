@@ -1,6 +1,6 @@
 {
   "name": "@kafka-ds/tokens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "author": "Jonathan Lerma",
   "homepage": "https://github.com/lermajonathan/kafka-ds",
@@ -19,6 +19,7 @@
     "./typography.css": "./dist/typography.css",
     "./fonts.css": "./dist/fonts.css",
     "./print.css": "./dist/print.css",
+    "./font-sets/*.css": "./dist/font-sets/*.css",
     "./tokens.json": "./dist/tokens.json",
     "./json/*": "./dist/json/*",
     "./package.json": "./package.json"

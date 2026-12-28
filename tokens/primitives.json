@@ -222,6 +222,15 @@
       ],
       "$description": "Literata (variable, OFL). One family for body and titles; see DDR-KF-001. Use font-optical-sizing: auto so titles get the large optical size."
     },
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Literata",
+        "Georgia",
+        "serif"
+      ],
+      "$description": "Títulos, citas y capitular. De fábrica es la misma Literata; un set tipográfico (DDR-KF-020) puede darles otra fuente."
+    },
     "ui": {
       "$type": "fontFamily",
       "$value": [
@@ -610,8 +619,8 @@
       "$description": "Sangrado estándar de imprenta."
     },
     "baseline": {
-      "$value": "3.5pt",
-      "$description": "Unidad de la rejilla de líneas base. Todo interlineado es múltiplo de 3,5 pt."
+      "$value": "4.25pt",
+      "$description": "Unidad de la rejilla de líneas base. Todo interlineado es múltiplo de 4,25 pt."
     },
     "margin": {
       "15": {
@@ -625,6 +634,9 @@
       },
       "22": {
         "$value": "22mm"
+      },
+      "24": {
+        "$value": "24mm"
       }
     },
     "type": {
@@ -633,6 +645,10 @@
       },
       "footnote": {
         "$value": "8.5pt"
+      },
+      "body-sans": {
+        "$value": "10pt",
+        "$description": "Cuerpo de texto en una fuente sin serifa: a 10 pt, Inter se ve del mismo tamaño que Literata a 10,5 pt."
       },
       "body": {
         "$value": "10.5pt"
@@ -652,25 +668,25 @@
     },
     "leading": {
       "caption": {
-        "$value": "10.5pt"
+        "$value": "12.75pt"
       },
       "footnote": {
-        "$value": "10.5pt"
+        "$value": "12.75pt"
       },
       "body": {
-        "$value": "14pt"
+        "$value": "17pt"
       },
       "lead": {
-        "$value": "17.5pt"
+        "$value": "21.25pt"
       },
       "heading": {
-        "$value": "14pt"
+        "$value": "17pt"
       },
       "heading-lg": {
-        "$value": "21pt"
+        "$value": "25.5pt"
       },
       "title": {
-        "$value": "28pt"
+        "$value": "34pt"
       }
     },
     "widows": {
