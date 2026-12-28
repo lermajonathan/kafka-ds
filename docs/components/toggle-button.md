@@ -26,6 +26,16 @@ import { ToggleButton } from '@kafka-ds/react'
 A button that stays pressed. The label never changes, because the state is announced by `aria-pressed`: "Seguir taller, pulsado". Do not write "Seguir" / "Dejar de seguir" as the label.
 
 ```tsx
+function Demo() {
+  const [on, setOn] = useState(false)
+  return (
+    <div className="flex flex-col gap-3">
+      <ToggleButton label="Seguir taller" Icon={IconBell} PressedIcon={IconCheck} pressed={on} onPressedChange={setOn} />
+      <p className="kafka-type-ui-caption">{on ? 'Siguiendo' : 'Sin seguir'}</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -61,10 +71,7 @@ Takes any Button prop.
 
 ## Tokens
 
-Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = `--kafka-` + the path in kebab-case.
-
-| Token | Value |
-|---|---|
+It has no tokens of its own: there is nothing to see.
 
 ## Related
 

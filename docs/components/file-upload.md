@@ -23,6 +23,17 @@ import { FileUpload } from '@kafka-ds/react'
 Files outside the accepted types or size are refused with a message that says why.
 
 ```tsx
+function Demo() {
+  const [files, setFiles] = useState<File[]>([])
+  return (
+    <div className="max-w-md">
+      <Field label="Tu relato">
+        <FileUpload files={files} onFilesChange={setFiles} accept=".pdf,.docx" maxSize={5 * 1024 * 1024} hint="PDF o Word, hasta 5 MB." />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 

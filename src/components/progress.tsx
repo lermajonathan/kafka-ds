@@ -37,7 +37,7 @@ export function Progress({ value, label, valueText, showValue = false, tone = 'b
         aria-valuetext={valueText}
         className="h-(--kafka-progress-height) flex-1 overflow-hidden rounded-(--kafka-progress-radius) bg-(--kafka-progress-track)"
       >
-        <div className={cx('kafka-progress-bar h-full rounded-(--kafka-progress-radius) transition-[width] duration-(--kafka-progress-transition)', FILL[tone])} style={{ width: `${pct}%` }} />
+        <div className={cx('kafka-progress-bar kafka-drawn h-full rounded-(--kafka-progress-radius) transition-[width] duration-(--kafka-progress-transition)', FILL[tone])} style={{ width: `${pct}%` }} />
       </div>
       {showValue && <span aria-hidden="true" className="kafka-type-progress-value-type w-12 shrink-0 text-right text-(--kafka-progress-value-fg)">{pct}%</span>}
     </div>

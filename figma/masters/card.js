@@ -12,7 +12,7 @@ for (const [name, hl, title, text] of [
   const kids = [
     { text: title, style: 'Reading/Heading SM', fill: vip ? B + 'vip/fg' : FG, fillWidth: true },
     { text: text, style: 'Reading/Body', fill: vip ? B + 'vip/fg' : FG, fillWidth: true }]
-  if (vip) kids.push({ frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fillWidth: true, fill: B + 'primary/bg', children: [{ text: 'Hacerme miembro', style: 'UI/Button', fill: B + 'primary/fg' }] })
+  if (vip) kids.push({ frame: true, name: 'Action', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fillWidth: true, fill: B + 'primary/bg', stroke: B + 'primary/edge', sw: 2, children: [{ text: 'Hacerme miembro', style: 'UI/Button', fill: B + 'primary/fg' }] })
   const c = await H.comp({ name, dir: 'VERTICAL', gap: C + 'gap', p: C + 'padding', radius: C + 'radius', width: 360, fill: vip ? B + 'vip/bg' : C + 'bg', stroke: feat ? C + 'featured/border' : C + 'border', sw: 1, swvar: feat ? C + 'featured/border-width' : C + 'border-width', children: kids }, host)
   if (eff) await c.setEffectStyleIdAsync(eff.id)
   comps.push(c)

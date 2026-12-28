@@ -26,6 +26,16 @@ import { CheckboxGroup } from '@kafka-ds/react'
 A `fieldset` named by its legend. "Seleccionar todos" shows the mixed state when only some are chosen, and it skips disabled options. The page owns the list of chosen values.
 
 ```tsx
+function Demo() {
+  const [v, setV] = useState<string[]>(['poesia'])
+  return (
+    <div className="flex flex-col gap-3">
+      <CheckboxGroup label="Talleres de interés" selectAll options={TALLERES} value={v} onChange={setV} />
+      <p className="kafka-type-ui-caption">{v.length} seleccionados</p>
+    </div>
+  )
+}
+
 <Demo />
 ```
 
@@ -34,6 +44,21 @@ A `fieldset` named by its legend. "Seleccionar todos" shows the mixed state when
 The hint and the message are read with the group. The message disappears as soon as one option is chosen.
 
 ```tsx
+function WithError() {
+  const [v, setV] = useState<string[]>([])
+  return (
+    <CheckboxGroup
+      label="Días disponibles"
+      required
+      hint="Marca todos los que te sirvan."
+      error={v.length === 0 ? 'Elige al menos un día.' : undefined}
+      options={[{ value: 'lun', label: 'Lunes' }, { value: 'mie', label: 'Miércoles' }, { value: 'vie', label: 'Viernes' }]}
+      value={v}
+      onChange={setV}
+    />
+  )
+}
+
 <WithError />
 ```
 

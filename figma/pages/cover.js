@@ -43,7 +43,7 @@ const foot = AL('VERTICAL', { name: 'Colophon', gap: 28 }); root.appendChild(foo
 const rule = AL('HORIZONTAL', { name: 'Rule', fill: 'color/border/default' }); foot.appendChild(rule); rule.layoutSizingHorizontal = 'FILL'; rule.layoutSizingVertical = 'FIXED'; rule.resize(rule.width, 1)
 const row = AL('HORIZONTAL', { name: 'Data', justify: 'SPACE_BETWEEN', align: 'MAX' }); foot.appendChild(row); row.layoutSizingHorizontal = 'FILL'
 const stats = AL('HORIZONTAL', { name: 'Stats', gap: 56 }); row.appendChild(stats)
-for (const [k, v] of [['VERSIÓN', DATA.version], ['COMPONENTES', String(DATA.components)], ['TOKENS', String(DATA.tokens).replace(/\B(?=(\d{3})+(?!\d))/g, '.')], ['MODOS', 'Claro · Oscuro'], ['DOCUMENTACIÓN', 'English']]) {
+for (const [k, v] of [['VERSIÓN', DATA.version], ['COMPONENTES', String(DATA.components)], ['TOKENS', String(DATA.tokens).replace(/\B(?=(\d{3})+(?!\d))/g, '.')], ['MODOS', 'Claro · Oscuro · Alto contraste'], ['DOCUMENTACIÓN', 'English']]) {
   const c = AL('VERTICAL', { gap: 6 }); stats.appendChild(c); c.appendChild(await T(k, 'UI/Overline', 'color/fg/muted')); c.appendChild(await T(v, 'Reading/Heading SM', 'color/fg/default'))
 }
 const sw = AL('HORIZONTAL', { name: 'Papel · Tinta · Oro', gap: 20, align: 'MAX' }); row.appendChild(sw)

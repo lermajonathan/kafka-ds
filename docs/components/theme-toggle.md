@@ -11,6 +11,7 @@ import { ThemeToggle } from '@kafka-ds/react'
 
 - In the header or footer of any site that offers dark mode, so readers can choose at night.
 - `ThemeProvider` once near the root; `themeInitScript()` inline in `<head>` to avoid a flash of the wrong theme.
+- The provider also keeps the contrast: `useTheme()` gives `contrast` and `setContrast`, for a `ReadingSettings` with `showContrast`.
 - `storageKey={null}` when you do not want the choice remembered.
 
 ## When not to
@@ -26,6 +27,11 @@ import { ThemeToggle } from '@kafka-ds/react'
 The provider sets `data-theme` on `<html>` and remembers the choice in `localStorage` (it still works if storage is blocked). With "Sistema" it follows the device and reacts when the device changes. Put `ThemeProvider` once, near the root, and inline `themeInitScript()` in `<head>` so the first paint already has the right theme.
 
 ```tsx
+function Readout() {
+  const { mode, resolved } = useTheme()
+  return <p className="kafka-type-ui-caption">Elegido: {mode} · aplicado: {resolved}</p>
+}
+
 <ThemeProvider defaultMode={initial()} storageKey="kafka-docs-theme">
   <div className="flex flex-col gap-3">
     <ThemeToggle />
@@ -55,10 +61,7 @@ The provider sets `data-theme` on `<html>` and remembers the choice in `localSto
 
 ## Tokens
 
-Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = `--kafka-` + the path in kebab-case.
-
-| Token | Value |
-|---|---|
+It has no tokens of its own: there is nothing to see.
 
 ## Related
 

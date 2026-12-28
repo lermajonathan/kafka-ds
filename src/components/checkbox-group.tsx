@@ -47,7 +47,7 @@ export function CheckboxGroup({ label, options, value, onChange, selectAll = fal
     <fieldset className={cx('m-0 flex min-w-0 flex-col gap-(--kafka-checkbox-group-gap) border-0 p-0', className)} aria-describedby={describedBy}>
       <legend className="kafka-type-field-label-type mb-(--kafka-checkbox-group-gap) text-(--kafka-field-label)">
         {label}
-        {required && <span className="font-normal text-(--kafka-field-required)"> ({labels.required})</span>}
+        {required && <span className="font-regular text-(--kafka-field-required)"> ({labels.required})</span>}
       </legend>
       {selectAll && (
         <div className="border-b-(length:--kafka-checkbox-group-select-all-border-width) border-(--kafka-checkbox-group-select-all-border) pb-(--kafka-checkbox-group-select-all-padding-bottom)">

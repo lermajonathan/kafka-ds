@@ -16,7 +16,7 @@ export function Divider({ orientation = 'horizontal', label, decorative = false,
     return (
       <div
         {...(decorative ? { role: 'none' } : { role: 'separator', 'aria-orientation': 'vertical' as const })}
-        className={cx('w-(--kafka-divider-width) self-stretch bg-(--kafka-divider-color)', className)}
+        className={cx('kafka-drawn w-(--kafka-divider-width) self-stretch bg-(--kafka-divider-color)', className)}
         {...rest}
       />
     )
@@ -24,16 +24,16 @@ export function Divider({ orientation = 'horizontal', label, decorative = false,
   if (label) {
     return (
       <div className={cx('flex items-center gap-(--kafka-divider-gap)', className)} {...rest}>
-        <hr aria-hidden="true" className="m-0 h-(--kafka-divider-width) flex-1 border-0 bg-(--kafka-divider-color)" />
+        <hr aria-hidden="true" className="kafka-drawn m-0 h-(--kafka-divider-width) flex-1 border-0 bg-(--kafka-divider-color)" />
         <span className="kafka-type-divider-label-type text-(--kafka-divider-label-fg)">{label}</span>
-        <hr aria-hidden="true" className="m-0 h-(--kafka-divider-width) flex-1 border-0 bg-(--kafka-divider-color)" />
+        <hr aria-hidden="true" className="kafka-drawn m-0 h-(--kafka-divider-width) flex-1 border-0 bg-(--kafka-divider-color)" />
       </div>
     )
   }
   return (
     <hr
       {...(decorative ? { role: 'none' } : {})}
-      className={cx('m-0 h-(--kafka-divider-width) w-full border-0 bg-(--kafka-divider-color)', className)}
+      className={cx('kafka-drawn m-0 h-(--kafka-divider-width) w-full border-0 bg-(--kafka-divider-color)', className)}
       {...rest}
     />
   )

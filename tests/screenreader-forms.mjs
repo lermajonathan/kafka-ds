@@ -182,6 +182,21 @@ await withBrowser(async (browser) => {
     const live = await liveText(page)
     check(live.some((l) => l.text && /inicio|desde|primer|seleccion|elige/i.test(l.text)), `range calendar: choosing the first day is announced so the person knows to pick the last one (live regions: ${JSON.stringify(live.map((l) => l.text))})`)
   }
+  {
+    const page = await example(browser, 'search-field')
+    let tree = await axTree(page)
+    check(named(tree, 'searchbox', 'Buscar en el archivo')?.description === '3 textos encontrados', 'search field: what was found is the description of the field')
+    check(ofRole(tree, 'button').filter((b) => b.name === 'Borrar la búsqueda').length === 1, 'search field: the button to clear has a name, and an empty field has none')
+    await page.getByRole('searchbox', { name: 'Buscar en el archivo' }).fill('río')
+    await page.waitForTimeout(200)
+    check((await liveText(page)).some((l) => l.role === 'status' && l.text === '1 texto encontrado'), 'search field: a new result is announced')
+  }
+  {
+    const tree = await axTree(await example(browser, 'fieldset'))
+    check(named(tree, 'group', 'Dirección de envío')?.description === 'Para enviarte el libro impreso.', 'fieldset: the legend names the group and the hint describes it')
+    check(/Escribe un correo o un teléfono/.test(named(tree, 'group', 'Cómo te avisamos')?.description ?? ''), 'fieldset: the error of the group is read with it')
+    check(['Calle y número', 'Ciudad', 'Código postal'].every((n) => named(tree, 'textbox', n)), 'fieldset: each field keeps its own name')
+  }
 })
 
 finish()

@@ -63,6 +63,11 @@
       },
       "bg-active": {
         "$value": "{color.bg.brand-active}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.border.on-brand}",
+        "$description": "Filo interior; solo se ve en alto contraste."
       }
     },
     "soft": {
@@ -79,6 +84,11 @@
       },
       "bg-active": {
         "$value": "{color.bg.sunken-active}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.border.on-sunken}",
+        "$description": "Filo interior; solo se ve en alto contraste."
       }
     },
     "outline": {
@@ -2777,7 +2787,7 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.border.default}"
+      "$value": "{color.bg.track}"
     },
     "fill": {
       "brand": {
@@ -2848,7 +2858,7 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.border.default}"
+      "$value": "{color.bg.track}"
     }
   },
   "toast": {
@@ -3539,6 +3549,158 @@
     "footer-border-width": {
       "$type": "dimension",
       "$value": "{borderWidth.hairline}"
+    }
+  },
+  "table": {
+    "$description": "Datos cortos dentro de un texto o una página: programas, fechas, ediciones. El filo de oro marca dónde empieza.",
+    "caption": {
+      "$type": "color",
+      "$value": "{color.fg.default}"
+    },
+    "caption-type": {
+      "$type": "typography",
+      "$value": "{typography.reading.heading-sm}"
+    },
+    "caption-gap": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "header-fg": {
+      "$type": "color",
+      "$value": "{color.fg.soft}"
+    },
+    "header-type": {
+      "$type": "typography",
+      "$value": "{typography.ui.label}"
+    },
+    "top-border": {
+      "$type": "color",
+      "$value": "{color.border.brand}"
+    },
+    "top-border-width": {
+      "$type": "dimension",
+      "$value": "{borderWidth.medium}"
+    },
+    "strong-border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "row-border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{borderWidth.hairline}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.fg.default}"
+    },
+    "cell-type": {
+      "$type": "typography",
+      "$value": "{typography.ui.input}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    }
+  },
+  "search-field": {
+    "$description": "Campo de búsqueda: lupa, texto y botón para borrar. El resto lo toma de input y field.",
+    "icon": {
+      "$type": "color",
+      "$value": "{color.fg.muted}"
+    },
+    "clear-fg": {
+      "$type": "color",
+      "$value": "{color.fg.default}"
+    },
+    "clear-hover-bg": {
+      "$type": "color",
+      "$value": "{color.bg.hover}"
+    },
+    "clear-size": {
+      "$type": "dimension",
+      "$value": "{size.touch}"
+    },
+    "clear-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "status": {
+      "$type": "color",
+      "$value": "{color.fg.muted}"
+    },
+    "status-type": {
+      "$type": "typography",
+      "$value": "{typography.ui.caption}"
+    }
+  },
+  "fieldset": {
+    "$description": "Grupo de campos que responden a una sola pregunta: título, ayuda y error del grupo.",
+    "legend": {
+      "$type": "color",
+      "$value": "{color.fg.default}"
+    },
+    "legend-type": {
+      "$type": "typography",
+      "$value": "{typography.reading.heading-sm}"
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{color.fg.muted}"
+    },
+    "hint-type": {
+      "$type": "typography",
+      "$value": "{typography.ui.caption}"
+    },
+    "header-gap": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.20}"
+    }
+  },
+  "skip-link": {
+    "$description": "Enlace que salta al contenido. Solo se ve cuando recibe el foco del teclado.",
+    "bg": {
+      "$type": "color",
+      "$value": "{color.bg.inverse}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.fg.inverse}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{typography.ui.button}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.20}"
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{size.touch}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "z": {
+      "$type": "number",
+      "$value": "{layer.tooltip}"
     }
   }
 }

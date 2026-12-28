@@ -82,7 +82,7 @@ export function Menu({ trigger, items, label, placement = 'bottom-start', classN
         className={cx('kafka-overlay m-0 min-w-(--kafka-menu-min-width) rounded-(--kafka-menu-radius) border-(length:--kafka-menu-border-width) border-(--kafka-menu-border) bg-(--kafka-menu-bg) p-(--kafka-menu-padding) shadow-(--kafka-menu-shadow)', className)}
       >
         {items.map((item, i) => {
-          if ('separator' in item) return <div key={`sep-${i}`} role="separator" className="my-(--kafka-menu-padding) h-px bg-(--kafka-menu-separator)" />
+          if ('separator' in item) return <div key={`sep-${i}`} role="separator" className="kafka-drawn my-(--kafka-menu-padding) h-px bg-(--kafka-menu-separator)" />
           const content = (
             <>
               {item.Icon && <item.Icon aria-hidden="true" className="size-(--kafka-menu-icon-size) shrink-0" />}

@@ -112,7 +112,7 @@ export function Combobox({ options, value, defaultValue = null, onValueChange, p
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => choose(o)}
             onMouseMove={() => setActive(i)}
-            className={cx('kafka-type-combobox-option-type flex min-h-(--kafka-combobox-option-min-height) cursor-pointer items-center rounded-(--kafka-combobox-option-radius) px-(--kafka-combobox-option-padding-x) text-(--kafka-combobox-option-fg) aria-disabled:cursor-not-allowed aria-disabled:opacity-(--kafka-button-disabled-opacity)', i === active && 'bg-(--kafka-combobox-option-active-bg)', o.value === selected && 'font-bold')}
+            className={cx('kafka-type-combobox-option-type flex min-h-(--kafka-combobox-option-min-height) cursor-pointer items-center rounded-(--kafka-combobox-option-radius) px-(--kafka-combobox-option-padding-x) text-(--kafka-combobox-option-fg) aria-disabled:cursor-not-allowed aria-disabled:opacity-(--kafka-button-disabled-opacity)', i === active && 'kafka-chosen bg-(--kafka-combobox-option-active-bg)', o.value === selected && 'font-bold')}
           >
             {o.label}
           </li>

@@ -8,11 +8,10 @@ import { cx } from './shared'
  * Outline buttons already carry a border, so only the first one's right border is the line.
  */
 export const JOINED = cx(
-  'inline-flex items-stretch',
+  'kafka-joined inline-flex items-stretch',
   '[&>button:not(:first-of-type)]:rounded-l-none [&>button:not(:last-of-type)]:rounded-r-none',
   '[&>button:not([data-variant=outline]):not(:first-of-type)]:border-l-(length:--kafka-button-group-divider-width) [&>button:not([data-variant=outline]):not(:first-of-type)]:border-l-(color:--kafka-button-group-divider)',
   '[&>button[data-variant=outline]:not(:first-of-type)]:border-l-0',
-  '[&>button:focus-visible]:relative [&>button:focus-visible]:z-10 [&>button:focus-visible]:outline-offset-[calc(var(--kafka-focus-width)*-1)]!',
 )
 
 export interface ButtonGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'aria-label'> {

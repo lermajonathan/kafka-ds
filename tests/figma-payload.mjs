@@ -13,10 +13,11 @@ for (const c of p.collections) for (const v of c.variables) names.set(`${c.key}/
 
 const cols = Object.fromEntries(p.collections.map((c) => [c.name, c]))
 if (!cols.Primitives || !cols.Semantic || !cols.Components) fail('collections must include Primitives, Semantic, Components')
-if (cols.Semantic && cols.Semantic.modes.join() !== 'Light,Dark') fail('Semantic modes must be Light, Dark')
+if (cols.Semantic && cols.Semantic.modes.join() !== 'Light,Dark,High contrast,High contrast dark') fail('Semantic modes must be Light, Dark, High contrast, High contrast dark')
 if (cols.Primitives && cols.Primitives.modes.join() !== 'Value') fail('Primitives has one mode: Value')
 
 for (const [key, { c, v }] of names) {
+  if (/^color\/border\//.test(v.name) && v.scopes.join() !== 'STROKE_COLOR') fail(`${key}: a border colour is a stroke`)
   if (!v.scopes || v.scopes.includes('ALL_SCOPES')) fail(`${key}: scopes must be explicit`)
   if (c.name === 'Primitives' && v.scopes.length) fail(`${key}: primitives are hidden (scopes [])`)
   if (!/^var\(--kafka-[a-z0-9-]+\)$/.test(v.syntax)) fail(`${key}: bad WEB code syntax ${v.syntax}`)
@@ -35,9 +36,13 @@ for (const [key, { c, v }] of names) {
 
 // Dark values of the source must survive
 const sem = fs.readFileSync(new URL('../tokens/semantic.json', import.meta.url), 'utf8')
-const darkCount = (sem.match(/"kafka\.modes"/g) || []).length
+const darkCount = (sem.match(/"dark": "/g) || []).length
 const darkInPayload = cols.Semantic ? cols.Semantic.variables.filter((v) => JSON.stringify(v.values.Light) !== JSON.stringify(v.values.Dark)).length : 0
 if (darkInPayload < darkCount - 6) fail(`dark values lost: source ${darkCount}, payload differs in ${darkInPayload}`)
+
+const highIn = (n, mode) => cols.Semantic.variables.find((v) => v.name === n)?.values[mode]?.alias
+if (highIn('color/fg/muted', 'High contrast') !== 'Primitives/color/ink/800' || highIn('color/fg/muted', 'High contrast dark') !== 'Primitives/color/ink/100') fail('high contrast values lost: color/fg/muted')
+if (highIn('color/status/danger/bg', 'High contrast dark') !== highIn('color/status/danger/bg', 'Dark')) fail('a token with no high-contrast value must keep its dark one in High contrast dark')
 
 // Figma reads a variable bound to a layer's opacity as a percentage (0.45 would render at 0.45 %)
 const op45 = cols.Primitives && cols.Primitives.variables.find((v) => v.name === 'opacity/45')

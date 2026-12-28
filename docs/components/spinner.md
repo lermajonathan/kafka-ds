@@ -68,7 +68,7 @@ Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). 
 | `spinner.size.lg` | `{space.32}` |
 | `spinner.stroke-width` | `{borderWidth.medium}` |
 | `spinner.arc` | `{color.fg.brand}` |
-| `spinner.track` | `{color.border.default}` |
+| `spinner.track` | `{color.bg.track}` |
 
 ## Related
 

@@ -57,7 +57,7 @@ export function ReadingProgress({ value, targetRef, position = 'fixed', label, c
       )}
     >
       <div
-        className="kafka-progress-fill h-full origin-left bg-(--kafka-reading-progress-fill) transition-[width] duration-(--kafka-reading-progress-duration)"
+        className="kafka-progress-fill kafka-drawn h-full origin-left bg-(--kafka-reading-progress-fill) transition-[width] duration-(--kafka-reading-progress-duration)"
         style={{ width: `${now}%` }}
       />
     </div>

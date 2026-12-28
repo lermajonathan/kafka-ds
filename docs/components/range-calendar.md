@@ -25,6 +25,11 @@ import { RangeCalendar } from '@kafka-ds/react'
 Choose the first day, then the last. A third choice starts a new range, and choosing an earlier second day swaps the two. The line under the grid says what to do next and is announced; the first and last days are named in words for screen readers. Same keys as Calendar.
 
 ```tsx
+function Demo({ min, max }: { min?: string; max?: string }) {
+  const [range, setRange] = useState<DateRange>({ start: null, end: null })
+  return <RangeCalendar value={range} onValueChange={setRange} defaultMonth="2026-11-01" min={min} max={max} />
+}
+
 <Demo />
 ```
 
@@ -59,10 +64,7 @@ Choose the first day, then the last. A third choice starts a new range, and choo
 
 ## Tokens
 
-Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = `--kafka-` + the path in kebab-case.
-
-| Token | Value |
-|---|---|
+It has no tokens of its own: there is nothing to see.
 
 ## Related
 

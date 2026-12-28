@@ -3,7 +3,7 @@ import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { IconDanger, type IconType } from '../icons'
 import { Badge } from './badge'
 import { useLabels } from './labels'
-import { cx, peerFocus } from './shared'
+import { cx } from './shared'
 
 export interface RadioCardProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
   /** The option's name. It is the radio's accessible name. */
@@ -22,11 +22,11 @@ export function RadioCard({ label, description, Icon, badge, className, ...rest 
   return (
     <label
       className={cx(
-        'relative flex min-h-(--kafka-radio-card-min-height) cursor-pointer items-start gap-(--kafka-radio-card-gap) rounded-(--kafka-radio-card-radius) border-(length:--kafka-radio-card-border-width) border-(--kafka-radio-card-border) bg-(--kafka-radio-card-bg) p-(--kafka-radio-card-padding) hover:bg-(--kafka-radio-card-hover-bg) has-checked:border-(--kafka-radio-card-checked-border) has-disabled:cursor-not-allowed has-disabled:opacity-(--kafka-radio-card-disabled-opacity)',
+        'group/card has-focus-visible:outline-(length:--kafka-focus-width) has-focus-visible:outline-offset-(--kafka-focus-offset) has-focus-visible:outline-(--kafka-color-border-focus) relative flex min-h-(--kafka-radio-card-min-height) cursor-pointer items-start gap-(--kafka-radio-card-gap) rounded-(--kafka-radio-card-radius) border-(length:--kafka-radio-card-border-width) border-(--kafka-radio-card-border) bg-(--kafka-radio-card-bg) p-(--kafka-radio-card-padding) hover:bg-(--kafka-radio-card-hover-bg) has-checked:border-(--kafka-radio-card-checked-border) has-disabled:cursor-not-allowed has-disabled:opacity-(--kafka-radio-card-disabled-opacity)',
         className,
       )}
     >
-      <input type="radio" aria-labelledby={`${uid}-l`} aria-describedby={description ? `${uid}-d` : undefined} className="peer absolute inset-0 m-0 size-full cursor-[inherit] appearance-none opacity-0" {...rest} />
+      <input type="radio" aria-labelledby={`${uid}-l`} aria-describedby={description ? `${uid}-d` : undefined} className="absolute inset-0 m-0 size-full cursor-[inherit] appearance-none opacity-0" {...rest} />
       {Icon && (
         <span aria-hidden="true" className="grid size-(--kafka-radio-card-icon-size) shrink-0 place-items-center rounded-(--kafka-radio-card-icon-radius) bg-(--kafka-radio-card-icon-bg) text-(--kafka-radio-card-icon-fg)">
           <Icon aria-hidden="true" className="size-(--kafka-size-icon-md)" />
@@ -39,8 +39,8 @@ export function RadioCard({ label, description, Icon, badge, className, ...rest 
       <span className="flex shrink-0 items-center gap-(--kafka-radio-card-gap)">
         {badge && <Badge tone="brand" Icon={null}>{badge}</Badge>}
         <span className="relative inline-grid size-(--kafka-radio-size) place-items-center">
-          <span aria-hidden="true" className={cx(peerFocus, 'pointer-events-none absolute -inset-px rounded-(--kafka-radio-radius) border-(length:--kafka-radio-border-width) border-(--kafka-radio-border) bg-(--kafka-radio-bg) peer-checked:border-(--kafka-radio-checked-bg) peer-checked:bg-(--kafka-radio-checked-bg)')} />
-          <span aria-hidden="true" className="pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) peer-checked:block" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-(--kafka-radio-radius) border-(length:--kafka-radio-border-width) border-(--kafka-radio-border) bg-(--kafka-radio-bg) group-has-checked/card:border-(--kafka-radio-checked-bg) group-has-checked/card:bg-(--kafka-radio-checked-bg)" />
+          <span aria-hidden="true" className="kafka-drawn pointer-events-none relative hidden size-(--kafka-radio-dot) rounded-(--kafka-radio-radius) bg-(--kafka-radio-checked-fg) group-has-checked/card:block" />
         </span>
       </span>
     </label>
@@ -81,7 +81,7 @@ export function RadioCardGroup<T extends string = string>({ label, options, valu
     <fieldset className={cx('m-0 flex min-w-0 flex-col gap-(--kafka-radio-card-group-gap) border-0 p-0', className)} aria-describedby={describedBy}>
       <legend className="kafka-type-field-label-type mb-(--kafka-radio-card-group-gap) text-(--kafka-field-label)">
         {label}
-        {required && <span className="font-normal text-(--kafka-field-required)"> ({labels.required})</span>}
+        {required && <span className="font-regular text-(--kafka-field-required)"> ({labels.required})</span>}
       </legend>
       {options.map((o) => (
         <RadioCard

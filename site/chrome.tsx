@@ -1,8 +1,8 @@
 // The frame around every page: header with the main navigation and the theme switch, and the ink footer.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import data from 'virtual:kafka-site'
-import { House, List, RocketLaunch, SquaresFour, Palette, TextAa } from '@phosphor-icons/react'
-import { IconButton, ThemeToggle } from '../src/components'
+import { CircleHalf, House, List, RocketLaunch, SquaresFour, Palette, TextAa } from '@phosphor-icons/react'
+import { IconButton, Switch, ThemeToggle, useTheme } from '../src/components'
 import { href } from './router'
 
 const MenuPanel = lazy(() => import('./menu-panel'))
@@ -31,9 +31,18 @@ const MAIN_NAV: { label: string; route: string; Icon: typeof House; match: (r: s
   { label: 'Tokens', route: 'tokens', Icon: Palette, match: (r) => r === 'tokens' },
 ]
 
+/** High contrast on or off. Turned off, it goes back to following the device, unless the device is the one that asks for it. */
+function useHighContrast() {
+  const { contrast, setContrast } = useTheme()
+  const device = useMedia('(prefers-contrast: more)')
+  const on = contrast === 'more' || (contrast === 'system' && device)
+  return { on, toggle: () => setContrast(on ? (device ? 'normal' : 'system') : 'more') }
+}
+
 export function Header({ route }: { route: string }) {
   const compact = useMedia('(max-width: 999px)') // a phone or a small tablet: the links move into a side panel
-  const icons = useMedia('(max-width: 1439px)') // not enough room for five links and the theme switch with its words
+  const icons = useMedia('(max-width: 1535px)') // not enough room for five links and the theme switch with its words
+  const high = useHighContrast()
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [route])
   useEffect(() => { if (!compact) setOpen(false) }, [compact])
@@ -46,11 +55,12 @@ export function Header({ route }: { route: string }) {
       </a>
       {!compact && <nav className="main-nav" aria-label="Principal">{links()}</nav>}
       <div className="top-tools">
+        {!compact && <IconButton Icon={CircleHalf} label="Alto contraste" title="Alto contraste" variant={high.on ? 'primary' : 'soft'} aria-pressed={high.on} onClick={high.toggle} />}
         <ThemeToggle size={icons ? 'md' : 'sm'} iconOnly={icons} />
         {compact && (
           <>
             <IconButton Icon={List} label="Abrir menú" variant="soft" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} />
-            <Suspense fallback={null}><MenuPanel open={open} onOpenChange={setOpen} version={data.version}>{links(() => setOpen(false))}</MenuPanel></Suspense>
+            <Suspense fallback={null}><MenuPanel open={open} onOpenChange={setOpen} version={data.version} tools={<Switch label="Alto contraste" checked={high.on} onChange={high.toggle} />}>{links(() => setOpen(false))}</MenuPanel></Suspense>
           </>
         )}
       </div>

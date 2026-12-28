@@ -1,4 +1,4 @@
-// axe-core on every example, 2 viewports × 2 themes. Zero violations is the bar.
+// axe-core on every example, 2 viewports × 2 themes, plus high contrast on desktop. Zero violations is the bar.
 import fs from 'node:fs'
 import { withBrowser, url } from './lib/server.mjs'
 import { registry } from '../examples/index.ts'
@@ -9,16 +9,16 @@ const themes = ['light', 'dark']
 let pages = 0, violations = 0
 
 await withBrowser(async (browser) => {
-  for (const id of Object.keys(registry)) for (const vp of viewports) for (const theme of themes) {
+  for (const id of Object.keys(registry)) for (const vp of viewports) for (const [theme, contrast] of [...themes.map((t) => [t, 'normal']), ...(vp.name === 'desktop' ? themes.map((t) => [t, 'more']) : [])]) {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, reducedMotion: 'reduce' }) // entrance animations would be scanned half-faded
-    await page.goto(url({ only: id, theme }))
+    await page.goto(url({ only: id, theme, contrast }))
     await page.waitForSelector('main')
     await page.addScriptTag({ content: axeSource })
     const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }))
     pages++
     for (const v of result.violations) {
       violations++
-      console.log(`  ✗ ${id} · ${vp.name} · ${theme} · ${v.id}: ${v.help}\n      ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join('\n      ')}`)
+      console.log(`  ✗ ${id} · ${vp.name} · ${theme}${contrast === 'more' ? ' high contrast' : ''} · ${v.id}: ${v.help}\n      ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join('\n      ')}`)
     }
     await page.close()
   }

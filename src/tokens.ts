@@ -79,7 +79,8 @@ export const tokens = {
     },
     "overlay": {
       "scrim": "#0f0f0e99",
-      "scrim-dark": "#000000b3"
+      "scrim-dark": "#000000b3",
+      "none": "#00000000"
     },
     "bg": {
       "page": "#fbf8f1",
@@ -94,7 +95,8 @@ export const tokens = {
       "placeholder": "#cfc9c0",
       "brand-hover": "#e6c964",
       "brand-active": "#b8932a",
-      "scrim": "#0f0f0e99"
+      "scrim": "#0f0f0e99",
+      "track": "#cfc9c0"
     },
     "fg": {
       "default": "#1a1a1a",
@@ -111,7 +113,9 @@ export const tokens = {
       "default": "#cfc9c0",
       "strong": "#615b52",
       "focus": "#715808",
-      "brand": "#8f6f14"
+      "brand": "#8f6f14",
+      "on-brand": "#00000000",
+      "on-sunken": "#00000000"
     },
     "reading": {
       "bg": "#fbf8f1",
@@ -285,6 +289,13 @@ export const tokens = {
       "blur": "44px",
       "spread": "0px",
       "color": "#0f0f0e38"
+    },
+    "none": {
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "0px",
+      "spread": "0px",
+      "color": "#00000000"
     },
     "glow": {
       "offsetX": "0px",
@@ -767,13 +778,15 @@ export const tokens = {
       "bg": "#d4af37",
       "bg-hover": "#e6c964",
       "fg": "#1a1a1a",
-      "bg-active": "#b8932a"
+      "bg-active": "#b8932a",
+      "edge": "#00000000"
     },
     "soft": {
       "bg": "#ece4d2",
       "fg": "#1a1a1a",
       "bg-hover": "#e6e2dc",
-      "bg-active": "#cfc9c0"
+      "bg-active": "#cfc9c0",
+      "edge": "#00000000"
     },
     "outline": {
       "border": "#615b52",
@@ -2779,6 +2792,124 @@ export const tokens = {
     "footer-padding-top": "0.5rem",
     "footer-border": "#cfc9c0",
     "footer-border-width": "1px"
+  },
+  "table": {
+    "caption": "#1a1a1a",
+    "caption-type": {
+      "fontFamily": [
+        "Literata",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "1.25rem",
+      "fontWeight": 700,
+      "lineHeight": 1.2,
+      "letterSpacing": "0em"
+    },
+    "caption-gap": "0.75rem",
+    "header-fg": "#36322d",
+    "header-type": {
+      "fontFamily": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "fontSize": "0.875rem",
+      "fontWeight": 500,
+      "lineHeight": 1.4,
+      "letterSpacing": "0em"
+    },
+    "top-border": "#8f6f14",
+    "top-border-width": "2px",
+    "strong-border": "#615b52",
+    "row-border": "#cfc9c0",
+    "border-width": "1px",
+    "fg": "#1a1a1a",
+    "cell-type": {
+      "fontFamily": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "fontSize": "1rem",
+      "fontWeight": 400,
+      "lineHeight": 1.4,
+      "letterSpacing": "0em"
+    },
+    "padding-y": "0.75rem",
+    "padding-x": "1rem"
+  },
+  "search-field": {
+    "icon": "#4a453e",
+    "clear-fg": "#1a1a1a",
+    "clear-hover-bg": "#f6f1e6",
+    "clear-size": "2.75rem",
+    "clear-radius": "0.75rem",
+    "status": "#4a453e",
+    "status-type": {
+      "fontFamily": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "fontSize": "0.75rem",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "0.01em"
+    }
+  },
+  "fieldset": {
+    "legend": "#1a1a1a",
+    "legend-type": {
+      "fontFamily": [
+        "Literata",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "1.25rem",
+      "fontWeight": 700,
+      "lineHeight": 1.2,
+      "letterSpacing": "0em"
+    },
+    "hint": "#4a453e",
+    "hint-type": {
+      "fontFamily": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "fontSize": "0.75rem",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "0.01em"
+    },
+    "header-gap": "0.5rem",
+    "gap": "1.25rem"
+  },
+  "skip-link": {
+    "bg": "#1a1a1a",
+    "fg": "#fbf8f1",
+    "type": {
+      "fontFamily": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "fontSize": "1rem",
+      "fontWeight": 600,
+      "lineHeight": 1.4,
+      "letterSpacing": "0em"
+    },
+    "radius": "0.75rem",
+    "padding-x": "1.25rem",
+    "min-height": "2.75rem",
+    "offset": "1rem",
+    "z": 600
   }
 } as const
 

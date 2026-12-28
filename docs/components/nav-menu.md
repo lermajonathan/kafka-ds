@@ -26,6 +26,18 @@ import { NavMenu } from '@kafka-ds/react'
 Real links: `href` is required on every item that goes somewhere, and `value` marks the current one with `aria-current="page"`. `onNavigate` lets a single-page app handle the click itself; Ctrl, Cmd and middle clicks still open the link normally. A parent with `children` is a button that opens its group; it opens by itself when the current page is inside it.
 
 ```tsx
+function Demo({ collapsed = false, start = 'inicio' }: { collapsed?: boolean; start?: string }) {
+  const [page, setPage] = useState(start)
+  return (
+    <div className="flex flex-col gap-3">
+      <div className={collapsed ? 'w-fit' : 'max-w-xs'}>
+        <NavMenu label={collapsed ? 'Menú compacto' : 'Menú de la app'} items={ITEMS} value={page} onNavigate={setPage} collapsed={collapsed} />
+      </div>
+      <p className="kafka-type-ui-caption">Página: {page}</p>
+    </div>
+  )
+}
+
 <Demo start="narrativa" />
 ```
 

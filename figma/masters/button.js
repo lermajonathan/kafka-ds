@@ -6,13 +6,15 @@ const bgOf = (v, s) => {
   const hover = s === 'Hover' || s === 'Active'
   return v === 'outline' ? (hover ? B + v + '/bg-' + s.toLowerCase() : null) : B + v + '/bg' + (hover ? '-' + s.toLowerCase() : '')
 }
+// Filled variants carry an inside edge that is transparent except in high contrast (DDR-KF-021).
+const edgeOf = (v) => (v === 'outline' ? B + 'outline/border' : v === 'primary' || v === 'soft' ? B + v + '/edge' : null)
 const make = async (name, v, s, label, lead, trail) => {
   const fg = fgOf(v, s)
   const kids = []
   if (lead) kids.push({ icon: lead, size: 20, fill: fg })
   kids.push({ text: label, style: 'UI/Button', fill: fg, underline: v === 'link' })
   if (trail) kids.push({ icon: trail, size: 20, fill: fg })
-  const c = await H.comp({ name, dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: v === 'link' ? B + 'link/padding-x' : B + 'padding-x', py: B + 'padding-y', gap: B + 'gap', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: bgOf(v, s), stroke: v === 'outline' ? B + 'outline/border' : null, sw: 2, children: kids }, host)
+  const c = await H.comp({ name, dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: v === 'link' ? B + 'link/padding-x' : B + 'padding-x', py: B + 'padding-y', gap: B + 'gap', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: bgOf(v, s), stroke: edgeOf(v), sw: 2, children: kids }, host)
   if (s === 'Disabled') c.setBoundVariable('opacity', H.V.get(B + 'disabled-opacity'))
   return c
 }

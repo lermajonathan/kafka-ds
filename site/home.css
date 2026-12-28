@@ -2,14 +2,19 @@
    Paper in the light theme, the page colour in the dark one; the ink band and the footer are ink in both. */
 :root { --l-bg: var(--kafka-color-paper-200); --l-panel: var(--kafka-color-paper-50); --l-pad: clamp(1rem, 6.67vw, 6rem); --l-inline: max(var(--l-pad), calc((100vw - 90rem) / 2 + var(--l-pad))); --l-ink: var(--kafka-color-ink-950); }
 [data-theme='dark'] { --l-bg: var(--kafka-color-bg-page); --l-panel: var(--kafka-color-bg-surface); }
+[data-contrast='more'] { --l-bg: var(--kafka-color-bg-page); --l-panel: var(--kafka-color-bg-surface); }
+@media (prefers-contrast: more) { :root:not([data-contrast='normal']) { --l-bg: var(--kafka-color-bg-page); --l-panel: var(--kafka-color-bg-surface); } }
 body { background: var(--l-bg); }
 
 .landing { background: var(--l-bg); color: var(--kafka-color-fg-default); font-family: var(--kafka-font-family-reading); }
-.landing :where(h1, h2, h3, h4) { text-wrap: balance; font-weight: 500; font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; margin: 0; }
-.landing :where(p) { margin: 0; }
-.landing :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
-.landing a { color: var(--kafka-color-fg-link); text-underline-offset: 0.2em; }
-.landing a:hover { color: var(--kafka-color-fg-link-hover); }
+/* In the base layer, so the components shown on these pages keep their own margins and colours: an unlayered rule beats every utility. */
+@layer base {
+  .landing :where(h1, h2, h3, h4) { text-wrap: balance; font-weight: 500; font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; margin: 0; }
+  .landing :where(p) { margin: 0; }
+  .landing :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+  .landing a { color: var(--kafka-color-fg-link); text-underline-offset: 0.2em; }
+  .landing a:hover { color: var(--kafka-color-fg-link-hover); }
+}
 .l-mono { font-family: var(--kafka-font-family-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .l-accent { color: var(--kafka-color-fg-link); }
 .l-muted { color: var(--kafka-color-fg-muted); }
@@ -144,48 +149,9 @@ body { background: var(--l-bg); }
 .l-numbers dt { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 600; line-height: 1; }
 .l-numbers dd { margin: 0.5rem 0 0; font: 0.875rem/1.5 var(--kafka-font-family-ui); color: var(--kafka-color-fg-soft); }
 
-/* Search and catalog: one panel */
-.l-catalog { margin: 7rem var(--l-inline) 0; background: var(--l-panel); border: 1px solid var(--kafka-color-border-default); border-radius: 20px; box-shadow: var(--kafka-shadow-sm); }
-.l-search { padding: 3.5rem clamp(1.25rem, 3vw, 3rem) 2.25rem; }
-.l-search h2 { margin-top: 1rem; max-width: 56rem; font-size: clamp(2.25rem, 4.2vw, 3.75rem); line-height: 1.02; letter-spacing: -0.03em; }
-.catalog-search { margin-top: 2rem; }
-.catalog-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.catalog-search input { box-sizing: border-box; width: 100%; min-height: 4rem; padding: 0 1.5rem; border: 2px solid var(--kafka-color-border-strong); border-radius: 14px; background: var(--kafka-color-bg-surface); color: var(--kafka-color-fg-default); font: 1.1875rem var(--kafka-font-family-ui); }
-.catalog-search input::placeholder { color: var(--kafka-color-fg-muted); opacity: 1; }
-.catalog-search input:focus-visible { outline: 3px solid var(--kafka-color-border-focus); outline-offset: 2px; border-color: var(--kafka-color-fg-default); }
-.l-popular { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; margin-top: 1.25rem; font: 0.875rem var(--kafka-font-family-ui); color: var(--kafka-color-fg-soft); }
+/* A link shaped like a chip */
 .l-pill { min-height: var(--kafka-size-touch); padding: 0 1rem; border: 1px solid var(--kafka-color-border-strong); border-radius: 999px; background: var(--kafka-color-bg-surface); color: var(--kafka-color-fg-default); font: inherit; cursor: pointer; }
 .l-pill:hover { background: var(--kafka-color-bg-brand); border-color: var(--kafka-color-border-brand); color: var(--kafka-color-fg-on-brand); }
-.l-results { display: flex; gap: 2.5rem; align-items: flex-start; padding: 2rem clamp(1.25rem, 3vw, 3rem) 3.5rem; border-top: 1px solid var(--kafka-color-border-default); font-family: var(--kafka-font-family-ui); }
-.l-families { flex: none; width: 15rem; }
-.l-families ul { display: flex; flex-direction: column; gap: 2px; margin-top: 0.875rem !important; }
-.l-families button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: var(--kafka-size-touch); padding: 0 0.75rem; border: 0; border-radius: 10px; background: transparent; color: var(--kafka-color-fg-default); font: 0.9375rem var(--kafka-font-family-ui); cursor: pointer; text-align: start; }
-.l-families button:not([aria-pressed='true']):hover { background: var(--kafka-color-bg-sunken); box-shadow: inset 3px 0 0 var(--kafka-color-border-brand); }
-.l-families button[aria-pressed='true'] { background: var(--kafka-color-bg-inverse); color: var(--kafka-color-fg-inverse); }
-.l-grid-wrap { flex: 1; min-width: 0; }
-.l-grid-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--kafka-color-fg-default); }
-.l-grid-head h3 { font-family: var(--kafka-font-family-reading); font-size: 1.75rem; font-weight: 600; }
-.l-grid-head p { text-transform: none; letter-spacing: 0; color: var(--kafka-color-fg-soft); }
-.l-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem !important; }
-.l-cards article { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--kafka-color-border-default); border-radius: 14px; background: var(--kafka-color-bg-surface); box-shadow: var(--kafka-shadow-sm); }
-.l-cards li { min-width: 0; }
-.l-thumb { position: relative; display: grid; place-items: center; height: 9.5rem; overflow: hidden; background: var(--kafka-color-bg-sunken); pointer-events: none; user-select: none; }
-.l-thumb-inner { position: absolute; left: 50%; top: 50%; width: max-content; max-width: none; transform: translate(-50%, -50%) scale(var(--k, 1)); }
-.l-card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.125rem 1.25rem 1.25rem; flex: 1; }
-.l-card-body .l-mono { text-transform: none; letter-spacing: 0.02em; }
-.l-card-body h4 { font-family: var(--kafka-font-family-reading); font-size: 1.375rem; font-weight: 600; letter-spacing: 0; }
-.l-card-body h4 a { color: var(--kafka-color-fg-default); text-decoration: none; }
-.l-card-body h4 a::after { content: ''; position: absolute; inset: 0; } /* the whole card is the link */
-.l-cards article { position: relative; }
-.l-card-body h4 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.l-cards article:focus-within { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
-.landing .l-card-body h4 a:focus-visible { outline: none; }
-.l-card-body > p:last-child { font-size: 0.875rem; line-height: 1.5; color: var(--kafka-color-fg-soft); }
-.l-empty { margin-top: 2rem; font-size: 1rem; color: var(--kafka-color-fg-soft); }
-.l-pages { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
-.l-pages button { min-width: var(--kafka-size-touch); min-height: var(--kafka-size-touch); border: 1px solid var(--kafka-color-border-strong); border-radius: 10px; background: transparent; color: var(--kafka-color-fg-default); font: 0.9375rem var(--kafka-font-family-ui); cursor: pointer; }
-.l-pages button:not([aria-current]):hover { background: var(--kafka-color-bg-brand); border-color: var(--kafka-color-border-brand); color: var(--kafka-color-fg-on-brand); }
-.l-pages button[aria-current='page'] { background: var(--kafka-color-bg-inverse); color: var(--kafka-color-fg-inverse); border-color: var(--kafka-color-bg-inverse); }
 
 /* Footer */
 .site-footer { margin-top: 7.5rem; background: var(--l-ink); color: var(--kafka-color-ink-50); font-family: var(--kafka-font-family-ui); }
@@ -213,7 +179,6 @@ body:not([data-route='']) .site-footer { margin-top: 0; }
 .foot-top:hover { background: var(--kafka-color-gold-400); border-color: var(--kafka-color-gold-400); color: var(--kafka-color-ink-950); }
 
 @media (max-width: 1099px) {
-  .l-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .l-levels { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .l-print { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .l-numbers dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -233,33 +198,20 @@ body:not([data-route='']) .site-footer { margin-top: 0; }
   .l-a5 { width: min(18rem, 80%); }
   .l-caption { position: static; align-self: flex-start; flex-wrap: wrap; }
   .l-templates { grid-template-columns: minmax(0, 1fr); }
-  .l-results { flex-direction: column; gap: 1.5rem; }
-  .l-families { width: 100%; }
-  .l-families ul { flex-direction: row; flex-wrap: wrap; }
-  .l-families button { width: auto; gap: 0.75rem; border: 1px solid var(--kafka-color-border-strong); }
-  .l-catalog { margin-top: 4rem; }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .l-cards { grid-template-columns: minmax(0, 1fr); }
-  .l-search { padding-top: 2rem; }
   .foot-main { padding-top: 3rem; }
 }
 /* Depth under the pointer. A shadow change is not motion, so it also applies with reduced motion; what moves is below. */
-.l-cards article:hover, .l-cards article:focus-within { border-color: var(--kafka-color-border-strong); box-shadow: var(--kafka-elevation-card); }
 .l-btn-gold:hover, .landing .l-btn-gold:hover { box-shadow: var(--kafka-elevation-glow); }
-.cards li:hover { border-color: var(--kafka-color-border-strong); box-shadow: var(--kafka-elevation-card); }
 .foot-top:hover { box-shadow: var(--kafka-shadow-sm); }
 
 /* Movement. Everything here is switched off for readers who ask for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .l-btn, .l-pill, .l-families button, .l-pages button { transition: background-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), border-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), box-shadow var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard), transform var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard); }
+  .l-btn, .l-pill { transition: background-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), border-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), box-shadow var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard), transform var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard); }
   .l-btn:hover, .l-pill:hover { transform: translateY(-2px); }
   .l-btn:active, .l-pill:active { transform: translateY(0); transition-duration: 0s; }
-  .l-cards article, .cards li { transition: transform var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard), box-shadow var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard), border-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard); }
-  .l-cards article:hover, .l-cards article:focus-within, .cards li:hover { transform: translateY(-4px); }
-  .l-thumb-inner { transition: transform var(--kafka-motion-duration-slow) var(--kafka-motion-easing-standard); }
-  .l-cards article:hover .l-thumb-inner { transform: translate(-50%, -50%) scale(calc(var(--k, 1) * 1.06)); }
   .foot-top { transition: background-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), box-shadow var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard), transform var(--kafka-motion-duration-base) var(--kafka-motion-easing-standard); }
   .foot-top:hover { transform: translateY(-2px); }
   .main-nav a, .menu-nav a, .foot-cols a { transition: border-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), background-color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard), color var(--kafka-motion-duration-fast) var(--kafka-motion-easing-standard); }

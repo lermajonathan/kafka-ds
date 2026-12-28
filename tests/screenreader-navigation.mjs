@@ -3,7 +3,7 @@
 // See tests/lib/ax.mjs for how the tree is read.
 //   node tests/screenreader-navigation.mjs
 import { withBrowser } from './lib/server.mjs'
-import { axTree, checker, example, liveText, named, ofRole } from './lib/ax.mjs'
+import { axTree, checker, example, focusedText, liveText, named, ofRole } from './lib/ax.mjs'
 
 const { check, finish } = checker('screen reader (navigation)', 'Screen reader tree, navigation: landmarks, current place and states are as expected')
 const flag = (node, key) => String(node?.props[key]) === 'true'
@@ -82,14 +82,22 @@ await withBrowser(async (browser) => {
     const page = await example(browser, 'reading-settings')
     let tree = await axTree(page)
     check(['Tamaño del texto', 'Ancho de línea', 'Tipografía'].every((g) => named(tree, 'group', g)), 'reading settings: each setting is a named group')
-    check(ofRole(tree, 'radio').filter((r) => flag(r, 'checked')).length === 2, 'reading settings: the current width and typeface are announced as checked')
-    await page.getByRole('button', { name: 'Texto más grande' }).click()
+    check(ofRole(tree, 'radio').filter((r) => flag(r, 'checked')).length === 5, 'reading settings: the current width and typeface are announced as checked, and the contrast where it is offered')
+    await page.getByRole('button', { name: 'Texto más grande' }).first().click()
     await page.waitForTimeout(250)
     const live = await liveText(page)
     check(live.some((l) => l.text && /\d/.test(l.text)), `reading settings: the new size is announced in a live region (${JSON.stringify(live.map((l) => l.text))})`)
     await page.locator('label', { hasText: 'Ancho' }).first().click() // the radio is visually hidden: a person clicks its label
     tree = await axTree(page)
     check(flag(named(tree, 'radio', 'Ancho'), 'checked') && !flag(named(tree, 'radio', 'Medio'), 'checked'), 'reading settings: choosing a width moves the checked state')
+  }
+  {
+    const page = await example(browser, 'skip-link')
+    const links = ofRole(await axTree(page), 'link').map((l) => l.name)
+    check(links[0] === 'Saltar al contenido', `skip link: it is the first link that is read (${links.join(' | ')})`)
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    check((await focusedText(page)) === 'El texto empieza aquí.', 'skip link: Enter takes the reader to the text')
   }
 })
 

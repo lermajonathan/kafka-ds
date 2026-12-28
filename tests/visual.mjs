@@ -58,15 +58,25 @@ const shot = async (base, params, width) => {
   await page.close(); return PNG.sync.read(buf)
 }
 const ids = (await (await browser.newPage()).goto(urlOf(b)) && null, JSON.parse(sh('node -e "import(\'tsx/esm/api\').then(m=>m.tsImport(\'./examples/index.ts\',\'file://\'+process.cwd()+\'/\')).then(m=>console.log(JSON.stringify(Object.keys(m.registry))))"')))
+/** Where the changed pixels are, so a small number in the report can be found on the page. */
+const where = (mask) => {
+  let [x0, y0, x1, y1] = [mask.width, mask.height, 0, 0]
+  for (let i = 3; i < mask.data.length; i += 4) if (mask.data[i]) {
+    const n = (i - 3) / 4, x = n % mask.width, y = (n - x) / mask.width
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y)
+  }
+  return `x ${x0}–${x1}, y ${y0}–${y1}`
+}
 const rows = []
 let bad = 0
 for (const id of ids) for (const theme of ['light', 'dark']) for (const width of [1280, 390]) {
   const [x, y] = await Promise.all([shot(urlOf(a), { only: id, theme }, width), shot(urlOf(b), { only: id, theme }, width)])
   let diff = -1
-  if (x.width === y.width && x.height === y.height) diff = pixelmatch(x.data, y.data, null, x.width, x.height, { threshold: THRESHOLD })
+  const mask = new PNG({ width: x.width, height: x.height })
+  if (x.width === y.width && x.height === y.height) diff = pixelmatch(x.data, y.data, mask.data, x.width, x.height, { threshold: THRESHOLD, diffMask: true })
   const label = `${id} · ${theme} · ${width}px`
   if (diff < 0) { rows.push(`  ✗ ${label}: page size changed (${x.width}×${x.height} → ${y.width}×${y.height})`); bad++ }
-  else if (diff > ALLOWED_DIFF_PIXELS) { rows.push(`  ✗ ${label}: ${diff} px changed`); bad++ }
+  else if (diff > ALLOWED_DIFF_PIXELS) { rows.push(`  ✗ ${label}: ${diff} px changed (${where(mask)})`); bad++ }
   else rows.push(`  ✓ ${label}: 0 px changed`)
 }
 await browser.close(); a.close(); b.close()

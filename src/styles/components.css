@@ -5,6 +5,42 @@
   outline: var(--kafka-focus-width) solid var(--kafka-color-border-focus);
   outline-offset: var(--kafka-focus-offset);
 }
+/* A link inside a text has no class of its own */
+.kafka-prose a:focus-visible {
+  outline: var(--kafka-focus-width) solid var(--kafka-color-border-focus);
+  outline-offset: var(--kafka-focus-offset);
+}
+/* Parts that touch draw the ring inside, clear of their own border and in the colour of their text: gold would vanish on a gold fill */
+.kafka-joined > button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-color: currentColor;
+  outline-offset: calc(-1 * (var(--kafka-focus-width) + var(--kafka-border-width-medium)));
+}
+/* The strip of tabs scrolls sideways and would cut a ring drawn outside */
+.kafka-tab:focus-visible { outline-offset: calc(-1 * var(--kafka-focus-width)); }
+
+/* ── High contrast (DDR-KF-021): the colours come from the tokens; links also get a thicker underline ── */
+:root[data-contrast='more'] .kafka-prose a { text-decoration-thickness: var(--kafka-border-width-medium); }
+@media (prefers-contrast: more) {
+  :root:not([data-contrast='normal']) .kafka-prose a { text-decoration-thickness: var(--kafka-border-width-medium); }
+}
+
+/* ── SkipLink: out of sight until the keyboard reaches it (still in the accessibility tree and in the tab order) ── */
+.kafka-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── SearchField: the browser's own clear button gives way to one with a name and a 44 px target ── */
+.kafka-search-input::-webkit-search-cancel-button { display: none; }
 
 ::selection {
   background: var(--kafka-color-selection-bg);
@@ -196,7 +232,8 @@ html:has(dialog.kafka-dialog[open]) { overflow: hidden; }
 
 /* ── Card VIP: gold surface with a conic shine that travels around the edge ── */
 @property --kafka-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.kafka-card[data-highlight="vip"] { box-shadow: var(--kafka-vip-glow); border-color: transparent; }
+/* The focus ring is gold in the dark theme, and this card is gold in both: inside it the ring is ink. */
+.kafka-card[data-highlight="vip"] { box-shadow: var(--kafka-vip-glow); border-color: transparent; --kafka-color-border-focus: var(--kafka-vip-fg); }
 .kafka-card[data-highlight="vip"]::before {
   content: '';
   position: absolute;
@@ -255,3 +292,34 @@ html:has(dialog.kafka-dialog[open]) { overflow: hidden; }
 .kafka-input-group > :last-child > *,
 .kafka-input-group > :last-child input { border-start-end-radius: var(--kafka-input-radius); border-end-end-radius: var(--kafka-input-radius); }
 .kafka-input-group :is(input, button):focus-visible { position: relative; z-index: 1; }
+
+/* ── Forced colours (Windows contrast themes): the system replaces every colour and drops fills and shadows, so whatever a component
+   says only with a fill is said again here with the system's own colours. Outlines, borders, text and icons survive on their own. ── */
+@media (forced-colors: active) {
+  .kafka-focus:focus-visible, .kafka-prose a:focus-visible { outline-color: Highlight; }
+  /* The chosen option of a set: tab, chip, page, day, step, active result */
+  .kafka-chosen, input:checked ~ .kafka-chosen-if-checked, .kafka-nav-item[aria-current='page'] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .kafka-chosen-range { outline: 1px dashed CanvasText; outline-offset: -2px; }
+  /* Dots, rules and bars drawn only with a background. An avatar's status keeps its own colour, which carries the meaning next to its text. */
+  .kafka-drawn { forced-color-adjust: none; background: CanvasText; }
+  .kafka-drawn-own { forced-color-adjust: none; }
+  [aria-current] > .kafka-drawn, .kafka-progress-fill, .kafka-progress-bar { background: Highlight; }
+  [role='progressbar']:has(> .kafka-drawn) { outline: 1px solid CanvasText; }
+  /* Filled buttons lose their fill: give them an edge, and the pressed one the highlight */
+  button[data-variant]:is([data-variant='primary'], [data-variant='soft'], [data-variant='vip']) { border: 1px solid ButtonText; }
+  button[data-variant][aria-pressed='true'] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  /* Checkbox and switch */
+  .kafka-check-box { border-color: ButtonText; }
+  .kafka-switch-thumb { forced-color-adjust: none; background: ButtonText; }
+  .kafka-switch-input:checked ~ .kafka-switch-thumb { background: Highlight; }
+  .kafka-switch-input:checked ~ .kafka-switch-thumb svg { color: HighlightText; }
+  /* Slider: the part already covered takes the highlight */
+  .kafka-slider::-webkit-slider-runnable-track { forced-color-adjust: none; background: linear-gradient(to right, Highlight var(--kafka-slider-pct), CanvasText var(--kafka-slider-pct)); }
+  .kafka-slider::-moz-range-track { forced-color-adjust: none; background: CanvasText; }
+  .kafka-slider::-moz-range-progress { forced-color-adjust: none; background: Highlight; }
+  .kafka-slider::-webkit-slider-thumb { forced-color-adjust: none; background: Highlight; border-color: Canvas; box-shadow: 0 0 0 var(--kafka-slider-thumb-ring-width) CanvasText; }
+  .kafka-slider::-moz-range-thumb { forced-color-adjust: none; background: Highlight; border-color: Canvas; box-shadow: 0 0 0 var(--kafka-slider-thumb-ring-width) CanvasText; }
+  .kafka-skeleton { background: none; outline: 1px dashed GrayText; outline-offset: -1px; }
+  /* A transparent border turns visible here, and an option that is not chosen would look marked */
+  .kafka-focus.border-transparent:not(.kafka-chosen):not([aria-current]) { border-color: Canvas; }
+}

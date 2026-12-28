@@ -23,6 +23,24 @@ import { Modal } from '@kafka-ds/react'
 The page behind is inert, Tab stays inside, Esc closes, and focus returns to the button that opened it.
 
 ```tsx
+function Demo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Abrir inscripción</Button>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        title="Inscripción al taller"
+        description="Déjanos tus datos y te escribimos con los pasos de pago."
+        actions={<><Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button><Button onClick={() => setOpen(false)}>Enviar</Button></>}
+      >
+        <Field label="Correo electrónico"><Input type="email" autoComplete="email" /></Field>
+      </Modal>
+    </>
+  )
+}
+
 <Demo />
 ```
 

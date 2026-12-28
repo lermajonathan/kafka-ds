@@ -78,7 +78,7 @@ Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). 
 |---|---|
 | `progress.height` | `{space.8}` |
 | `progress.radius` | `{radius.pill}` |
-| `progress.track` | `{color.border.default}` |
+| `progress.track` | `{color.bg.track}` |
 | `progress.fill.brand` | `{color.fg.brand}` |
 | `progress.fill.success` | `{color.status.success.fg}` |
 | `progress.fill.warning` | `{color.status.warning.fg}` |

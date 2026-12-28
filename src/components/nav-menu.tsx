@@ -35,7 +35,7 @@ export interface NavMenuProps {
 }
 
 const ITEM =
-  'kafka-type-nav-menu-item-type flex min-h-(--kafka-nav-menu-item-min-height) w-full items-center gap-(--kafka-nav-menu-item-gap) rounded-(--kafka-nav-menu-item-radius) border-s-(length:--kafka-nav-menu-indicator-width) border-transparent px-(--kafka-nav-menu-item-padding-x) text-left text-(--kafka-nav-menu-fg) no-underline hover:bg-(--kafka-nav-menu-hover-bg) hover:text-(--kafka-nav-menu-fg-hover) aria-[current=page]:border-(--kafka-nav-menu-indicator) aria-[current=page]:bg-(--kafka-nav-menu-active-bg) aria-[current=page]:font-bold aria-[current=page]:text-(--kafka-nav-menu-active-fg)'
+  'kafka-nav-item kafka-type-nav-menu-item-type flex min-h-(--kafka-nav-menu-item-min-height) w-full items-center gap-(--kafka-nav-menu-item-gap) rounded-(--kafka-nav-menu-item-radius) border-s-(length:--kafka-nav-menu-indicator-width) border-transparent px-(--kafka-nav-menu-item-padding-x) text-left text-(--kafka-nav-menu-fg) no-underline hover:bg-(--kafka-nav-menu-hover-bg) hover:text-(--kafka-nav-menu-fg-hover) aria-[current=page]:border-(--kafka-nav-menu-indicator) aria-[current=page]:bg-(--kafka-nav-menu-active-bg) aria-[current=page]:font-bold aria-[current=page]:text-(--kafka-nav-menu-active-fg)'
 
 /** The vertical navigation of an app: real links, groups that open, and the current page marked. A `nav` landmark; Tab visits every link in order. */
 export function NavMenu({ items, value, onNavigate, label, collapsed = false, className }: NavMenuProps) {

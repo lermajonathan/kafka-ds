@@ -1,11 +1,9 @@
 /* Kafka docs site. Plain CSS over the tokens: the components bring their own styles. */
 body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-color-fg-default); font-family: var(--kafka-font-family-ui); }
-.p-doc a:not([class]), .p-main .cards a { color: var(--kafka-color-fg-link); text-decoration: underline; text-underline-offset: 0.2em; }
-.p-doc a:not([class]):hover, .p-main .cards a:hover { color: var(--kafka-color-fg-link-hover); }
-.skip:focus-visible, .brand:focus-visible, .p-main a:focus-visible, .d-detail a:focus-visible, .p-top a:focus-visible, .p-toc button:focus-visible, .d-tabs button:focus-visible, .l-rail button:focus-visible, .doc pre:focus-visible, .table-wrap:focus-visible, .live-example:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
+.p-doc a:not([class]) { color: var(--kafka-color-fg-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.p-doc a:not([class]):hover { color: var(--kafka-color-fg-link-hover); }
+.brand:focus-visible, .p-main a:focus-visible, .p-top a:focus-visible, .p-toc button:focus-visible, .doc pre:focus-visible, .table-wrap:focus-visible, .live-example:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
 
-.skip { position: absolute; left: var(--kafka-space-16); top: -4rem; z-index: 50; padding: var(--kafka-space-12) var(--kafka-space-16); background: var(--kafka-color-bg-inverse); color: var(--kafka-color-fg-inverse); border-radius: var(--kafka-radius-control); }
-.skip:focus { top: var(--kafka-space-16); }
 
 .top { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--kafka-space-8) var(--kafka-space-16); padding: var(--kafka-space-12) var(--kafka-space-24); background: var(--kafka-color-bg-surface); border-bottom: 1px solid var(--kafka-color-border-default); box-shadow: var(--kafka-shadow-sm); }
 .search { margin-bottom: var(--kafka-space-16); }
@@ -20,7 +18,7 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .doc pre { margin-block: var(--kafka-space-16); padding: var(--kafka-space-16); overflow-x: auto; border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-sunken); border: 1px solid var(--kafka-color-border-default); }
 .doc pre:focus-visible { outline-offset: -2px; }
 .doc pre code { padding: 0; background: none; font-size: 0.875rem; overflow-wrap: normal; }
-.doc blockquote:not(figure > *) { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
+.doc blockquote:not(figure > *, [data-kafka-theme] *) { margin-inline: 0; padding-inline-start: var(--kafka-space-16); border-inline-start: 4px solid var(--kafka-color-border-brand); color: var(--kafka-color-fg-soft); }
 .table-wrap { overflow-x: auto; margin-block: var(--kafka-space-16); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); }
 .table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 .table-wrap th, .table-wrap td { padding: var(--kafka-space-8) var(--kafka-space-12); text-align: left; vertical-align: top; border-bottom: 1px solid var(--kafka-color-border-default); }
@@ -31,18 +29,11 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .live-example { margin-block: var(--kafka-space-16); padding: var(--kafka-space-24); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-surface); box-shadow: var(--kafka-shadow-sm); overflow-x: auto; }
 
 /* Pages made by hand */
-.page-title { font-family: var(--kafka-font-family-reading); font-size: 2.5rem; line-height: 1.15; margin: 0 0 var(--kafka-space-8); }
-.page-title::after { content: ''; display: block; width: 96px; height: 4px; margin-top: var(--kafka-space-16); background: var(--kafka-color-bg-brand); }
-.page-lead { max-width: var(--kafka-measure-reading); font-family: var(--kafka-font-family-reading); font-size: 1.25rem; line-height: 1.6; color: var(--kafka-color-fg-soft); }
 .family h2 { font-family: var(--kafka-font-family-reading); margin-top: var(--kafka-space-48); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--kafka-space-16); margin: var(--kafka-space-16) 0 0; padding: 0; list-style: none; }
-.cards li { display: flex; flex-direction: column; gap: var(--kafka-space-4); padding: var(--kafka-space-16); border: 1px solid var(--kafka-color-border-default); border-radius: var(--kafka-radius-card); background: var(--kafka-color-bg-surface); box-shadow: var(--kafka-shadow-sm); }
-.cards a { font-weight: 700; }
-.cards span { color: var(--kafka-color-fg-soft); font-size: 0.9375rem; line-height: 1.5; }
 
 @media (max-width: 899px) {
   .top { padding-inline: var(--kafka-space-16); }
-  .doc h1, .page-title { font-size: 2rem; }
+  .doc h1 { font-size: 2rem; }
 }
 
 .loading { color: var(--kafka-color-fg-muted); }
@@ -59,14 +50,15 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .main-nav a:hover { border-bottom-color: var(--kafka-color-border-strong); }
 .main-nav a[aria-current='page'] { border-bottom-color: var(--kafka-color-border-brand); }
 .top-tools { display: flex; align-items: center; justify-content: flex-end; gap: var(--kafka-space-12); }
-.main-nav a:focus-visible, .foot-cols a:focus-visible, .foot-top:focus-visible, .l-btn:focus-visible, .landing a:focus-visible, .landing button:focus-visible, .landing input:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
+.main-nav a:focus-visible, .foot-cols a:focus-visible, .foot-top:focus-visible, .l-btn:focus-visible, .landing :is(a, button, input):not(.kafka-focus, .live-example *):focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
 .content-wide { outline: none; }
 .content-wide:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: -2px; }
 
-/* Header, four widths. From 1440px: brand, navigation centred on the page, theme switch with its words.
-   1200–1439px: the same, and the switch keeps only its icons. 1000–1199px: one row still; the links sit between brand and switch.
+/* Header, four widths. From 1536px: brand, navigation centred on the page, theme switch with its words.
+   1200–1535px: the same, and the switch keeps only its icons. 1000–1199px: one row still; the links sit between brand and switch.
    Below 1000px: the links move into a side panel behind the menu button. */
 @media (max-width: 1199px) {
+  .brand-version { display: none; } /* room for the five links; the version is in the footer */
   .top { display: flex; gap: var(--kafka-space-16); }
   .main-nav { flex: 1; gap: var(--kafka-space-24); }
 }
@@ -78,9 +70,6 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
   .brand { margin-inline-end: auto; }
   .top-tools { gap: var(--kafka-space-8); }
 }
-@media (max-width: 479px) {
-  .brand-version { display: none; } /* the version is in the footer and in the menu */
-}
 
 /* The menu panel (a Drawer) */
 .menu-nav { display: flex; flex-direction: column; gap: var(--kafka-space-4); }
@@ -88,4 +77,5 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .menu-nav a:hover { background: var(--kafka-color-bg-sunken); }
 .menu-nav a[aria-current='page'] { background: var(--kafka-color-bg-inverse); color: var(--kafka-color-fg-inverse); }
 .menu-nav a:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
+.menu-tools { margin-top: var(--kafka-space-24); padding: var(--kafka-space-8) var(--kafka-space-12) 0; border-top: 1px solid var(--kafka-color-border-default); }
 .menu-version { margin: var(--kafka-space-24) 0 0; padding-top: var(--kafka-space-16); border-top: 1px solid var(--kafka-color-border-default); font: var(--kafka-font-size-12) var(--kafka-font-family-mono); color: var(--kafka-color-fg-muted); }

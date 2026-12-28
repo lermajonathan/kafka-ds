@@ -1,6 +1,6 @@
 /* Kafka · Author */
 import { type HTMLAttributes, type ReactNode } from 'react'
-import { cx } from './shared'
+import { cx, focus } from './shared'
 
 export interface AuthorProps extends HTMLAttributes<HTMLElement> {
   name: string
@@ -18,7 +18,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
 
 /** A byline: portrait or initials, name, role and an optional bio. The portrait is decorative because the name is right next to it. */
 export function Author({ name, role, image, href, bio, className, ...rest }: AuthorProps) {
-  const nameEl = href ? <a href={href} rel="author" className="text-(--kafka-author-name) underline underline-offset-4">{name}</a> : <span className="text-(--kafka-author-name)">{name}</span>
+  const nameEl = href ? <a href={href} rel="author" className={cx(focus, 'text-(--kafka-author-name) underline underline-offset-4')}>{name}</a> : <span className="text-(--kafka-author-name)">{name}</span>
   return (
     <div className={cx('flex flex-col gap-(--kafka-author-gap)', className)} {...rest}>
       <div className="flex items-center gap-(--kafka-author-gap)">

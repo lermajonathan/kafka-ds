@@ -1,4 +1,4 @@
-// Renders every registered example. `?theme=dark|light` forces a theme (the tests use it);
+// Renders every registered example. `?theme=dark|light` forces a theme and `?contrast=more` high contrast (the tests use both);
 // `?only=button` renders one component.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -9,6 +9,8 @@ import { registry } from '../examples'
 const params = new URLSearchParams(location.search)
 const theme = params.get('theme')
 if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
+const contrast = params.get('contrast')
+if (contrast === 'more' || contrast === 'normal') document.documentElement.dataset.contrast = contrast
 const only = params.get('only')
 
 function App() {

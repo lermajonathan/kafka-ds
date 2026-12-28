@@ -4,7 +4,7 @@ const comps = []
 const styles = await figma.getLocalEffectStylesAsync()
 const eff = styles.find((s) => /^Shadow\/md$/.test(s.name))
 const rule = { frame: true, name: 'Rule', height: 1, fillWidth: true, fill: P + 'rule', children: [] }
-const btn = (t, primary) => ({ frame: true, name: 'Button', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: primary ? B + 'primary/bg' : null, stroke: primary ? null : B + 'outline/border', sw: 1, children: [{ text: t, style: 'UI/Button', fill: primary ? B + 'primary/fg' : B + 'outline/fg' }] })
+const btn = (t, primary) => ({ frame: true, name: 'Button', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height', fill: primary ? B + 'primary/bg' : null, stroke: primary ? B + 'primary/edge' : B + 'outline/border', sw: primary ? 2 : 1, children: [{ text: t, style: 'UI/Button', fill: primary ? B + 'primary/fg' : B + 'outline/fg' }] })
 const header = (title, desc, tone, actions, toggle) => ({ frame: true, name: 'Header', dir: 'HORIZONTAL', align: 'CENTER', gap: P + 'header-gap', px: P + 'header-padding-x', py: P + 'header-padding-y', fillWidth: true, children: [
   { frame: true, name: 'Icon', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', width: 32, height: 32, wvar: P + 'icon-box', hvar: P + 'icon-box', radius: P + 'icon-radius', fill: P + 'icon/' + tone + '/bg', children: [{ icon: 'Clock', size: 16, fill: P + 'icon/' + tone + '/fg' }] },
   { frame: true, name: 'Titles', dir: 'VERTICAL', fillWidth: true, children: [

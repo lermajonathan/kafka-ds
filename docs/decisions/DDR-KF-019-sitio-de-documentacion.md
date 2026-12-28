@@ -2,6 +2,7 @@
 
 - **Estado:** aceptada · 2026-10-26
 - **Decide:** Jonathan Lerma (hito H7).
+- **Actualizada por:** [DDR-KF-023](DDR-KF-023-sitio-un-solo-lugar.md) (portada, páginas de componentes y tokens).
 
 ## Contexto
 

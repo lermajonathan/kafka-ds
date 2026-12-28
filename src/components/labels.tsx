@@ -63,6 +63,10 @@ export interface Labels {
   rangeEndDay: string
   chooseDateRange: string
   clearRange: string
+  /** Button that empties a search field. */
+  clearSearch: string
+  /** The link that goes past the menu to the content. */
+  skipToContent: string
   nextMonth: string
   /** Date picker. */
   openCalendar: string
@@ -123,6 +127,12 @@ export interface Labels {
   themeSystem: string
   themeLight: string
   themeDark: string
+  /** Contrast group of the reading settings. */
+  contrast: string
+  contrastSystem: string
+  contrastNormal: string
+  contrastMore: string
+  contrastHint: string
 }
 
 export const labelsEn: Labels = {
@@ -169,6 +179,8 @@ export const labelsEn: Labels = {
   rangeEndDay: 'end of the range',
   chooseDateRange: 'Choose a date range',
   clearRange: 'Clear dates',
+  clearSearch: 'Clear search',
+  skipToContent: 'Skip to content',
   nextMonth: 'Next month',
   openCalendar: 'Open calendar',
   confirm: 'Confirm',
@@ -213,6 +225,11 @@ export const labelsEn: Labels = {
   themeSystem: 'System',
   themeLight: 'Light',
   themeDark: 'Dark',
+  contrast: 'Contrast',
+  contrastSystem: 'Automatic',
+  contrastNormal: 'Normal',
+  contrastMore: 'High',
+  contrastHint: 'Automatic follows what your device asks for.',
 }
 
 export const labelsEs: Labels = {
@@ -259,6 +276,8 @@ export const labelsEs: Labels = {
   rangeEndDay: 'fin del rango',
   chooseDateRange: 'Elegir rango de fechas',
   clearRange: 'Borrar fechas',
+  clearSearch: 'Borrar la búsqueda',
+  skipToContent: 'Saltar al contenido',
   nextMonth: 'Mes siguiente',
   openCalendar: 'Abrir calendario',
   confirm: 'Confirmar',
@@ -303,6 +322,11 @@ export const labelsEs: Labels = {
   themeSystem: 'Sistema',
   themeLight: 'Claro',
   themeDark: 'Oscuro',
+  contrast: 'Contraste',
+  contrastSystem: 'Automático',
+  contrastNormal: 'Normal',
+  contrastMore: 'Alto',
+  contrastHint: 'Automático sigue lo que pide tu equipo.',
 }
 
 const LabelsContext = createContext<Labels>(labelsEn)

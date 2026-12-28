@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { buildSiteData } from '../scripts/site/data.mjs'
+import { buildTokenPage } from '../scripts/site/tokens.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const data = buildSiteData({ root })
@@ -36,11 +37,11 @@ for (const p of [...data.pages, ...data.components]) {
   check(!/roadmap|hoja de ruta|decisions\//i.test(p.html), `${p.path}: mentions the roadmap or links to the decisions`)
 }
 
-// Fixed pages.
-for (const p of ['getting-started', 'tokens']) check(data.pages.some((x) => x.path === p && /^<h1[ >]/.test(x.html)), `missing page ${p}`)
+// Fixed pages. The tokens page is drawn from the token files (below), so it brings no html.
+for (const p of ['getting-started']) check(data.pages.some((x) => x.path === p && /^<h1[ >]/.test(x.html)), `missing page ${p}`)
 
 // Every internal link lands on a page that exists; no raw .md links survive.
-const routes = new Set(['', ...data.pages.map((p) => p.path), 'components', ...data.components.map((c) => 'components/' + c.id)])
+const routes = new Set(['', ...data.pages.map((p) => p.path), 'components', 'tokens', ...data.components.map((c) => 'components/' + c.id)])
 const pages = [...data.pages, ...data.components]
 for (const p of pages) for (const m of p.html.matchAll(/href="([^"]+)"/g)) {
   const href = m[1]
@@ -53,6 +54,16 @@ for (const p of pages) for (const m of p.html.matchAll(/href="([^"]+)"/g)) {
 for (const p of pages) for (const m of p.html.matchAll(/<a [^>]*href="https?:[^>]*>/g)) check(/rel="noopener noreferrer"/.test(m[0]) && /target="_blank"/.test(m[0]), `${p.path ?? p.id}: external link must open in a new tab with rel="noopener noreferrer"`)
 // Code blocks keep their text escaped.
 for (const p of pages) check(!/<code[^>]*>[^<]*<[A-Z]/.test(p.html.replace(/<span[^>]*>|<\/span>/g, '')), `${p.path ?? p.id}: unescaped JSX inside <code>`)
+
+// Tokens page: every token, with the value the CSS will have, and nothing measured under its minimum.
+const tokens = buildTokenPage({ root })
+const valueOf = new Map(tokens.all.map((x) => [x[0], x]))
+check(tokens.all.length === data.counts.tokens && tokens.counts.reduce((a, b) => a + b) === data.counts.tokens, `tokens page: ${tokens.all.length} tokens, the home says ${data.counts.tokens}`)
+check(tokens.all.every((x) => x.slice(2).every((v) => !/\{|undefined|\[object/.test(v))), 'tokens page: a value was not resolved')
+check(valueOf.get('button.soft.bg')?.[3] !== '', 'tokens page: a component token must show the dark value it takes from its semantic one')
+check(tokens.contrast.length > 50 && tokens.contrast.every(([, , min, light, dark, high, highDark, minHigh]) => light >= min && dark >= min && high >= minHigh && highDark >= minHigh), 'tokens page: a published pair is under its minimum')
+check(Object.keys(tokens.colors).length > 25 && tokens.ramps.length === 7 && tokens.pages.length === 3, 'tokens page: colours, palettes or print pages are missing')
+for (const c of data.components) check(c.tokens.length > 0 || c.id === 'visually-hidden' || !/^\| `/m.test(c.html), `${c.id}: its tokens are missing`)
 
 check(data.version === JSON.parse(fs.readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')).version, `the site must show the version of the published packages, it shows ${data.version}`)
 check(data.counts.components === ids.length && data.counts.tokens > 1000, 'counts for the home page are missing')

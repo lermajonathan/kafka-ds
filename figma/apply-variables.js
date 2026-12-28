@@ -13,7 +13,7 @@ const all = await figma.variables.getLocalVariablesAsync()
 const colName = Object.fromEntries(cols.map((c) => [c.id, c.name])); colName[col.id] = col.name
 const byRef = new Map(all.map((v) => [`${colName[v.variableCollectionId]}/${v.name}`, v]))
 const created = [], updated = [], missing = [], conflicts = []
-for (const [name, t, scopes, light, dark, desc] of DATA.rows) {
+for (const [name, t, scopes, light, dark, desc, high, highDark] of DATA.rows) {
   const ref = `${col.name}/${name}`
   let v = byRef.get(ref)
   if (v && v.resolvedType !== TYPES[t]) { conflicts.push(ref); continue }
@@ -22,9 +22,10 @@ for (const [name, t, scopes, light, dark, desc] of DATA.rows) {
   v.setVariableCodeSyntax('WEB', `var(--kafka-${name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase().replace(/\//g, '-')})`)
   if (desc) v.description = desc
   const modes = DATA.modes
-  const vals = [light, dark === null || dark === undefined ? light : dark]
+  const second = dark === null || dark === undefined ? light : dark
+  const vals = [light, second, high ?? light, highDark ?? second] // Semantic: Light, Dark, High contrast, High contrast dark
   modes.forEach((m, i) => {
-    const raw = vals[Math.min(i, 1)]
+    const raw = vals[i]
     if (typeof raw === 'string' && raw.startsWith('@')) {
       const target = byRef.get(raw.slice(1))
       if (!target) { missing.push(`${ref} → ${raw.slice(1)}`); return }

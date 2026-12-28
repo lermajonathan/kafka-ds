@@ -129,10 +129,12 @@ Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). 
 | `button.primary.bg-hover` | `{color.bg.brand-hover}` |
 | `button.primary.fg` | `{color.fg.on-brand}` |
 | `button.primary.bg-active` | `{color.bg.brand-active}` |
+| `button.primary.edge` | `{color.border.on-brand}` |
 | `button.soft.bg` | `{color.bg.sunken}` |
 | `button.soft.fg` | `{color.fg.default}` |
 | `button.soft.bg-hover` | `{color.bg.sunken-hover}` |
 | `button.soft.bg-active` | `{color.bg.sunken-active}` |
+| `button.soft.edge` | `{color.border.on-sunken}` |
 | `button.outline.border` | `{color.border.strong}` |
 | `button.outline.fg` | `{color.fg.default}` |
 | `button.outline.bg-hover` | `{color.bg.hover}` |

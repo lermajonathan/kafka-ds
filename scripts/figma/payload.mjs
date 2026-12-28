@@ -1,5 +1,5 @@
 // Figma payload: turns tokens/*.json into the variable collections of the Kafka Figma library.
-//   Primitives (1 mode: Value, hidden scopes)  ·  Semantic (Light / Dark)  ·  Components (aliases only; follows Semantic's mode)
+//   Primitives (1 mode: Value, hidden scopes)  ·  Semantic (Light / Dark / High contrast / High contrast dark, DDR-KF-021)  ·  Components (aliases only; follows Semantic's mode)
 //   Typography (one mode per font set, DDR-KF-020: Literata, Fraunces): family, size, weight, leading and tracking of each role
 // Shadow and gradient tokens are not variables: they become effect and paint styles. Text styles bind to Typography; what Figma cannot
 // bind (capitals, the optical size axis) is not in the payload.
@@ -10,9 +10,11 @@ const REF = /^\{([^}]+)\}$/
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 const TIERS = [
   { tier: 'primitives', name: 'Primitives', modes: ['Value'] },
-  { tier: 'semantic', name: 'Semantic', modes: ['Light', 'Dark'] },
+  { tier: 'semantic', name: 'Semantic', modes: ['Light', 'Dark', 'High contrast', 'High contrast dark'] },
   { tier: 'components', name: 'Components', modes: ['Default'] },
 ]
+// Figma mode → modes of the token files it reads first; what a token does not set comes from its base value, as in the CSS.
+const MODE_KEYS = { Dark: ['dark'], 'High contrast': ['high-contrast'], 'High contrast dark': ['high-contrast-dark', 'dark'] }
 const STYLE_TYPES = new Set(['typography', 'shadow', 'gradient'])
 
 function loadTokens() {
@@ -22,7 +24,7 @@ function loadTokens() {
     if ('$value' in node) {
       // A few primitive groups (the status hues) inherit no $type; the root name tells.
       const inferred = t ?? (path[0] === 'color' ? 'color' : undefined)
-      tokens.set(path.join('.'), { key: path.join('.'), path, tier, type: inferred, value: node.$value, dark: node.$extensions?.['kafka.modes']?.dark, description: node.$description })
+      tokens.set(path.join('.'), { key: path.join('.'), path, tier, type: inferred, value: node.$value, modes: node.$extensions?.['kafka.modes'] ?? {}, description: node.$description })
       return
     }
     for (const [k, v] of Object.entries(node)) if (!k.startsWith('$') && v && typeof v === 'object') walk(v, [...path, k], tier, t)
@@ -57,12 +59,14 @@ function literal(type, raw) {
 
 // The role word nearest the end of the name decides: "option-hover-bg" → fill, "checked-fg" → text, "invalid-border" → stroke.
 // Modifiers (hover, brand, selected, checked…) carry no role and are skipped.
-const STROKE_WORDS = new Set(['border', 'stroke', 'outline', 'ring', 'rule', 'line', 'separator', 'divider', 'arc', 'focus'])
+const STROKE_WORDS = new Set(['border', 'stroke', 'outline', 'edge', 'ring', 'rule', 'line', 'separator', 'divider', 'arc', 'focus'])
 const TEXT_WORDS = new Set(['fg', 'text', 'attribution', 'credit', 'name', 'role', 'bio', 'hint', 'error', 'required', 'description', 'legend', 'direction', 'value', 'current', 'caption', 'title', 'label', 'link', 'dropcap', 'ellipsis', 'empty', 'weekday', 'action', 'icon', 'placeholder', 'subtitle', 'body', 'meta', 'message', 'number', 'count', 'ink', 'muted', 'soft', 'heading'])
 const FILL_WORDS = new Set(['bg', 'surface', 'fill', 'track', 'thumb', 'rail', 'scrim', 'overlay', 'page', 'sunken', 'shimmer', 'shine', 'dot', 'tone', 'status', 'handle', 'bar', 'highlight', 'indicator', 'glow', 'range', 'mark', 'progress', 'cover', 'facade'])
 function colorScopes(path) {
   const words = path.flatMap((seg) => seg.split('-')).reverse()
   if (path[0] === 'color' && path[1] === 'shadow') return ['EFFECT_COLOR']
+  if (path[0] === 'color' && path[1] === 'border') return ['STROKE_COLOR'] // also `on-sunken`, whose last word names the fill it closes
+  if (path.join('.') === 'search-field.status') return ['TEXT_FILL', 'SHAPE_FILL'] // a line of text, not a status fill
   for (const w of words) {
     if (w === 'shadow') return ['EFFECT_COLOR']
     if (STROKE_WORDS.has(w)) return ['STROKE_COLOR']
@@ -155,7 +159,7 @@ export function buildPayload() {
         return { value: end.path[0] === 'opacity' ? Math.round(value * 10000) / 100 : value } // Figma binds opacity as a percentage
       }
       const values = {}
-      for (const mode of modes) values[mode] = valueFor(mode === 'Dark' && tok.dark !== undefined ? tok.dark : tok.value)
+      for (const mode of modes) values[mode] = valueFor((MODE_KEYS[mode] ?? []).map((k) => tok.modes[k]).find((v) => v !== undefined) ?? tok.value)
       const scopes = tier === 'primitives' ? [] : lit.type === 'COLOR' ? colorScopes(tok.path) : lit.type === 'FLOAT' ? floatScopes(tok.path, end.type) : end.type === 'fontFamily' ? ['FONT_FAMILY'] : []
       const v = { name: tok.path.join('/'), type: lit.type, scopes, syntax: `var(--kafka-${kebab(tok.path.join('-'))})`, values }
       if (tok.description && tier !== 'components') v.description = tok.description

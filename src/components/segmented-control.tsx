@@ -67,7 +67,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, l
                 ? cx('min-h-(--kafka-segmented-control-item-min-height-sm)', iconOnly && 'min-w-(--kafka-segmented-control-item-min-height-sm)')
                 : cx('min-h-(--kafka-segmented-control-item-min-height)', iconOnly && 'min-w-(--kafka-segmented-control-item-min-height)'),
               active
-                ? 'border-(--kafka-segmented-control-active-border) bg-(--kafka-segmented-control-active-bg) text-(--kafka-segmented-control-active-fg)'
+                ? 'kafka-chosen border-(--kafka-segmented-control-active-border) bg-(--kafka-segmented-control-active-bg) text-(--kafka-segmented-control-active-fg)'
                 : 'border-transparent text-(--kafka-segmented-control-fg) hover:text-(--kafka-segmented-control-fg-hover)',
             )}
           >

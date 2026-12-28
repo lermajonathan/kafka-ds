@@ -35,7 +35,7 @@ export function Pagination({ page, pageCount, onPageChange, hrefFor, siblings = 
   const labels = useLabels()
   const item = 'kafka-type-pagination-type inline-flex size-(--kafka-pagination-item-size) items-center justify-center rounded-(--kafka-pagination-radius) no-underline'
   const go = (p: number, content: ReactNode, name: string, current = false, disabled = false) => {
-    const cls = cx(focus, item, current ? 'bg-(--kafka-pagination-current-bg) font-bold text-(--kafka-pagination-current-fg)' : 'text-(--kafka-pagination-fg) hover:bg-(--kafka-pagination-hover-bg)', disabled && 'pointer-events-none opacity-(--kafka-pagination-disabled-opacity)')
+    const cls = cx(focus, item, current ? 'kafka-chosen bg-(--kafka-pagination-current-bg) font-bold text-(--kafka-pagination-current-fg)' : 'text-(--kafka-pagination-fg) hover:bg-(--kafka-pagination-hover-bg)', disabled && 'pointer-events-none opacity-(--kafka-pagination-disabled-opacity)')
     if (hrefFor && !disabled) return <a href={hrefFor(p)} aria-label={name} aria-current={current ? 'page' : undefined} className={cls}>{content}</a>
     return <button type="button" aria-label={name} aria-current={current ? 'page' : undefined} disabled={disabled} onClick={() => onPageChange?.(p)} className={cx(cls, 'cursor-pointer')}>{content}</button>
   }

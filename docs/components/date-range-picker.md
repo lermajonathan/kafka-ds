@@ -25,6 +25,17 @@ import { DateRangePicker } from '@kafka-ds/react'
 A button that shows the chosen range and opens the calendar in a popover. The popover closes when the second day is chosen; Escape closes it and returns focus to the button. `onValueChange` is only called with a complete range or with an empty one, never half-picked. Presets are shortcuts to common ranges.
 
 ```tsx
+function Demo({ initial = { start: null, end: null } as DateRange, narrow = false }) {
+  const [range, setRange] = useState<DateRange>(initial)
+  return (
+    <div className={narrow ? 'max-w-60' : 'max-w-md'}>
+      <Field label="Fechas del taller" hint="Elige el primer y el último día.">
+        <DateRangePicker value={range} onValueChange={setRange} defaultMonth="2026-11-01" presets={PRESETS} />
+      </Field>
+    </div>
+  )
+}
+
 <Demo />
 ```
 

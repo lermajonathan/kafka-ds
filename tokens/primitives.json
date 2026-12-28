@@ -209,6 +209,10 @@
       "scrim-dark": {
         "$value": "#000000b3",
         "$description": "Velo en oscuro: negro al 70 %, para separar el modal de una página ya oscura."
+      },
+      "none": {
+        "$value": "#00000000",
+        "$description": "Nada: un filo que solo aparece en alto contraste."
       }
     }
   },
@@ -498,6 +502,16 @@
         "spread": "0px",
         "color": "{color.shadow.strong}"
       }
+    },
+    "none": {
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px",
+        "color": "{color.overlay.none}"
+      },
+      "$description": "Sin sombra. En alto contraste los filos separan las superficies."
     },
     "glow": {
       "$value": {

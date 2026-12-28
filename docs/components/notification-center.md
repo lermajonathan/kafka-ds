@@ -24,6 +24,19 @@ import { NotificationCenter } from '@kafka-ds/react'
 The bell's name includes the count. The page owns the list, what "read" means and what dismissing does.
 
 ```tsx
+function Demo() {
+  const [items, setItems] = useState(initial)
+  return (
+    <NotificationCenter
+      items={items}
+      onRead={(id) => setItems((all) => all.map((n) => (n.id === id ? { ...n, read: true } : n)))}
+      onReadAll={() => setItems((all) => all.map((n) => ({ ...n, read: true })))}
+      onDismiss={(id) => setItems((all) => all.filter((n) => n.id !== id))}
+      footer={<Button variant="outline" block>Ver todas</Button>}
+    />
+  )
+}
+
 <Demo />
 ```
 
