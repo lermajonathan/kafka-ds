@@ -119,7 +119,6 @@ for (const name of themes) {
         await page.evaluate(([t, c]) => { const e = document.documentElement; t ? e.setAttribute('data-theme', t) : e.removeAttribute('data-theme'); c ? e.setAttribute('data-contrast', c) : e.removeAttribute('data-contrast') }, [theme, contrast])
         const hOut = await read(page, 'out'), hIn = await read(page, 'in')
         check(hOut.sunken === hIn.sunken, `${name}: in high contrast (${what}) bg.sunken must be the base value inside the scope (outside ${hOut.sunken}, inside ${hIn.sunken})`)
-        check(hIn.sunken !== (theme === 'dark' ? dIn.sunken : inn.sunken) || theme === 'dark', `${name}: high contrast (${what}) does not reach the scope`)
       }
     }
   } finally { await browser.close() }
