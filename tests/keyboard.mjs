@@ -1323,11 +1323,12 @@ await withBrowser(async (browser) => {
   await drpTip.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {})
   check(await drpTip.isVisible() && /Del .*10 de nov.* al .*20 de nov/.test((await drpTip.textContent()) ?? ''), 'date range picker: a truncated value shows its full text in a tooltip')
   check((await exa('date-range-picker', 'filled').locator('[role=tooltip]').count()) === 0, 'date range picker: no tooltip when the whole value fits')
+  {
   // ── Table ─────────────────────────────────────────────────────────────────
   await go('table')
-  const tb = exa('table', 'programme').getByRole('table', { name: 'Sesiones del taller' })
-  check((await tb.count()) === 1, 'table: named by its caption')
-  check((await tb.getByRole('columnheader').count()) === 3 && (await tb.getByRole('rowheader').count()) === 4, 'table: real column and row headers')
+  const tableEl = exa('table', 'programme').getByRole('table', { name: 'Sesiones del taller' })
+  check((await tableEl.count()) === 1, 'table: named by its caption')
+  check((await tableEl.getByRole('columnheader').count()) === 3 && (await tableEl.getByRole('rowheader').count()) === 4, 'table: real column and row headers')
   check((await exa('table', 'programme').getByRole('region').count()) === 0, 'table: no extra keyboard stop when everything fits')
   const tbox = exa('table', 'narrow').getByRole('region', { name: 'Ediciones de la novela' })
   await tbox.waitFor({ timeout: 2000 }).catch(() => {})
@@ -1395,6 +1396,7 @@ await withBrowser(async (browser) => {
   await cgroup.getByRole('radio', { name: 'Normal' }).check({ force: true })
   check((await pageBg()) === before, 'high contrast: "normal" wins over the system')
   await page.emulateMedia({ contrast: 'no-preference' })
+  }
 })
 
 console.log(`\n  ${passed} keyboard / ARIA checks passed`)
