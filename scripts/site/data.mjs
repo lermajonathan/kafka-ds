@@ -65,7 +65,7 @@ function render(file, text) {
     seen.set(heading, n)
     const label = `Tabla: ${heading}${n > 1 ? ` (${n})` : ''}`
     return `<div class="table-wrap" role="region" aria-label="${escapeHtml(label)}" tabindex="0"><table>`
-  }).replace(/<\/table>/g, '</table></div>')
+  }).replace(/<\/table>/g, '</table></div>').replace(/<th>/g, '<th scope="col">')
 }
 
 /** In a component page's "Examples" section, marks where each live example goes: just before the code that prints it. */

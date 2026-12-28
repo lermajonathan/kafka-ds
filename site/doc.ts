@@ -38,7 +38,7 @@ export function splitDetail(html: string): { importLine: string | null; body: st
 /** The props table keeps its content as generated, in English, under Spanish headers. */
 export const propsInSpanish = (html: string) =>
   html
-    .replace('<th>Prop</th>', '<th>Propiedad</th>').replace('<th>Type</th>', '<th>Tipo</th>').replace('<th>Default</th>', '<th>Por defecto</th>').replace('<th>Description</th>', '<th>Descripción</th>')
+    .replace('>Prop</th>', '>Propiedad</th>').replace('>Type</th>', '>Tipo</th>').replace('>Default</th>', '>Por defecto</th>').replace('>Description</th>', '>Descripción</th>')
     .replace(/<\/code> \(required\)<\/td>/g, '</code> <span class="c-required">obligatoria</span></td>')
 
 /** The sections of a component page by their English title, lower-cased: 'examples', 'when to use it', 'props'… The page gives them its own Spanish titles. */
