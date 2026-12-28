@@ -32,7 +32,7 @@
 .p-doc .doc > :first-child { margin-top: 0; }
 .p-doc .doc > h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
 .p-doc h3 { font-size: 1.375rem; font-weight: 600; margin: 2rem 0 0.5rem; }
-.p-doc .doc blockquote:not(figure > *) { border-inline-start-color: var(--kafka-color-border-brand); font-style: italic; font-size: 1.1875rem; color: var(--kafka-color-fg-default); }
+.p-doc .doc blockquote:not(figure > *, [data-kafka-theme] *) { border-inline-start-color: var(--kafka-color-border-brand); font-style: italic; font-size: 1.1875rem; color: var(--kafka-color-fg-default); }
 .p-doc pre { background: var(--l-ink); border: 0; color: var(--kafka-color-ink-50); }
 .p-doc pre code { color: inherit; background: none; }
 .p-doc .table-wrap { background: var(--kafka-color-bg-surface); }

@@ -169,7 +169,7 @@ function AllTokens() {
       </div>
       {shown.length > 0 && (
         <Table
-          caption="Todos los tokens"
+          caption="Lista de tokens"
           hideCaption
           minWidth="44rem"
           columns={[{ key: 'name', header: 'Token', width: '36%' }, { key: 'light', header: 'Claro', width: '25%' }, { key: 'dark', header: 'Oscuro', width: '25%' }, { key: 'level', header: 'Nivel' }]}

@@ -215,7 +215,7 @@ try {
   const fams = page.getByRole('navigation', { name: 'Familias' })
   check(await cat.count() === 1, 'catalogue: needs one search field named "Buscar un componente"')
   check((await status.innerText()) === `${N} componentes` && await cards.count() === N, `catalogue: all of them on one page, status was "${await status.innerText()}" with ${await cards.count()} cards`)
-  check(await page.locator('main h2').count() === families.length, 'catalogue: one heading per family')
+  check(await page.locator('main h2:not([data-thumb] h2)').count() === families.length, 'catalogue: one heading per family')
   check((await page.locator('main h2').first().innerText()) === 'Lectura', 'catalogue: reading comes first')
   const reading = families.find((f) => f.name === 'Reading').ids.length
   await fams.getByRole('button', { name: /^Lectura/ }).click()
@@ -345,7 +345,8 @@ try {
   check(JSON.stringify(await tabs.getByRole('button').allInnerTexts()) === JSON.stringify(['Ejemplos', 'Uso', 'Propiedades', 'Accesibilidad', 'Tokens']), 'component: five sections, always the same')
   await tabs.getByRole('button', { name: 'Propiedades' }).click()
   check(await page.evaluate(() => { const r = document.getElementById('propiedades').getBoundingClientRect(); return r.top >= 0 && r.top < 300 }), 'component: a tab brings its section to the top')
-  check(await detail.getByRole('columnheader', { name: 'Propiedad' }).count() === 1, 'component: the props table has its headers in Spanish')
+  const propHeads = await detail.locator('.c-props').getByRole('columnheader').allInnerTexts()
+  check(JSON.stringify(propHeads) === JSON.stringify(['Propiedad', 'Tipo', 'Por defecto', 'Descripción']), `component: the props table has its headers in Spanish, found ${propHeads.join(' | ')}`)
   const tokenRow = detail.getByRole('table', { name: 'Tokens de Chip' }).getByRole('row', { name: /chip\.selected-bg/ })
   check(/#[0-9a-f]{6}/.test(await tokenRow.innerText()), 'component: each token shows its value')
   check(await detail.getByRole('navigation', { name: 'Anterior y siguiente' }).getByRole('link').count() >= 1, 'component: previous and next inside the family')
@@ -373,7 +374,7 @@ try {
   await page.locator('.c-filter').getByRole('button', { name: /^Todos/ }).click()
   check((await found.innerText()) === `Mostrando 20 de ${dots(counts.tokens)}`, `tokens: "Todos" lists them all, status was "${await found.innerText()}"`)
   await find.fill('button.soft.bg')
-  const soft = page.getByRole('table', { name: 'Todos los tokens' }).getByRole('row', { name: /button\.soft\.bg / })
+  const soft = page.getByRole('table', { name: 'Lista de tokens' }).getByRole('row', { name: /button\.soft\.bg / })
   check(new Set((await soft.innerText()).match(/#[0-9a-f]{6}/g)).size === 2, 'tokens: a component token shows its light and its dark value')
   await find.fill('#d4af37')
   check(/Mostrando \d+ de \d+/.test(await found.innerText()), 'tokens: it finds by value')
@@ -470,8 +471,11 @@ try {
   check(await themeWidth() < 56, 'header at 1280 px: with five links the theme switch keeps only its icons')
   await page.setViewportSize({ width: 1440, height: 900 })
   await go('')
-  check(await themeWidth() > 64, 'header at 1440 px: the theme switch shows its words')
   check(await centred() <= 24, `header at 1440 px: the navigation is ${await centred()}px off the centre`)
+  await page.setViewportSize({ width: 1536, height: 900 })
+  await go('')
+  check(await themeWidth() > 64, 'header at 1536 px: the theme switch shows its words')
+  check(await centred() <= 24, `header at 1536 px: the navigation is ${await centred()}px off the centre`)
   for (const width of [1000, 1100, 1200]) {
     await page.setViewportSize({ width, height: 800 })
     await go('')
@@ -525,6 +529,11 @@ try {
   const c0 = await c2.boundingBox(); await c2.hover(); await page.waitForTimeout(500); const c1 = await c2.boundingBox()
   check(c0 !== null && c1 !== null && Math.abs(c1.y - c0.y) < 1, 'reduced motion: the cards do not move')
   await page.mouse.move(0, 0)
+
+  // The page's own style for quotations must not reach the ones a theme draws on its dark band (axe calls equal colours "incomplete")
+  await go('/altazor')
+  const quote = await page.locator('.kafka-altazor-quotes blockquote').first().evaluate((q) => ({ text: getComputedStyle(q).color, band: getComputedStyle(q.closest('.kafka-altazor-quotes')).color }))
+  check(quote.text === quote.band, `altazor: the quotations keep the colour of their band (${quote.text}, ${quote.band})`)
 
   // axe + mobile overflow, light and dark
   const audited = ['', '/getting-started', '/components', '/components/chip', '/components/button', '/components/table', '/typography', '/tokens', '/altazor', '/nope']
