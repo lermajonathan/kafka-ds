@@ -1,10 +1,9 @@
 // Inner pages in the home's language: breadcrumb and search, a large title, an index of the page on the side, wide reading column.
 import { useMemo, type ReactNode } from 'react'
-import data, { pageLoaders } from 'virtual:kafka-site'
+import { pageLoaders } from 'virtual:kafka-site'
 import { href } from './router'
-import { familyName } from './names'
 import { takeTitle, withIds, type Heading } from './doc'
-import { Html, Loading, LoadFailed, PageSearch, byId, useActive, useLoaded } from './parts'
+import { Html, Loading, LoadFailed, PageSearch, useActive, useLoaded } from './parts'
 
 export interface Crumb { label: string; route?: string }
 
@@ -37,17 +36,24 @@ function Toc({ headings }: { headings: Heading[] }) {
 
 interface PageProps { crumbs: Crumb[]; eyebrow: string; title: string; lead?: ReactNode; headings?: Heading[]; next?: ReactNode; children: ReactNode }
 
+/** The head every inner page shares: where it is, its title in large type and one line. */
+export function PageHead({ crumbs, eyebrow, title, lead, tools }: { crumbs: Crumb[]; eyebrow?: string; title: string; lead?: ReactNode; tools?: ReactNode }) {
+  return (
+    <header className="p-head" data-page-head>
+      <div className="p-top"><Crumbs items={crumbs} />{tools}</div>
+      {eyebrow && <p className="l-mono l-accent">{eyebrow}</p>}
+      <div className="p-title-row">
+        <h1 data-long={title.length > 28 ? '' : undefined}>{title}</h1>
+        {lead && <p className="p-lead">{lead}</p>}
+      </div>
+    </header>
+  )
+}
+
 export function InnerPage({ crumbs, eyebrow, title, lead, headings = [], next, children }: PageProps) {
   return (
     <div className="landing inner">
-      <header className="p-head" data-page-head>
-        <div className="p-top"><Crumbs items={crumbs} /><PageSearch /></div>
-        <p className="l-mono l-accent">{eyebrow}</p>
-        <div className="p-title-row">
-          <h1 data-long={title.length > 28 ? '' : undefined}>{title}</h1>
-          {lead && <p className="p-lead">{lead}</p>}
-        </div>
-      </header>
+      <PageHead crumbs={crumbs} eyebrow={eyebrow} title={title} lead={lead} tools={<PageSearch />} />
       <div className="p-body">
         <Toc headings={headings} />
         <div className="p-main">
@@ -64,7 +70,7 @@ export function DocPage({ route, crumbs, eyebrow, title, next }: { route: string
   const { value, failed } = useLoaded(route, pageLoaders[route])
   const parsed = useMemo(() => {
     if (value === null) return null
-    const t = takeTitle(value)
+    const t = takeTitle(value.html)
     return { title: t.title, ...withIds(t.rest) }
   }, [value])
   return (
@@ -80,25 +86,6 @@ export function NextBand({ label, title, to, action }: { label: string; title: s
       <div><p className="l-mono">{label}</p><p className="p-next-title">{title}</p></div>
       <a className="l-btn l-btn-gold" href={href(to)}>{action}</a>
     </section>
-  )
-}
-
-export function ComponentsIndex() {
-  const headings = data.families.map((f) => ({ id: 'fam-' + f.name, text: familyName(f.name) }))
-  return (
-    <InnerPage crumbs={[{ label: 'Inicio', route: '' }, { label: 'Componentes' }]} eyebrow="Catálogo" title="Componentes" headings={headings} lead={`${data.counts.components} componentes, una página cada uno. La documentación de cada componente está en inglés.`}>
-      {data.families.map((f) => (
-        <section key={f.name} aria-labelledby={'fam-' + f.name} className="p-family">
-          <h2 id={'fam-' + f.name}>{familyName(f.name)} <span className="l-mono l-muted">{f.ids.length}</span></h2>
-          <ul className="cards">
-            {f.ids.map((id) => {
-              const c = byId.get(id)!
-              return <li key={id}><a href={href(c.path)}>{c.name}</a><span>{c.summary}</span></li>
-            })}
-          </ul>
-        </section>
-      ))}
-    </InnerPage>
   )
 }
 

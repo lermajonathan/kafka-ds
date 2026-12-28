@@ -6,6 +6,7 @@ import './fonts.css'
 import './site.css'
 import './home.css'
 import './inner.css'
+import './pages.css'
 import { App } from './app'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

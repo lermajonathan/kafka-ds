@@ -7,32 +7,21 @@ import { familyName } from './names'
 import type { Heading } from './doc'
 
 export const byId = new Map(data.components.map((c) => [c.id, c]))
-export const familyOf = new Map(data.families.flatMap((f) => f.ids.map((id) => [id, f.name] as const)))
 
 /** Everything a reader can look for: components (with their family) and the fixed pages. */
 const searchOptions = [
   ...data.pages.map((p) => ({ value: p.path, label: p.title })),
+  { value: 'components', label: 'Componentes' },
   { value: 'typography', label: 'Tipografía' },
+  { value: 'tokens', label: 'Tokens' },
   ...data.families.flatMap((f) => f.ids.map((id) => ({ value: 'components/' + id, label: `${byId.get(id)!.name} · ${familyName(f.name)}` }))),
 ]
-const componentOptions = data.families.flatMap((f) => f.ids.map((id) => ({ value: 'components/' + id, label: `${byId.get(id)!.name} · ${familyName(f.name)}` })))
 
 export function PageSearch() {
   return (
     <div className="search p-search">
       <Field label="Buscar en la documentación">
         <Combobox options={searchOptions} value={null} placeholder="Buscar…" onValueChange={(route) => route !== null && navigate(route)} />
-      </Field>
-    </div>
-  )
-}
-
-/** The catalog's own search, shown above a component's detail: it opens another component. */
-export function CatalogSearch() {
-  return (
-    <div className="catalog-search">
-      <Field label="Buscar componente">
-        <Combobox options={componentOptions} value={null} placeholder="Prueba con «quote» o «tabs»" onValueChange={(route) => route !== null && navigate(route)} />
       </Field>
     </div>
   )

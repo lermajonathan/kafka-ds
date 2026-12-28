@@ -2,7 +2,7 @@
 // data-contrast="more" and, unless the page says data-contrast="normal", from the reader's system (prefers-contrast: more).
 // Pure Node: reads what `pnpm tokens` writes. The ratios themselves are checked by tests/contrast.mjs.
 import fs from 'node:fs'
-import { resolve, ratio } from './contrast.mjs'
+import { resolve, ratio } from '../scripts/contrast.mjs'
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
 const failures = []

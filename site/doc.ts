@@ -35,6 +35,16 @@ export function splitDetail(html: string): { importLine: string | null; body: st
   return { importLine: pre ? text(pre[0]) : null, body: at < 0 ? '' : html.slice(at) }
 }
 
-/** The tab names of a component page, in Spanish; the documentation itself stays in English. */
-const TAB_ES: Record<string, string> = { examples: 'Ejemplos', 'when to use it': 'Cuándo usarlo', 'when not to': 'Cuándo no', props: 'Propiedades', accessibility: 'Accesibilidad', content: 'Contenido', tokens: 'Tokens', related: 'Relacionados' }
-export const tabName = (h: string) => TAB_ES[h.toLowerCase()] ?? h
+/** The props table keeps its content as generated, in English, under Spanish headers. */
+export const propsInSpanish = (html: string) =>
+  html
+    .replace('<th>Prop</th>', '<th>Propiedad</th>').replace('<th>Type</th>', '<th>Tipo</th>').replace('<th>Default</th>', '<th>Por defecto</th>').replace('<th>Description</th>', '<th>Descripción</th>')
+    .replace(/<\/code> \(required\)<\/td>/g, '</code> <span class="c-required">obligatoria</span></td>')
+
+/** The sections of a component page by their English title, lower-cased: 'examples', 'when to use it', 'props'… The page gives them its own Spanish titles. */
+export function sectionsOf(html: string): Map<string, string> {
+  const parts = html.split(/<h2>([\s\S]*?)<\/h2>/)
+  const out = new Map<string, string>()
+  for (let i = 1; i < parts.length; i += 2) out.set(text(parts[i]!).toLowerCase(), parts[i + 1]!.trim())
+  return out
+}

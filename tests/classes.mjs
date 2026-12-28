@@ -15,7 +15,7 @@ if (!css) { console.log(`✗ No stylesheet in ${cssDir}. Build first.`); process
 const selectors = new Set([...css.matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => m[1].replace(/\\([0-9a-f]{1,6}) ?/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1')))
 const declared = new Set([...css.matchAll(/(--kafka-[\w-]+)\s*:/g)].map((m) => m[1]))
 // Hooks with no screen style of their own (the print module, the tests and apps use them), and Tailwind's own markers.
-const HOOKS = new Set(['peer', 'group', 'kafka-count-badge', 'kafka-alert-title', 'kafka-panel', 'kafka-pull-quote', 'kafka-split-button', 'kafka-verse'])
+const HOOKS = new Set(['peer', 'group', 'kafka-count-badge', 'kafka-alert-title', 'kafka-panel', 'kafka-pull-quote', 'kafka-split-button', 'kafka-verse', 'menu-panel'])
 // Variables a component reads with a fallback and nobody has to declare.
 const OPTIONAL = new Set(['--kafka-reading-serif-family'])
 const isUtility = (c) => /^(?:[a-z][\w-]*(?:\[[^\]]*\])?:)*-?[a-z][\w-]*(?:[-.](?:\([^)]*\)|\[[^\]]*\]|[\w./%-]+))*$/i.test(c)
@@ -25,9 +25,9 @@ let classes = 0, vars = 0
 for (const dir of dirs) for (const file of files(dir, /\.tsx?$/)) {
   const src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
   // Variables, wherever they are named. One built from parts (`--kafka-${…}`) cannot be checked here.
-  for (const [, name] of src.matchAll(/(--kafka-[\w-]*\w)(?![\w-]*\$\{)/g)) {
+  for (const [, name] of src.matchAll(/(--kafka-[\w-]*\w)(?![\w-]*(?:\$\{|-\*))/g)) {
     vars++
-    if (!declared.has(name) && !OPTIONAL.has(name) && !new RegExp(`['"\`]${name}['"\`]\\s*[\\]:]|setProperty\\(\\s*['"\`]${name}`).test(src)) failures.push(`${file}: ${name} is not declared in the stylesheet`)
+    if (!declared.has(name) && !OPTIONAL.has(name) && !new RegExp(`['"\`]${name}['"\`](?: as string)?\\s*[\\]:]|setProperty\\(\\s*['"\`]${name}`).test(src)) failures.push(`${file}: ${name} is not declared in the stylesheet`)
   }
   // Classes: the strings of className="…", className={…} and cx(…)
   const strings = [
@@ -41,7 +41,7 @@ for (const dir of dirs) for (const file of files(dir, /\.tsx?$/)) {
     }),
   ]
   for (const c of new Set(strings.flatMap((s) => s.split(/\s+/)).filter(Boolean))) {
-    if (HOOKS.has(c) || !isUtility(c)) continue
+    if (HOOKS.has(c) || c.endsWith('-') || !isUtility(c)) continue // 'name-' + variant is completed at run time
     classes++
     if (!selectors.has(c)) failures.push(`${file}: the class "${c}" does not exist`)
   }

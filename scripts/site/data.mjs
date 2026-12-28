@@ -6,9 +6,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { Marked } from 'marked'
+import { loadTokens, tokensOf } from './tokens.mjs'
 
 const REPO = 'https://github.com/lermajonathan/kafka-ds'
-const FIXED = { 'docs/getting-started.md': 'getting-started', 'docs/tokens.md': 'tokens' }
+const FIXED = { 'docs/getting-started.md': 'getting-started', 'docs/tokens.md': 'tokens' } // the tokens page is drawn from the data (scripts/site/tokens.mjs); its route is kept here for the links
 
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const stripTags = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
@@ -85,12 +86,15 @@ const firstParagraph = (html) => stripTags((html.match(/<\/h1>\s*<p>([\s\S]*?)<\
 export function buildSiteData({ root }) {
   const pkg = JSON.parse(read(root, 'packages/react/package.json')) // the version people install, not the private repo's
 
+  const tokenSet = loadTokens(root)
   const componentFiles = fs.readdirSync(path.join(root, 'docs/components')).filter((f) => f.endsWith('.md') && f !== 'README.md').sort()
   const components = componentFiles.map((f) => {
     const file = `docs/components/${f}`
     const html = addLiveMarkers(render(file, read(root, file)))
     const id = f.slice(0, -3)
-    return { id, path: 'components/' + id, name: h1(html), summary: firstParagraph(html), html }
+    // An example that fixes ids or holds the page's own provider can be on the page only once: the component's page does not repeat it.
+    const once = /\sid="|<ThemeProvider/.test(read(root, `examples/${id}.tsx`))
+    return { id, path: 'components/' + id, name: h1(html), summary: firstParagraph(html), once, tokens: tokensOf(tokenSet, id), html }
   })
 
   // Families come from the index: "## Actions" followed by a table of [`Name`](id.md) rows.
@@ -101,7 +105,7 @@ export function buildSiteData({ root }) {
     if (ids.length) families.push({ name, ids })
   }
 
-  const pages = Object.entries(FIXED).map(([file, route]) => {
+  const pages = Object.entries(FIXED).filter(([, route]) => route !== 'tokens').map(([file, route]) => {
     const html = render(file, read(root, file))
     return { path: route, title: h1(html), html }
   })

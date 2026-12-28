@@ -3,6 +3,12 @@
 import fs from 'node:fs'
 import { spawn } from 'node:child_process'
 import { chromium } from 'playwright'
+import { buildSiteData } from '../scripts/site/data.mjs'
+
+// The numbers the pages show come from the same place the site takes them, so adding a component or a token breaks nothing here.
+const { counts, families } = buildSiteData({ root: new URL('..', import.meta.url).pathname })
+const N = counts.components
+const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
 const PORT = Number(process.env.KAFKA_SITE_PORT ?? 4174)
 const ORIGIN = `http://localhost:${PORT}`
@@ -32,7 +38,7 @@ try {
   // Home
   await go('')
   check((await page.locator('main h1').innerText()).trim() === 'La página, medida al milímetro.', `home: h1 was "${await page.locator('main h1').innerText()}"`)
-  check(/70\s+componentes/i.test(await page.locator('main').innerText()), 'home: must say how many components there are')
+  check(new RegExp(`${N}\\s+componentes`, 'i').test(await page.locator('main').innerText()), 'home: must say how many components there are')
   check(await page.getByRole('link', { name: /primeros pasos/i }).count() > 0, 'home: needs a link to getting started')
   check((await page.title()) === 'Kafka · Sistema de diseño', `home: title was "${await page.title()}"`)
 
@@ -50,15 +56,15 @@ try {
   check(await banner.getByRole('link', { name: /decisiones/i }).count() === 0, 'header: no link to the decisions')
   check(await banner.getByRole('radiogroup', { name: /tema/i }).count() === 1, 'home: the theme switch must be in the header')
   check(await page.locator('aside').count() === 0, 'home: a landing page has no documentation sidebar')
-  check(await banner.getByRole('combobox').count() === 0, 'home: the catalog has the search; the header does not repeat it')
-  const order = ['Escala tipográfica', '66 caracteres por línea', 'Papel, tinta y oro', 'Un texto. Dos páginas.', 'Tres plantillas listas para el PDF', 'Busca entre 70 componentes hechos para leer.']
+  check(await banner.getByRole('combobox').count() === 0, 'home: the header has no search of its own')
+  const order = ['Escala tipográfica', '66 caracteres por línea', 'Papel, tinta y oro', 'Un texto. Dos páginas.', 'Tres plantillas listas para el PDF', `${N} componentes hechos para leer.`]
   const h2s = (await page.locator('main h2').allInnerTexts()).map((t) => t.trim())
   const at = order.map((t) => h2s.indexOf(t))
   check(at.every((i) => i >= 0), `home: missing sections ${JSON.stringify(order.filter((t, i) => at[i] < 0))}`)
   check(at.every((v, i) => i === 0 || v > at[i - 1]), `home: sections out of order ${JSON.stringify(at)}`)
   check(await page.getByRole('button', { name: /ver el módulo de impresión/i }).count() === 1, 'home: needs the "Ver el módulo de impresión" button')
   const main = await page.locator('main').innerText()
-  check(/1\.132/.test(main) && /\b7\s*:\s*1\b/.test(main) && /\b3\b\s+plantillas de impresión/.test(main), 'home: needs the numbers (70, 1.132, 3 print templates, 7:1)')
+  check(main.includes(dots(counts.tokens)) && /\b7\s*:\s*1\b/.test(main) && /\b3\b\s+plantillas de impresión/.test(main), 'home: needs the numbers (components, tokens, 3 print templates, 7:1)')
   check(!/DDR|decisiones|roadmap|hoja de ruta/i.test(await page.locator('body').innerText()), 'home: nothing about the decisions or the roadmap is public')
   check(/10,5\s*pt/.test(main) && /3\s*mm/.test(main), 'home: the print module must state its real measures (10,5 pt, sangrado de 3 mm)')
 
@@ -89,7 +95,7 @@ try {
   check(brand !== null && brand.off <= 1.5, `brand: the version tag is ${brand?.off.toFixed(1)}px off the baseline of "Kafka"`)
 
   // Outline controls answer to the pointer
-  for (const sel of ['.l-btn-line', '.l-pill', '.foot-top', '.l-pages button:not([aria-current])']) {
+  for (const sel of ['.l-btn-line', '.l-pill', '.foot-top']) {
     const el = page.locator(sel).first()
     await el.scrollIntoViewIfNeeded()
     await page.mouse.move(0, 0)
@@ -105,8 +111,6 @@ try {
   check(!/§/.test(await page.locator('main').innerText()), 'home: labels must not carry "§"')
   check(await page.locator('.l-templates a').count() === 0, 'print: the templates show capabilities, they are not links')
   check(await page.locator('.l-templates li').count() === 3, 'print: three templates')
-  const gap = await page.evaluate(() => document.querySelector('.l-popular').getBoundingClientRect().top - document.querySelector('.catalog-search input').getBoundingClientRect().bottom)
-  check(gap >= 16, `search: only ${gap}px between the field and the popular searches`)
 
   // The "Papel, tinta y oro" band is ink in both themes
   for (const theme of ['light', 'dark']) {
@@ -152,6 +156,7 @@ try {
   check(await page.locator('.main-nav').getByRole('link', { name: /altazor/i }).count() === 0, 'altazor: it is not an item of the main menu')
   check(await page.getByRole('link', { name: /cómo se viste con un tema/i }).count() === 1, 'altazor: the home links to the showcase')
   await go('/tokens')
+  await page.waitForSelector('[data-next]')
   check(await page.locator('[data-next]').getByRole('link', { name: /ver el ejemplo/i }).count() === 1, 'altazor: the Tokens page ends with a link to the showcase')
   const jsErrors = []
   page.on('pageerror', (e) => jsErrors.push(String(e)))
@@ -189,40 +194,63 @@ try {
   check(setA.title === 'Literata' && setA.text === 'Literata' && setA.quote === 'Literata', `typography: without the set everything reads in Literata, got ${JSON.stringify(setA)}`)
   check(await page.locator('main table tbody tr').count() >= 6, 'typography: the table lists the face of each kind of text')
   check(await page.locator('main [data-next]').getByRole('link', { name: /ir a los tokens/i }).count() === 1, 'typography: closes with a band that leads to the tokens')
-  await go('/components')
+  await go('/getting-started')
   await page.getByRole('combobox', { name: /buscar/i }).fill('tipografia')
   check(await page.getByRole('option', { name: 'Tipografía' }).count() === 1, 'search: it finds the Typography page')
   await page.keyboard.press('Escape')
   await go('')
 
-  // Catalog: search, families, cards, pagination
-  const cat = page.getByRole('searchbox', { name: /buscar componente/i })
-  const status = page.getByRole('status').filter({ hasText: /Mostrando/ })
-  check(await cat.count() === 1, 'catalog: needs one search field named "Buscar componente"')
-  check(/Mostrando 1–12 de 70/.test(await status.innerText()), `catalog: initial status was "${await status.innerText()}"`)
-  check(await page.locator('[data-catalog] article').count() === 12, 'catalog: 12 cards per page')
-  await page.getByRole('button', { name: /^Lectura/ }).click()
-  check((await page.getByRole('button', { name: /^Lectura/ }).getAttribute('aria-pressed')) === 'true', 'catalog: the chosen family must be pressed')
-  check(/Mostrando 1–12 de 14/.test(await status.innerText()), `catalog: Lectura must show 14, status was "${await status.innerText()}"`)
+  // Home: a sample of the catalogue and the way into it; the catalogue itself lives on one page only
+  const sample = page.getByRole('region', { name: `${N} componentes hechos para leer.` })
+  check(await sample.locator('article').count() === 6, 'home: a sample of six components')
+  check(await sample.getByRole('link', { name: `Ver los ${N} componentes` }).getAttribute('href') === '#/components', 'home: the sample leads to the catalogue')
+  check(await sample.getByRole('navigation', { name: 'Por familia' }).getByRole('link').count() === families.length, 'home: a link to each family')
+  check(await page.getByRole('searchbox').count() === 0, 'home: no second catalogue, so no search')
+
+  // Catalogue: every component on one page, by family, with search and families that live in the address
+  await go('/components')
+  const cat = page.getByRole('searchbox', { name: 'Buscar un componente' })
+  const status = page.locator('.c-status[role=status]')
+  const cards = page.locator('[data-catalog] article')
+  const fams = page.getByRole('navigation', { name: 'Familias' })
+  check(await cat.count() === 1, 'catalogue: needs one search field named "Buscar un componente"')
+  check((await status.innerText()) === `${N} componentes` && await cards.count() === N, `catalogue: all of them on one page, status was "${await status.innerText()}" with ${await cards.count()} cards`)
+  check(await page.locator('main h2').count() === families.length, 'catalogue: one heading per family')
+  check((await page.locator('main h2').first().innerText()) === 'Lectura', 'catalogue: reading comes first')
+  const reading = families.find((f) => f.name === 'Reading').ids.length
+  await fams.getByRole('button', { name: /^Lectura/ }).click()
+  check((await fams.getByRole('button', { name: /^Lectura/ }).getAttribute('aria-pressed')) === 'true', 'catalogue: the chosen family must be pressed')
+  check((await status.innerText()) === `${reading} componentes en Lectura` && await cards.count() === reading, `catalogue: Lectura must show ${reading}, status was "${await status.innerText()}"`)
+  check(/#\/components\?familia=lectura$/.test(page.url()), `catalogue: the family is in the address (${page.url()})`)
   await cat.fill('pullquote')
-  check(/Mostrando 1–1 de 1/.test(await status.innerText()), `catalog: searching "pullquote" must find one, status was "${await status.innerText()}"`)
-  check((await page.locator('[data-catalog] article a').first().getAttribute('href')) === '#/components/pull-quote', 'catalog: the card must link to its page')
+  check((await status.innerText()) === '1 componente en Lectura', `catalogue: searching "pullquote" must find one, status was "${await status.innerText()}"`)
+  check((await cards.first().locator('a').getAttribute('href')) === '#/components/pull-quote', 'catalogue: the card must link to its page')
+  // Opening one and going back returns to the list as it was
+  await cards.first().locator('a').click()
+  await page.waitForFunction(() => document.body.dataset.route === 'components/pull-quote')
+  await page.goBack()
+  await page.waitForFunction(() => document.body.dataset.route === 'components')
+  check((await cat.inputValue()) === 'pullquote' && await cards.count() === 1, 'catalogue: going back keeps the search and the family')
   await cat.fill('zzzz')
-  check(await page.getByText(/sin resultados/i).count() > 0, 'catalog: needs an empty state')
+  check(await page.getByText(/sin resultados/i).count() > 0, 'catalogue: needs an empty state')
+  await page.getByRole('button', { name: 'Borrar la búsqueda' }).click()
+  await fams.getByRole('button', { name: /^Todos/ }).click()
+  check(await cards.count() === N && /#\/components$/.test(page.url()), 'catalogue: "Todos" and an empty search show everything again')
+  await cat.fill('navegacion')
+  check(await cards.locator('a', { hasText: /^Tabs$/ }).count() === 1, 'catalogue: it finds by family and ignores accents ("navegacion" → Tabs)')
   await cat.fill('')
-  await page.getByRole('button', { name: /^Todos/ }).click()
-  await page.getByRole('navigation', { name: /paginación/i }).getByRole('button', { name: '2' }).click()
-  check(/Mostrando 13–24 de 70/.test(await status.innerText()), `catalog: page 2 status was "${await status.innerText()}"`)
-  check(/(^|\s)2$/.test((await page.getByRole('navigation', { name: /paginación/i }).locator('[aria-current="page"]').innerText()).trim()), 'catalog: pagination must mark the current page')
-  // Thumbnails are the real components, shown inert
-  await page.locator('[data-thumb]').first().waitFor()
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-thumb]')].every((t) => t.childElementCount > 0), null, { timeout: 10000 }).catch(() => {})
-  check(await page.locator('[data-thumb]:empty').count() === 0, 'catalog: every card needs its miniature')
-  check(await page.locator('[data-thumb][aria-hidden="true"][inert]').count() === await page.locator('[data-thumb]').count(), 'catalog: miniatures must be hidden from assistive technology and inert')
-  // "/" reaches the catalog search on the home page
+  // Thumbnails are the real components, shown inert, and none is wider than its frame allows
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) } window.scrollTo(0, 0) })
+  await page.waitForFunction(() => [...document.querySelectorAll('.c-fit')].every((t) => t.childElementCount > 0), null, { timeout: 10000 }).catch(() => {})
+  const bare = await page.$$eval('[data-catalog] article', (as) => as.filter((a) => !a.querySelector('.c-fit > *')).map((a) => a.querySelector('h3').textContent))
+  check(bare.length === 0, `catalogue: cards without a miniature: ${bare.join(', ')}`)
+  const unseen = await page.$$eval('[data-catalog] article', (as) => as.filter((a) => { const f = a.querySelector('.c-fit').getBoundingClientRect(); return f.height < 8 || f.width < 8 }).map((a) => a.querySelector('h3').textContent))
+  check(unseen.length === 0, `catalogue: miniatures with nothing to see: ${unseen.join(', ')}`)
+  check(await page.locator('[data-thumb][aria-hidden="true"][inert]').count() === await page.locator('[data-thumb]').count(), 'catalogue: miniatures must be hidden from assistive technology and inert')
+  // "/" reaches the search
   await page.locator('main h1').click()
   await page.keyboard.press('/')
-  check(await page.evaluate(() => document.activeElement?.getAttribute('type') === 'search'), 'home: "/" must focus the catalog search')
+  check(await page.evaluate(() => document.activeElement?.getAttribute('type') === 'search'), 'catalogue: "/" must focus the search')
 
   // Inner pages speak the home's language: wide page, breadcrumb, search in the head, index of the page on the side, no sidebar
   await go('/getting-started')
@@ -244,8 +272,8 @@ try {
   const leftOf = async (sel) => page.locator(sel).first().evaluate((el) => Math.round(el.getBoundingClientRect().left))
   const innerLeft = await leftOf('main h1')
   await go('')
-  const homeLeft = await leftOf('.landing .l-catalog')
-  check(Math.abs(innerLeft - homeLeft) <= 1, `alignment: inner pages start at ${innerLeft}px, the home panel at ${homeLeft}px`)
+  const homeLeft = await leftOf('.landing .l-show h2')
+  check(Math.abs(innerLeft - homeLeft) <= 1, `alignment: inner pages start at ${innerLeft}px, the home at ${homeLeft}px`)
   for (const r of ['/components', '/tokens']) {
     await go(r)
     check(await page.locator('aside').count() === 0, `${r}: no sidebar`)
@@ -273,7 +301,7 @@ try {
   check((await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('italic 16px Literata') })), 'Literata italic must be available')
 
   // Search: type, choose with the keyboard, land on the page; "/" focuses the field from anywhere
-  await go('/components')
+  await go('/getting-started')
   const search = page.getByRole('combobox', { name: /buscar/i })
   check(await search.count() === 1, 'search: the header needs one combobox named "Buscar"')
   await page.locator('main h1').click()
@@ -283,8 +311,8 @@ try {
   check(await page.getByRole('option', { name: /^Chip/ }).count() >= 1, 'search: "chip" must offer the Chip component')
   await page.keyboard.press('Enter')
   await page.waitForFunction(() => document.body.dataset.route === 'components/chip')
+  await go('/getting-started')
   check((await search.inputValue()) === '', 'search: the field must clear after choosing')
-  await go('/components')
   await search.fill('DDR')
   check(await page.getByRole('option').count() === 0, 'search: nothing about the decisions can be found')
   await search.fill('navegacion')
@@ -293,52 +321,76 @@ try {
   check(await page.getByText(/sin resultados/i).count() > 0, 'search: needs an empty state')
   await page.keyboard.press('Escape')
 
-  // Components index: families and every component
-  await go('/components')
-  check((await page.locator('main h2').count()) >= 8, 'components: needs one heading per family')
-  check((await page.locator('main a[href^="#/components/"]').count()) >= 70, 'components: needs a link to each of the 70 components')
-
-  // A component page is the drill-down inside the catalog panel: search, families and the detail of the component
+  // A component page: the example first, the same families beside it, and one way back
   await go('/components/chip')
-  const panel = page.locator('.l-catalog')
-  check(await page.locator('aside').count() === 0, 'component: wide page, no sidebar')
-  check(await panel.getByRole('combobox', { name: /buscar componente/i }).count() === 1, 'component: the catalog search stays on top of the detail')
-  check(await panel.locator('.l-popular a').count() === 4, 'component: popular components stay as links under the search, spaced from it')
-  check((await panel.locator('[data-detail] h1').innerText()).trim() === 'Chip', 'component: the detail has the component as h1')
+  const detail = page.locator('[data-detail]')
+  await page.waitForSelector('[data-detail] [data-import]')
+  check((await detail.locator('h1').innerText()).trim() === 'Chip', 'component: the page has the component as h1')
   check((await page.title()) === 'Chip · Kafka', `chip: title was "${await page.title()}"`)
-  check(/@kafka-ds\/react/.test(await panel.locator('[data-detail] [data-import]').innerText()), 'component: shows the import line apart from the doc')
-  check(await panel.locator('[data-detail] > nav[aria-label="Ruta"] [aria-current="page"]').innerText() === 'Chip', 'component: breadcrumb ends at the component')
-  check(await panel.getByRole('link', { name: /volver a los resultados/i }).getAttribute('href') === '#/components', 'component: a way back to the results')
-  check(await panel.getByRole('navigation', { name: 'Familias' }).locator('[aria-current="true"]').count() === 1, 'component: the family of the component is marked in the rail')
-  check(await panel.getByRole('navigation', { name: 'Familias' }).getByRole('link', { name: 'Chip', exact: true }).getAttribute('aria-current') === 'page', 'component: the rail lists the siblings and marks the current component')
-  const seminarios = page.locator('[data-live-example] button', { hasText: 'Seminarios' })
+  check(await detail.locator('[data-hero] [data-live-example]').count() === 1, 'component: opens with its first example')
+  const above = await page.evaluate(() => document.querySelector('[data-hero]').getBoundingClientRect().bottom)
+  check(above <= 900, `component: the example must be on the first screen, it ends at ${Math.round(above)}px`)
+  check(/@kafka-ds\/react/.test(await detail.locator('[data-import]').innerText()), 'component: shows the import line')
+  const crumb = detail.getByRole('navigation', { name: 'Ruta' })
+  check((await crumb.locator('[aria-current="page"]').innerText()) === 'Chip' && await crumb.getByRole('link', { name: 'Acciones' }).getAttribute('href') === '#/components?familia=acciones', 'component: the breadcrumb goes through the family')
+  check(await detail.getByRole('link', { name: 'Volver al catálogo' }).getAttribute('href') === '#/components?familia=acciones', 'component: a way back to its family in the catalogue')
+  const rail = detail.getByRole('navigation', { name: 'Familias' })
+  check(await rail.locator('[aria-current="true"]').count() === 1, 'component: its family is marked')
+  check(await rail.getByRole('link', { name: 'Chip', exact: true }).getAttribute('aria-current') === 'page', 'component: the siblings are listed and the current one is marked')
+  const seminarios = page.locator('.c-doc [data-live-example] button', { hasText: 'Seminarios' })
   check(await seminarios.count() === 1, 'chip: the live example must render')
   await seminarios.click()
   check((await seminarios.getAttribute('aria-pressed')) === 'true', 'chip: the live example must respond to a click')
-  check(await page.locator('main table').count() > 0, 'chip: the props table must be there')
-  check(await page.locator('main pre code').count() > 0, 'chip: code samples must be there')
-  const tabs = panel.getByRole('navigation', { name: 'Secciones' })
-  check(await tabs.getByRole('button').count() >= 3, 'component: section tabs')
-  const propsId = await page.evaluate(() => [...document.querySelectorAll('[data-detail] h2')].find((h) => /^(Props|Propiedades)/.test(h.textContent.trim()))?.id)
+  const tabs = detail.getByRole('navigation', { name: 'Secciones' })
+  check(JSON.stringify(await tabs.getByRole('button').allInnerTexts()) === JSON.stringify(['Ejemplos', 'Uso', 'Propiedades', 'Accesibilidad', 'Tokens']), 'component: five sections, always the same')
   await tabs.getByRole('button', { name: 'Propiedades' }).click()
-  check(await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.top >= 0 && r.top < 300 }, propsId), 'component: a tab brings its section to the top')
-  check(await panel.getByRole('navigation', { name: 'Anterior y siguiente' }).getByRole('link').count() >= 1, 'component: previous and next inside the family')
-  // The family rail opens another family and lists its components
-  const rail = panel.getByRole('navigation', { name: 'Familias' })
-  const closed = await rail.locator('button[aria-expanded="false"]').first().elementHandle()
-  await closed.click()
-  check(await closed.getAttribute('aria-expanded') === 'true', 'component: a family in the rail expands')
-  const next = panel.getByRole('navigation', { name: 'Anterior y siguiente' }).getByRole('link').last()
+  check(await page.evaluate(() => { const r = document.getElementById('propiedades').getBoundingClientRect(); return r.top >= 0 && r.top < 300 }), 'component: a tab brings its section to the top')
+  check(await detail.getByRole('columnheader', { name: 'Propiedad' }).count() === 1, 'component: the props table has its headers in Spanish')
+  const tokenRow = detail.getByRole('table', { name: 'Tokens de Chip' }).getByRole('row', { name: /chip\.selected-bg/ })
+  check(/#[0-9a-f]{6}/.test(await tokenRow.innerText()), 'component: each token shows its value')
+  check(await detail.getByRole('navigation', { name: 'Anterior y siguiente' }).getByRole('link').count() >= 1, 'component: previous and next inside the family')
+  const next = detail.getByRole('navigation', { name: 'Anterior y siguiente' }).getByRole('link').last()
   const nextRoute = (await next.getAttribute('href')).slice(2)
   await next.click()
   await page.waitForFunction((r) => document.body.dataset.route === r, nextRoute)
   check(await page.evaluate(() => document.activeElement?.id === 'contenido'), 'after navigating, focus must move to the content')
-  // Searching from the detail goes to another component
-  await panel.getByRole('combobox', { name: /buscar componente/i }).fill('tabs')
-  await page.keyboard.press('Enter')
-  await page.waitForFunction(() => document.body.dataset.route === 'components/tabs')
-  await rail.getByRole('link', { name: /todos/i }).click()
-  await page.waitForFunction(() => document.body.dataset.route === 'components')
+  // An example that fixes its ids is on the page only once
+  await go('/components/toc')
+  await page.waitForSelector('[data-live-example]')
+  check(await page.locator('[data-hero]').count() === 0 && await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); return new Set(ids).size === ids.length }), 'component: no id is repeated on the page')
+
+  // Tokens: to look at, then to search
+  await go('/tokens')
+  await page.waitForSelector('main h2')
+  check((await page.title()) === 'Tokens · Kafka', `tokens: title was "${await page.title()}"`)
+  check(JSON.stringify(await page.locator('.c-sec > h2').allInnerTexts()) === JSON.stringify(['Color', 'Contraste', 'Paletas', 'Tipografía', 'Espacio', 'Forma y sombra', 'Impresión', 'Todos los tokens']), 'tokens: the sections, in order')
+  check(await page.locator('.c-tok').count() >= 18, 'tokens: colour roles with their swatches')
+  const publishedPairs = page.getByRole('table', { name: 'Contraste medido de cada par' })
+  check(await publishedPairs.getByRole('columnheader').count() === 6, 'tokens: the contrast table shows the minimum and the four modes')
+  const find = page.getByRole('searchbox', { name: 'Buscar un token' })
+  const found = page.locator('.c-all').getByRole('status')
+  check((await found.innerText()) === `Mostrando 20 de ${(await page.locator('.c-filter [aria-pressed="true"]').innerText()).match(/\d+/)[0]}`, `tokens: starts at the semantic ones, status was "${await found.innerText()}"`)
+  await page.locator('.c-filter').getByRole('button', { name: /^Todos/ }).click()
+  check((await found.innerText()) === `Mostrando 20 de ${dots(counts.tokens)}`, `tokens: "Todos" lists them all, status was "${await found.innerText()}"`)
+  await find.fill('button.soft.bg')
+  const soft = page.getByRole('table', { name: 'Todos los tokens' }).getByRole('row', { name: /button\.soft\.bg / })
+  check(new Set((await soft.innerText()).match(/#[0-9a-f]{6}/g)).size === 2, 'tokens: a component token shows its light and its dark value')
+  await find.fill('#d4af37')
+  check(/Mostrando \d+ de \d+/.test(await found.innerText()), 'tokens: it finds by value')
+  await find.fill('zzzz')
+  check(/Sin resultados/.test(await found.innerText()), 'tokens: needs an empty state')
+
+  // High contrast: from the header, remembered, and off again
+  await go('/tokens')
+  const high = page.getByRole('banner').getByRole('button', { name: 'Alto contraste' })
+  const hairline = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--kafka-color-border-default').trim())
+  const soft0 = await hairline()
+  await high.click()
+  check((await high.getAttribute('aria-pressed')) === 'true' && (await hairline()) !== soft0, 'high contrast: the button turns it on')
+  await page.reload(); await page.waitForSelector('main h1')
+  check((await page.evaluate(() => document.documentElement.dataset.contrast)) === 'more', 'high contrast: the choice survives a reload')
+  await high.click()
+  check((await hairline()) === soft0, 'high contrast: the button turns it off')
 
   // A route that does not exist
   await go('/nope')
@@ -354,7 +406,7 @@ try {
 
   // Every component page opens, titled, with at least one live example and no errors
   const ids = await (async () => { await go('/components'); return page.$$eval('main a[href^="#/components/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href').slice(2)))]) })()
-  check(ids.length >= 70, `expected 70+ component routes, found ${ids.length}`)
+  check(ids.length === N, `expected ${N} component routes, found ${ids.length}`)
   for (const route of ids) {
     await page.evaluate((r) => { location.hash = '#/' + r }, route)
     await page.waitForFunction((r) => document.body.dataset.route === r, route)
@@ -397,6 +449,7 @@ try {
   await burger.click()
   const menuPanel = page.getByRole('dialog', { name: /menú/i })
   await menuPanel.waitFor({ state: 'visible' })
+  check(await menuPanel.getByRole('switch', { name: 'Alto contraste' }).count() === 1, 'phone menu: high contrast is in the menu')
   check(await burger.getAttribute('aria-expanded') === 'true', 'phone header: the menu button reports it is open')
   const panelLinks = menuPanel.getByRole('navigation', { name: /principal/i }).getByRole('link')
   check(await panelLinks.count() === 5, `phone menu: five links in the panel, found ${await panelLinks.count()}`)
@@ -435,12 +488,10 @@ try {
   // Motion: depth at rest, a response under the pointer, and none of it with reduced motion
   await go('')
   const shadowOf = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).boxShadow)
-  for (const sel of ['.l-cards article', '.l-catalog', '.l-print']) {
+  for (const sel of ['.c-card', '.l-print']) {
     await page.locator(sel).first().scrollIntoViewIfNeeded()
     check((await shadowOf(sel)) !== 'none', `elevation: ${sel} needs a resting shadow`)
   }
-  await go('/components')
-  check((await shadowOf('.cards li')) !== 'none', 'elevation: the family cards on the components page need a resting shadow')
   const motionCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'no-preference' })
   const mp = await motionCtx.newPage()
   await mp.goto(BASE); await mp.waitForSelector('main h1')
@@ -455,7 +506,7 @@ try {
   check(sibling !== null && sibling.width < rest.width, 'motion: the neighbours give way as the hovered swatch grows')
   const total = await mp.locator('.l-swatches').evaluate((e) => e.scrollWidth - e.clientWidth)
   check(total <= 1, 'motion: the swatches never overflow their band while one grows')
-  const card = mp.locator('.l-cards article').first()
+  const card = mp.locator('.c-card').first()
   await card.scrollIntoViewIfNeeded()
   await mp.mouse.move(0, 0); await mp.waitForTimeout(400)
   const cardRest = await card.boundingBox(); const shadowRest = await card.evaluate((e) => getComputedStyle(e).boxShadow)
@@ -470,22 +521,23 @@ try {
   await sw2.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0)
   const r0 = await sw2.boundingBox(); await sw2.hover(); await page.waitForTimeout(500); const r1 = await sw2.boundingBox()
   check(r0 !== null && r1 !== null && Math.abs(r1.width - r0.width) < 1.5, 'reduced motion: the swatches stay still')
-  const c2 = page.locator('.l-cards article').first(); await c2.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0); await page.waitForTimeout(200)
+  const c2 = page.locator('.c-card').first(); await c2.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0); await page.waitForTimeout(200)
   const c0 = await c2.boundingBox(); await c2.hover(); await page.waitForTimeout(500); const c1 = await c2.boundingBox()
   check(c0 !== null && c1 !== null && Math.abs(c1.y - c0.y) < 1, 'reduced motion: the cards do not move')
   await page.mouse.move(0, 0)
 
   // axe + mobile overflow, light and dark
-  const audited = ['', '/getting-started', '/components', '/components/chip', '/components/button', '/typography', '/tokens', '/altazor', '/nope']
-  for (const size of [{ width: 1280, height: 900 }, { width: 390, height: 800 }]) for (const theme of ['light', 'dark']) {
+  const audited = ['', '/getting-started', '/components', '/components/chip', '/components/button', '/components/table', '/typography', '/tokens', '/altazor', '/nope']
+  for (const size of [{ width: 1280, height: 900 }, { width: 390, height: 800 }]) for (const [theme, contrast] of [['light', 'normal'], ['dark', 'normal'], ['light', 'more'], ['dark', 'more']]) {
     await page.setViewportSize(size)
     for (const route of audited) {
-      await page.evaluate((t) => localStorage.setItem('kafka-site-theme', t), theme)
+      await page.evaluate(([t, c]) => { localStorage.setItem('kafka-site-theme', t); localStorage.setItem('kafka-site-theme-contrast', c) }, [theme, contrast])
+      await page.goto('about:blank')
       await go(route)
       await page.waitForTimeout(300) // colours settle after a theme change; axe must not read them mid-transition
       await page.addScriptTag({ content: axeSource })
       const result = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } }))
-      for (const v of result.violations) check(false, `axe · ${route || '/'} · ${size.width} · ${theme} · ${v.id}: ${v.help} (${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`)
+      for (const v of result.violations) check(false, `axe · ${route || '/'} · ${size.width} · ${theme}${contrast === 'more' ? ' high contrast' : ''} · ${v.id}: ${v.help} (${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       check(overflow <= 0, `overflow · ${route || '/'} · ${size.width}: page is ${overflow}px wider than the screen`)
     }
@@ -494,4 +546,4 @@ try {
 } finally { await browser.close(); server?.kill() }
 
 if (failures.length) { if (process.env.GITHUB_ACTIONS) for (const f of failures.slice(0, 10)) console.log(`::error title=site-browser::${f.replace(/\n/g, ' ')}`); console.log(failures.slice(0, 40).map((f) => `  ✗ ${f}`).join('\n') + (failures.length > 40 ? `\n  … and ${failures.length - 40} more` : '')); process.exit(1) }
-console.log('✓ Docs site: routes, live examples, focus, theme, axe (2 sizes × 2 themes) and no foreign requests')
+console.log('✓ Docs site: routes, live examples, focus, theme, axe (2 sizes × 2 themes, with and without high contrast) and no foreign requests')

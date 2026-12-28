@@ -28,7 +28,7 @@ Los archivos generados (`src/styles`, `src/tokens.ts`, `tokens/dist`, `docs/toke
 2. Tokens del componente en `tokens/components.json` (y semánticos si faltan), solo con alias a semánticos.
 3. `examples/<nombre>.tsx` (cada ejemplo con título y descripción) y una entrada en `examples/index.ts`.
 4. `scripts/docs/<nombre>.mjs` con el criterio de uso, la accesibilidad y el contenido.
-5. Un bloque en `tests/keyboard.mjs` y, si es un patrón nuevo, los pares de `tests/contrast.mjs`.
+5. Un bloque en `tests/keyboard.mjs` y, si es un patrón nuevo, los pares de `scripts/contrast.mjs`.
 6. `pnpm run docs` y `pnpm run verify`.
 
 ## Cuándo está «completo» un componente
