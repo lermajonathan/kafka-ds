@@ -66,6 +66,8 @@
   --kafka-inline-edit-radius: var(--kafka-radius-control);
   --kafka-nav-menu-item-radius: var(--kafka-radius-control);
   --kafka-nav-menu-active-bg: var(--kafka-color-bg-sunken);
+  --kafka-search-field-clear-radius: var(--kafka-radius-control);
+  --kafka-skip-link-radius: var(--kafka-radius-control);
 }
 
 /* dark: same rule as the base tokens */

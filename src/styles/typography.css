@@ -773,3 +773,52 @@
   line-height: var(--kafka-nav-menu-item-type-line-height);
   letter-spacing: var(--kafka-nav-menu-item-type-letter-spacing);
 }
+.kafka-type-table-caption-type {
+  font-family: var(--kafka-table-caption-type-font-family);
+  font-size: var(--kafka-table-caption-type-font-size);
+  font-weight: var(--kafka-table-caption-type-font-weight);
+  line-height: var(--kafka-table-caption-type-line-height);
+  letter-spacing: var(--kafka-table-caption-type-letter-spacing);
+}
+.kafka-type-table-header-type {
+  font-family: var(--kafka-table-header-type-font-family);
+  font-size: var(--kafka-table-header-type-font-size);
+  font-weight: var(--kafka-table-header-type-font-weight);
+  line-height: var(--kafka-table-header-type-line-height);
+  letter-spacing: var(--kafka-table-header-type-letter-spacing);
+}
+.kafka-type-table-cell-type {
+  font-family: var(--kafka-table-cell-type-font-family);
+  font-size: var(--kafka-table-cell-type-font-size);
+  font-weight: var(--kafka-table-cell-type-font-weight);
+  line-height: var(--kafka-table-cell-type-line-height);
+  letter-spacing: var(--kafka-table-cell-type-letter-spacing);
+}
+.kafka-type-search-field-status-type {
+  font-family: var(--kafka-search-field-status-type-font-family);
+  font-size: var(--kafka-search-field-status-type-font-size);
+  font-weight: var(--kafka-search-field-status-type-font-weight);
+  line-height: var(--kafka-search-field-status-type-line-height);
+  letter-spacing: var(--kafka-search-field-status-type-letter-spacing);
+}
+.kafka-type-fieldset-legend-type {
+  font-family: var(--kafka-fieldset-legend-type-font-family);
+  font-size: var(--kafka-fieldset-legend-type-font-size);
+  font-weight: var(--kafka-fieldset-legend-type-font-weight);
+  line-height: var(--kafka-fieldset-legend-type-line-height);
+  letter-spacing: var(--kafka-fieldset-legend-type-letter-spacing);
+}
+.kafka-type-fieldset-hint-type {
+  font-family: var(--kafka-fieldset-hint-type-font-family);
+  font-size: var(--kafka-fieldset-hint-type-font-size);
+  font-weight: var(--kafka-fieldset-hint-type-font-weight);
+  line-height: var(--kafka-fieldset-hint-type-line-height);
+  letter-spacing: var(--kafka-fieldset-hint-type-letter-spacing);
+}
+.kafka-type-skip-link-type {
+  font-family: var(--kafka-skip-link-type-font-family);
+  font-size: var(--kafka-skip-link-type-font-size);
+  font-weight: var(--kafka-skip-link-type-font-weight);
+  line-height: var(--kafka-skip-link-type-line-height);
+  letter-spacing: var(--kafka-skip-link-type-letter-spacing);
+}

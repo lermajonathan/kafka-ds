@@ -63,6 +63,10 @@ export interface Labels {
   rangeEndDay: string
   chooseDateRange: string
   clearRange: string
+  /** Button that empties a search field. */
+  clearSearch: string
+  /** The link that goes past the menu to the content. */
+  skipToContent: string
   nextMonth: string
   /** Date picker. */
   openCalendar: string
@@ -175,6 +179,8 @@ export const labelsEn: Labels = {
   rangeEndDay: 'end of the range',
   chooseDateRange: 'Choose a date range',
   clearRange: 'Clear dates',
+  clearSearch: 'Clear search',
+  skipToContent: 'Skip to content',
   nextMonth: 'Next month',
   openCalendar: 'Open calendar',
   confirm: 'Confirm',
@@ -270,6 +276,8 @@ export const labelsEs: Labels = {
   rangeEndDay: 'fin del rango',
   chooseDateRange: 'Elegir rango de fechas',
   clearRange: 'Borrar fechas',
+  clearSearch: 'Borrar la búsqueda',
+  skipToContent: 'Saltar al contenido',
   nextMonth: 'Mes siguiente',
   openCalendar: 'Abrir calendario',
   confirm: 'Confirmar',

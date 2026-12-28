@@ -5,6 +5,7 @@ export default {
   "use": [
     "In the header or footer of any site that offers dark mode, so readers can choose at night.",
     "`ThemeProvider` once near the root; `themeInitScript()` inline in `<head>` to avoid a flash of the wrong theme.",
+    "The provider also keeps the contrast: `useTheme()` gives `contrast` and `setContrast`, for a `ReadingSettings` with `showContrast`.",
     "`storageKey={null}` when you do not want the choice remembered."
   ],
   "avoid": [

@@ -11,6 +11,7 @@ import { ThemeToggle } from '@kafka-ds/react'
 
 - In the header or footer of any site that offers dark mode, so readers can choose at night.
 - `ThemeProvider` once near the root; `themeInitScript()` inline in `<head>` to avoid a flash of the wrong theme.
+- The provider also keeps the contrast: `useTheme()` gives `contrast` and `setContrast`, for a `ReadingSettings` with `showContrast`.
 - `storageKey={null}` when you do not want the choice remembered.
 
 ## When not to
@@ -55,10 +56,7 @@ The provider sets `data-theme` on `<html>` and remembers the choice in `localSto
 
 ## Tokens
 
-Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = `--kafka-` + the path in kebab-case.
-
-| Token | Value |
-|---|---|
+It has no tokens of its own: there is nothing to see.
 
 ## Related
 

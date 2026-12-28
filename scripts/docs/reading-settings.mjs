@@ -1,7 +1,7 @@
 // Guidance for the reading-settings page. Props and examples are generated from the source; this file holds the human part.
 export default {
   "category": "Reading",
-  "summary": "The reader's controls: text size, line width, typeface and theme.",
+  "summary": "The reader's controls: text size, line width, typeface, theme and contrast.",
   "use": [
     "On long reads where comfort matters: articles, books, the library."
   ],
@@ -15,6 +15,7 @@ export default {
     "**Targets:** every option is at least 44 px tall.",
     "**Focus:** the ring shows on the visible option, not on the hidden input.",
     "**Theme** is reported but not applied by the component: apply it where you manage the page theme (`data-theme`).",
+    "**Contrast:** hidden unless you ask for it with `showContrast`, because the page has to apply it (`data-contrast`). \"Automatic\" follows the contrast the reader's device asks for (`prefers-contrast`).",
     "**Typeface:** \"serif\" is Literata and \"sans\" is the interface face, in every font set. Under `data-kafka-font-set=\"fraunces\"` the text starts in Inter, so start the panel at `font: 'sans'`; headings and quotes keep Fraunces whatever the reader picks."
   ],
   "content": [

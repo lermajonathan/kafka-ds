@@ -169,6 +169,15 @@
   --kafka-input-group-addon-type-font-family: var(--kafka-typography-ui-input-font-family);
   --kafka-inline-edit-type-font-family: var(--kafka-typography-ui-input-font-family);
   --kafka-nav-menu-item-type-font-family: var(--kafka-typography-ui-label-font-family);
+  --kafka-table-caption-type-font-family: var(--kafka-typography-reading-heading-sm-font-family);
+  --kafka-table-caption-type-font-weight: var(--kafka-typography-reading-heading-sm-font-weight);
+  --kafka-table-header-type-font-family: var(--kafka-typography-ui-label-font-family);
+  --kafka-table-cell-type-font-family: var(--kafka-typography-ui-input-font-family);
+  --kafka-search-field-status-type-font-family: var(--kafka-typography-ui-caption-font-family);
+  --kafka-fieldset-legend-type-font-family: var(--kafka-typography-reading-heading-sm-font-family);
+  --kafka-fieldset-legend-type-font-weight: var(--kafka-typography-reading-heading-sm-font-weight);
+  --kafka-fieldset-hint-type-font-family: var(--kafka-typography-ui-caption-font-family);
+  --kafka-skip-link-type-font-family: var(--kafka-typography-ui-button-font-family);
   --kafka-reading-serif-family: Literata, Georgia, serif;
   --kafka-reading-display-family: var(--kafka-font-family-display);
   --font-display: var(--kafka-font-family-display);

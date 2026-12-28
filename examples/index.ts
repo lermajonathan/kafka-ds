@@ -70,6 +70,11 @@ import { examples as nav_menu } from './nav-menu'
 import { examples as news_box } from './news-box'
 import { examples as notification_center } from './notification-center'
 import { examples as program_card } from './program-card'
+import { examples as table } from './table'
+import { examples as search_field } from './search-field'
+import { examples as fieldset } from './fieldset'
+import { examples as skip_link } from './skip-link'
+import { examples as visually_hidden } from './visually-hidden'
 
 export interface ComponentEntry {
   /** Name as exported from the library. */
@@ -150,4 +155,9 @@ export const registry: Record<string, ComponentEntry> = {
   'news-box': { name: 'NewsBox', file: 'news-box.tsx', examples: news_box },
   'notification-center': { name: 'NotificationCenter', file: 'notification-center.tsx', examples: notification_center },
   'program-card': { name: 'ProgramCard', file: 'program-card.tsx', examples: program_card },
+  'table': { name: 'Table', file: 'table.tsx', examples: table },
+  'search-field': { name: 'SearchField', file: 'search-field.tsx', examples: search_field },
+  'fieldset': { name: 'Fieldset', file: 'fieldset.tsx', examples: fieldset },
+  'skip-link': { name: 'SkipLink', file: 'skip-link.tsx', examples: skip_link },
+  'visually-hidden': { name: 'VisuallyHidden', file: 'visually-hidden.tsx', examples: visually_hidden },
 }

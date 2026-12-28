@@ -14193,6 +14193,382 @@
               "alias": "Primitives/borderWidth/hairline"
             }
           }
+        },
+        {
+          "name": "table/caption",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-table-caption)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/default"
+            }
+          }
+        },
+        {
+          "name": "table/caption-gap",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "syntax": "var(--kafka-table-caption-gap)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/12"
+            }
+          }
+        },
+        {
+          "name": "table/header-fg",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-table-header-fg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/soft"
+            }
+          }
+        },
+        {
+          "name": "table/top-border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-table-top-border)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/border/brand"
+            }
+          }
+        },
+        {
+          "name": "table/top-border-width",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "syntax": "var(--kafka-table-top-border-width)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/borderWidth/medium"
+            }
+          }
+        },
+        {
+          "name": "table/strong-border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-table-strong-border)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/border/strong"
+            }
+          }
+        },
+        {
+          "name": "table/row-border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "syntax": "var(--kafka-table-row-border)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/border/default"
+            }
+          }
+        },
+        {
+          "name": "table/border-width",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "syntax": "var(--kafka-table-border-width)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/borderWidth/hairline"
+            }
+          }
+        },
+        {
+          "name": "table/fg",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-table-fg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/default"
+            }
+          }
+        },
+        {
+          "name": "table/padding-y",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-table-padding-y)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/12"
+            }
+          }
+        },
+        {
+          "name": "table/padding-x",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-table-padding-x)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/16"
+            }
+          }
+        },
+        {
+          "name": "search-field/icon",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-search-field-icon)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/muted"
+            }
+          }
+        },
+        {
+          "name": "search-field/clear-fg",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-search-field-clear-fg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/default"
+            }
+          }
+        },
+        {
+          "name": "search-field/clear-hover-bg",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-search-field-clear-hover-bg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/bg/hover"
+            }
+          }
+        },
+        {
+          "name": "search-field/clear-size",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "syntax": "var(--kafka-search-field-clear-size)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/size/touch"
+            }
+          }
+        },
+        {
+          "name": "search-field/clear-radius",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "syntax": "var(--kafka-search-field-clear-radius)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/radius/control"
+            }
+          }
+        },
+        {
+          "name": "search-field/status",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-search-field-status)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/muted"
+            }
+          }
+        },
+        {
+          "name": "fieldset/legend",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-fieldset-legend)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/default"
+            }
+          }
+        },
+        {
+          "name": "fieldset/hint",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-fieldset-hint)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/muted"
+            }
+          }
+        },
+        {
+          "name": "fieldset/header-gap",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "syntax": "var(--kafka-fieldset-header-gap)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/8"
+            }
+          }
+        },
+        {
+          "name": "fieldset/gap",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-fieldset-gap)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/20"
+            }
+          }
+        },
+        {
+          "name": "skip-link/bg",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-skip-link-bg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/bg/inverse"
+            }
+          }
+        },
+        {
+          "name": "skip-link/fg",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "syntax": "var(--kafka-skip-link-fg)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/color/fg/inverse"
+            }
+          }
+        },
+        {
+          "name": "skip-link/radius",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "syntax": "var(--kafka-skip-link-radius)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/radius/control"
+            }
+          }
+        },
+        {
+          "name": "skip-link/padding-x",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-skip-link-padding-x)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/20"
+            }
+          }
+        },
+        {
+          "name": "skip-link/min-height",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "syntax": "var(--kafka-skip-link-min-height)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/size/touch"
+            }
+          }
+        },
+        {
+          "name": "skip-link/offset",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "syntax": "var(--kafka-skip-link-offset)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/16"
+            }
+          }
+        },
+        {
+          "name": "skip-link/z",
+          "type": "FLOAT",
+          "scopes": [],
+          "syntax": "var(--kafka-skip-link-z)",
+          "values": {
+            "Default": {
+              "alias": "Semantic/layer/tooltip"
+            }
+          }
         }
       ]
     },

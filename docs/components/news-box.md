@@ -42,7 +42,7 @@ With a single item the dots are not shown.
 `floating` pins the box to the bottom right of the screen (full width minus a margin on phones). The frame below stands in for the screen. Put it once per page, at the end of the page.
 
 ```tsx
-<div className="relative h-96 overflow-hidden rounded-lg bg-(--kafka-color-bg-sunken) [transform:translateZ(0)]">
+<div className="relative h-96 overflow-hidden rounded-media bg-(--kafka-color-bg-sunken) [transform:translateZ(0)]">
   <Demo items={ITEMS.slice(0, 2)} floating label="Novedades en pantalla" />
 </div>
 ```
@@ -73,10 +73,7 @@ With a single item the dots are not shown.
 
 ## Tokens
 
-Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = `--kafka-` + the path in kebab-case.
-
-| Token | Value |
-|---|---|
+It has no tokens of its own: there is nothing to see.
 
 ## Related
 

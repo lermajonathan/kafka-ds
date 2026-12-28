@@ -80,7 +80,7 @@ for (const [id, entry] of Object.entries(registry)) {
   for (const m of p.own) md += `| \`${m.name}\`${m.optional ? '' : ' (required)'} | \`${esc(m.type)}\` | ${m.def ? `\`${esc(m.def)}\`` : ''} | ${esc(m.doc)} |\n`
   if (p.extendsText.length) md += `| …rest | \`${esc(p.extendsText.map((t) => t.replace(/^Omit<(.*?),.*$/, '$1')).join(', '))}\` | | Everything else is passed to the underlying element. |\n`
   md += `\n## Accessibility\n\n${g.accessibility.map((x) => `- ${x}`).join('\n')}\n\n## Content\n\n${g.content.map((x) => `- ${x}`).join('\n')}\n\n`
-  md += `## Tokens\n\nComponent tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = \`--kafka-\` + the path in kebab-case.\n\n| Token | Value |\n|---|---|\n`
+  md += !tokens.length ? `## Tokens\n\nIt has no tokens of its own: there is nothing to see.\n` : `## Tokens\n\nComponent tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). CSS variable = \`--kafka-\` + the path in kebab-case.\n\n| Token | Value |\n|---|---|\n`
   for (const [k, v] of tokens) md += `| \`${k}\` | \`${esc(typeof v.$value === 'string' ? v.$value : JSON.stringify(v.$value))}\` |\n`
   if (g.related?.length) md += `\n## Related\n\n${g.related.map((r) => `- \`${r}\``).join('\n')}\n`
   pages[`docs/components/${id}.md`] = md

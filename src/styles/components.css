@@ -12,6 +12,22 @@
   :root:not([data-contrast='normal']) .kafka-prose a { text-decoration-thickness: var(--kafka-border-width-medium); }
 }
 
+/* ── SkipLink: out of sight until the keyboard reaches it (still in the accessibility tree and in the tab order) ── */
+.kafka-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── SearchField: the browser's own clear button gives way to one with a name and a 44 px target ── */
+.kafka-search-input::-webkit-search-cancel-button { display: none; }
+
 ::selection {
   background: var(--kafka-color-selection-bg);
   color: var(--kafka-color-selection-fg);

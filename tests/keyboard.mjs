@@ -1323,6 +1323,78 @@ await withBrowser(async (browser) => {
   await drpTip.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {})
   check(await drpTip.isVisible() && /Del .*10 de nov.* al .*20 de nov/.test((await drpTip.textContent()) ?? ''), 'date range picker: a truncated value shows its full text in a tooltip')
   check((await exa('date-range-picker', 'filled').locator('[role=tooltip]').count()) === 0, 'date range picker: no tooltip when the whole value fits')
+  // ── Table ─────────────────────────────────────────────────────────────────
+  await go('table')
+  const tb = exa('table', 'programme').getByRole('table', { name: 'Sesiones del taller' })
+  check((await tb.count()) === 1, 'table: named by its caption')
+  check((await tb.getByRole('columnheader').count()) === 3 && (await tb.getByRole('rowheader').count()) === 4, 'table: real column and row headers')
+  check((await exa('table', 'programme').getByRole('region').count()) === 0, 'table: no extra keyboard stop when everything fits')
+  const tbox = exa('table', 'narrow').getByRole('region', { name: 'Ediciones de la novela' })
+  await tbox.waitFor({ timeout: 2000 }).catch(() => {})
+  check((await tbox.count()) === 1 && (await tbox.getAttribute('tabindex')) === '0', 'table: a table wider than its box is a named region that takes the focus')
+  if (await tbox.count()) {
+    await tbox.focus(); await press('ArrowRight'); await page.waitForTimeout(200)
+    check((await tbox.evaluate((e) => e.scrollLeft)) > 0, 'table: the arrow keys scroll it')
+  }
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'table: a wide table does not widen the page')
+
+  // ── SearchField ───────────────────────────────────────────────────────────
+  await go('search-field')
+  const sfe = exa('search-field', 'default')
+  const sfi = sfe.getByRole('searchbox', { name: 'Buscar en el archivo' })
+  check((await sfi.count()) === 1, 'search field: a searchbox named by its label')
+  await tall(sfi, 'search field')
+  check((await sfe.getByRole('status').innerText()).trim() === '3 textos encontrados', 'search field: the status says what was found')
+  await sfi.fill('noche')
+  check((await sfe.getByRole('status').innerText()).trim() === '1 texto encontrado', 'search field: the status changes with the text')
+  const sfc = sfe.getByRole('button', { name: 'Borrar la búsqueda' })
+  await tall(sfc, 'search field clear button')
+  await sfc.click()
+  check((await sfi.inputValue()) === '' && (await sfi.evaluate((e) => e === document.activeElement)), 'search field: clearing empties it and leaves the focus in the field')
+  check((await sfc.count()) === 0, 'search field: no clear button when it is empty')
+  await sfi.fill('río'); await press('Escape')
+  check((await sfi.inputValue()) === '', 'search field: Escape clears it')
+
+  // ── Fieldset ──────────────────────────────────────────────────────────────
+  await go('fieldset')
+  const fsg = exa('fieldset', 'default').getByRole('group', { name: 'Dirección de envío' })
+  check((await fsg.count()) === 1 && (await fsg.getByRole('textbox').count()) === 3, 'fieldset: a group named by its legend, with its fields inside')
+  const fsd = async (loc) => loc.evaluate((e) => (e.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean).map((i) => document.getElementById(i)?.textContent).join(' '))
+  check((await fsd(fsg)) === 'Para enviarte el libro impreso.', 'fieldset: the help describes the group')
+  check(/Escribe un correo o un teléfono/.test(await fsd(exa('fieldset', 'error').getByRole('group'))), 'fieldset: the error describes the group')
+
+  // ── SkipLink ──────────────────────────────────────────────────────────────
+  await go('skip-link')
+  const skip = exa('skip-link', 'default').getByRole('link', { name: 'Saltar al contenido' })
+  const size = async () => skip.evaluate((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, y: r.top } })
+  check((await size()).h <= 2, 'skip link: out of sight until it has the focus')
+  await skip.focus()
+  const shown = await size()
+  check(shown.h >= 44 && shown.w > 100 && shown.y >= 0, `skip link: shown at the top with the focus (${Math.round(shown.w)} × ${Math.round(shown.h)})`)
+  await press('Enter')
+  check((await page.evaluate(() => document.activeElement?.id)) === 'texto-del-ejemplo', 'skip link: Enter moves the focus to the content')
+
+  // ── VisuallyHidden ────────────────────────────────────────────────────────
+  await go('visually-hidden')
+  const vh = exa('visually-hidden', 'number').getByRole('button')
+  check(/^Notas\s*,\s*3 sin leer$/.test((await vh.evaluate((e) => [...e.childNodes].filter((n) => !(n instanceof Element && n.getAttribute('aria-hidden'))).map((n) => n.textContent).join('')))), 'visually hidden: what is heard completes what is seen')
+  check((await vh.locator('.sr-only').first().evaluate((e) => e.getBoundingClientRect().width)) <= 1, 'visually hidden: it takes no room on the page')
+
+  // ── High contrast ─────────────────────────────────────────────────────────
+  await page.goto(url({ only: 'reading-settings', theme: 'light' }))
+  const ctr = page.locator('[data-example="reading-settings/contrast"]')
+  const cgroup = ctr.getByRole('group', { name: 'Contraste' })
+  check((await cgroup.getByRole('radio').count()) === 3, 'reading settings: showContrast adds a group with three options')
+  const pageBg = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--kafka-color-border-default').trim())
+  const before = await pageBg()
+  await cgroup.getByRole('radio', { name: 'Alto' }).check({ force: true })
+  check((await page.evaluate(() => document.documentElement.dataset.contrast)) === 'more' && (await pageBg()) !== before, 'reading settings: choosing high contrast changes the tokens of the page')
+  await cgroup.getByRole('radio', { name: 'Automático' }).check({ force: true })
+  await page.emulateMedia({ contrast: 'more' })
+  check((await pageBg()) !== before, 'high contrast: automatic follows the system')
+  await cgroup.getByRole('radio', { name: 'Normal' }).check({ force: true })
+  check((await pageBg()) === before, 'high contrast: "normal" wins over the system')
+  await page.emulateMedia({ contrast: 'no-preference' })
 })
 
 console.log(`\n  ${passed} keyboard / ARIA checks passed`)
