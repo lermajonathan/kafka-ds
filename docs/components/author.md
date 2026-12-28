@@ -23,7 +23,7 @@ import { Author } from '@kafka-ds/react'
 Without a portrait, the initials stand in.
 
 ```tsx
-<Author name="Gabriel Rodríguez" role="Director de Altazor" />
+<Author name="Nora Villalba" role="Tallerista de poesía" />
 ```
 
 ### Portrait, link and bio
@@ -32,7 +32,7 @@ The portrait is decorative: the name beside it carries the meaning.
 
 ```tsx
 <div className="max-w-md">
-  <Author name="Gabriel Rodríguez" role="Director de Altazor" image="/avatar.svg" href="#equipo" bio="Escritor y tallerista. Dirige Altazor, un espacio de escritura creativa." />
+  <Author name="Nora Villalba" role="Tallerista de poesía" image="/avatar.svg" href="#equipo" bio="Escribe poesía y coordina un taller de escritura creativa." />
 </div>
 ```
 
@@ -41,7 +41,7 @@ The portrait is decorative: the name beside it carries the meaning.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `name` (required) | `string` |  |  |
-| `role` | `string` |  | Role or tagline, for example "Coordinador de Altazor". |
+| `role` | `string` |  | Role or tagline, for example "Tallerista de poesía". |
 | `image` | `string` |  | Portrait. If missing, the initials are shown. |
 | `href` | `string` |  | Link to the author's page. |
 | `bio` | `ReactNode` |  | A short biography, shown below the byline. |

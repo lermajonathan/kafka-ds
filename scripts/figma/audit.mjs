@@ -9,7 +9,7 @@ export function auditCall() {
   return `const GLYPHS = ${JSON.stringify(GLYPHS)}
 const SKIP = /^(Archive|Legacy)/
 const names = figma.root.children.map((p) => p.name)
-const out = { pages: names.length, dupPages: names.filter((n, i) => names.indexOf(n) !== i), empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 0, patternPages: 0, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], halfNamed: [], shadowClipped: [], unframed: [], cutText: [], tightRows: [] }
+const out = { pages: names.length, dupPages: names.filter((n, i) => names.indexOf(n) !== i), empty: 0, unboundFills: 0, glyphs: 0, collapsed: 0, unstyled: 0, docPages: 0, patternPages: 0, pagesWithoutMaster: [], pagesWithoutSections: [], wrongCanvas: [], darkParity: [], clippedSets: [], halfNamed: [], orphans: [], shadowClipped: [], unframed: [], cutText: [], tightRows: [] }
 const CANVAS = '#635841'
 const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('')
 const SECTIONS = ['§01', '§02', '§04', '§05', '§06', '§07']
@@ -21,6 +21,13 @@ for (const p of figma.root.children) {
   if (SKIP.test(p.name)) continue
   // Figma leaves a set out of the library when its variants do not all name the same properties
   for (const set of p.findAllWithCriteria({ types: ['COMPONENT_SET'] })) if (new Set(set.children.map((c) => c.name.split(', ').map((x) => x.split('=')[0]).join())).size > 1) out.halfNamed.push(p.name + ': ' + set.name)
+  // an instance keeps drawing after its component is deleted, but it no longer changes with the one that replaced it
+  for (const i of p.findAllWithCriteria({ types: ['INSTANCE'] })) {
+    let m = await i.getMainComponentAsync()
+    const remote = m?.remote
+    while (m && m.type !== 'PAGE') m = m.parent
+    if (!m && !remote) out.orphans.push(p.name + ': ' + i.name)
+  }
   for (const root of p.children.filter((c) => c.type === 'FRAME' && /^(Kafka|Pattern) · /.test(c.name))) {
     const pattern = root.name.startsWith('Pattern')
     if (p.name !== 'Cover') { // every page but the cover carries the editorial frame: running head, gold rule under the title, colophon
@@ -88,6 +95,7 @@ export function judge(r) {
   if (r.darkParity?.length) failures.push('light and dark show different specimens: ' + r.darkParity.join(', '))
   if (r.clippedSets?.length) failures.push('component sets that clip their shadows: ' + r.clippedSets.join(', '))
   if (r.halfNamed?.length) failures.push('variants that lack a property (Figma will not publish the set): ' + r.halfNamed.join(', '))
+  if (r.orphans?.length) failures.push('instances of a component that is no longer in the file (rebuild the page): ' + r.orphans.join(', '))
   if (r.shadowClipped?.length) failures.push('shadows cut by a clipping frame: ' + r.shadowClipped.join(', '))
   if (r.unframed?.length) failures.push('pages without the editorial frame: ' + r.unframed.join(', '))
   if (r.cutText?.length) failures.push('letters cut by a frame: ' + r.cutText.join(', '))

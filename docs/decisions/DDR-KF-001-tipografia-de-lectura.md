@@ -17,4 +17,4 @@ El eje de tamaño óptico de Literata hace que el mismo diseño se vea robusto e
 
 - Los tokens `fontFamily.reading` y los roles `typography.reading.*` ya apuntan a Literata.
 - Pendiente: autoalojar los archivos variables (regular, itálica, negrita) en WOFF2 con subconjunto latino, y fallback `Georgia`. No cargar desde CDN de terceros.
-- Revisar con texto real de Gabriel cuando lo entregue; si falla (p. ej. caracteres, itálicas largas), se reabre esta decisión.
+- Revisar con texto real del taller cuando esté disponible; si falla (p. ej. caracteres, itálicas largas), se reabre esta decisión.

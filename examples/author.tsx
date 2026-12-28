@@ -6,7 +6,7 @@ export const examples: Example[] = [
     id: 'initials',
     title: 'Initials and role',
     description: 'Without a portrait, the initials stand in.',
-    render: () => <Author name="Gabriel Rodríguez" role="Director de Altazor" />,
+    render: () => <Author name="Nora Villalba" role="Tallerista de poesía" />,
   },
   {
     id: 'portrait',
@@ -14,7 +14,7 @@ export const examples: Example[] = [
     description: 'The portrait is decorative: the name beside it carries the meaning.',
     render: () => (
       <div className="max-w-md">
-        <Author name="Gabriel Rodríguez" role="Director de Altazor" image="/avatar.svg" href="#equipo" bio="Escritor y tallerista. Dirige Altazor, un espacio de escritura creativa." />
+        <Author name="Nora Villalba" role="Tallerista de poesía" image="/avatar.svg" href="#equipo" bio="Escribe poesía y coordina un taller de escritura creativa." />
       </div>
     ),
   },

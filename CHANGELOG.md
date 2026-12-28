@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
+
 ## [1.1.0] · 28 dic 2026
 
 ### Añadido
