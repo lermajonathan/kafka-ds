@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+### Añadido
+
+- El archivo de Figma está en [Figma Community](https://www.figma.com/community/file/1719526412667723941).
+
 ### Cambiado
 
 - Los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
