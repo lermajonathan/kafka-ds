@@ -11,7 +11,7 @@ async function style(name, def) {
   await figma.loadFontAsync(s.fontName); return s
 }
 const T = async (txt, st, fill, o = {}) => { const t = figma.createText(); t.textStyleId = (await style(st)).id; t.characters = txt; t.fills = [paint(fill)]; if (o.w) { t.textAutoResize = 'HEIGHT'; t.resize(o.w, t.height) } return t }
-const AL = (dir, o = {}) => { const f = figma.createAutoLayout(dir); f.name = o.name || 'Frame'; f.fills = o.fill ? [paint(o.fill)] : []; f.itemSpacing = o.gap || 0; if (o.px !== undefined) f.paddingLeft = f.paddingRight = o.px; if (o.py !== undefined) f.paddingTop = f.paddingBottom = o.py; if (o.align) f.counterAxisAlignItems = o.align; if (o.justify) f.primaryAxisAlignItems = o.justify; return f }
+const AL = (dir, o = {}) => { const f = figma.createAutoLayout(dir); f.clipsContent = false; f.name = o.name || 'Frame'; f.fills = o.fill ? [paint(o.fill)] : []; f.itemSpacing = o.gap || 0; if (o.px !== undefined) f.paddingLeft = f.paddingRight = o.px; if (o.py !== undefined) f.paddingTop = f.paddingBottom = o.py; if (o.align) f.counterAxisAlignItems = o.align; if (o.justify) f.primaryAxisAlignItems = o.justify; return f }
 
 await style('Doc/Cover Title', { font: { family: 'Literata', style: 'Bold' }, size: 236, ls: -1.5, lh: 90 })
 await style('Doc/Cover Lead', { font: { family: 'Literata', style: 'Regular' }, size: 26, lh: 140 })

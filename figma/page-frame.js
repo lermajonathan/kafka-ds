@@ -10,7 +10,7 @@ const styles = await figma.getLocalTextStylesAsync()
 const S = (name) => styles.find((x) => x.name === name)
 for (const n of ['UI/Overline', 'UI/Label']) await figma.loadFontAsync(S(n).fontName)
 const T = (txt, st, fill) => { const t = figma.createText(); t.textStyleId = S(st).id; t.characters = txt; t.fills = [paint(fill)]; return t }
-const AL = (dir, o = {}) => { const f = figma.createAutoLayout(dir); f.name = o.name; f.fills = o.fill ? [paint(o.fill)] : []; f.itemSpacing = o.gap || 0; if (o.justify) f.primaryAxisAlignItems = o.justify; if (o.align) f.counterAxisAlignItems = o.align; return f }
+const AL = (dir, o = {}) => { const f = figma.createAutoLayout(dir); f.clipsContent = false; f.name = o.name; f.fills = o.fill ? [paint(o.fill)] : []; f.itemSpacing = o.gap || 0; if (o.justify) f.primaryAxisAlignItems = o.justify; if (o.align) f.counterAxisAlignItems = o.align; return f }
 const thousands = String(DATA.tokens).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
 const done = [], skipped = []

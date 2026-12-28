@@ -16,7 +16,7 @@ const root = page.children.find((c) => c.name === 'Kafka · Foundations')
 const section = (name) => root.children.find((c) => c.name === name)
 const write = (node, text) => { if (node.characters !== text) node.characters = text }
 const T = (txt, st, fill) => { const t = figma.createText(); t.textStyleId = S(st).id; t.characters = txt; t.name = txt.slice(0, 40); t.fills = [paint(fill)]; return t }
-const AL = (dir, name, gap) => { const f = figma.createAutoLayout(dir); f.name = name; f.fills = []; f.itemSpacing = gap; return f }
+const AL = (dir, name, gap) => { const f = figma.createAutoLayout(dir); f.clipsContent = false; f.name = name; f.fills = []; f.itemSpacing = gap; return f }
 const put = (parent, node, fill = true) => { parent.appendChild(node); if (fill) { if (node.type === 'TEXT') node.textAutoResize = 'HEIGHT'; node.layoutSizingHorizontal = 'FILL' } return node }
 const es = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 

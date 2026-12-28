@@ -76,6 +76,9 @@ for (const id of PAGES) assert.doesNotMatch(src(id).replace(/const paint = [^\n]
   const call = frameCall(['Button', 'Tabs'])
   assert.match(call, /"Button","Tabs"|\["Button","Tabs"\]/); assert.ok(call.length < 20000)
 }
+// no layout frame cuts the letters that go below the line, and wrapped rows are as far apart as the columns
+for (const f of ['pages/cover', 'pages/getting-started', 'pages/foundations', 'page-frame']) assert.match(readFileSync(new URL(`../figma/${f}.js`, import.meta.url), 'utf8'), /const AL = [^\n]*clipsContent = false/, f + ': its frames must not clip')
+assert.match(src('getting-started'), /counterAxisSpacing = f\.itemSpacing/)
 // every call is self-contained
 for (const id of PAGES) { const call = pageCall(id); assert.match(call, /return /); assert.ok(call.length < 45000, id + ' call too long: ' + call.length) }
 console.log('figma-pages: ok')
