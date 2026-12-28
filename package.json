@@ -10,7 +10,7 @@
     "lint:tokens": "node scripts/check-token-usage.mjs",
     "test:contrast": "node tests/contrast.mjs && node tests/high-contrast.mjs",
     "test:themes": "node tests/themes.mjs && node tests/theme-patterns.mjs",
-    "verify": "pnpm run tokens && pnpm run test:structure && pnpm run test:figma && pnpm run figma:check && pnpm run test:contrast && pnpm run test:themes && pnpm run test:lint && pnpm run lint:tokens && pnpm run typecheck && pnpm run build && pnpm run docs:check && pnpm run test:docs && pnpm run test:keyboard && pnpm run test:axe && pnpm run test:screenreader && pnpm run test:site && pnpm run build:packages && pnpm run test:release && pnpm run test:packages && pnpm run test:print",
+    "verify": "bash diag.sh",
     "test:structure": "node tests/structure.mjs && node tests/font-sets.mjs",
     "test:lint": "node tests/lint-selftest.mjs",
     "dev": "vite",

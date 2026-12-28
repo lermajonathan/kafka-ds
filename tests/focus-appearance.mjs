@@ -49,6 +49,7 @@ await withBrowser(async (browser) => {
         const side = parseFloat(getComputedStyle(a).getPropertyValue('--kafka-slider-thumb-size')) * 16 || 24
         return {
           what: `${a.tagName.toLowerCase()} "${(a.getAttribute('aria-label') ?? shown.textContent ?? '').trim().slice(0, 30)}"`,
+          chain: around.map((e) => { const s = getComputedStyle(e); return `${e.tagName}:${s.outlineStyle}/${s.outlineWidth}/${s.opacity}/${e.matches(':focus-visible')}/${e.matches(':has(:focus-visible)')}` }).join(' '),
           x: r.x, y: r.y, w: r.width, h: r.height, edge: thumb ? 2 * (side + side) : lines,
         }
       })
@@ -66,7 +67,7 @@ await withBrowser(async (browser) => {
       const need = Math.round(MIN_COVER * 2 * Math.min(f.edge, 2 * (clip.width + clip.height)))
       const got = changed(on, off)
       checked++
-      if (got < need) failures.push(`${mode.theme}${mode.contrast ? ' high contrast' : ''} · ${id}: ${f.what} shows too little focus (${got} px change by 3:1, needs ${need})`)
+      if (got < need) failures.push(`${mode.theme}${mode.contrast ? ' high contrast' : ''} · ${id}: ${f.what} shows too little focus (${got} px change by 3:1, needs ${need}) ${f.chain}`)
     }
   }
 })
