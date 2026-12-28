@@ -33,7 +33,9 @@ try {
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()) }) // failed loads are reported by the response listener
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/no-existe.jpg')) errors.push(`${r.status()} ${r.url()}`) })
   page.on('request', (r) => { if (!r.url().startsWith(ORIGIN) && !r.url().startsWith('data:')) foreign.push(r.url()) })
-  const go = async (hash) => { await page.goto(BASE + (hash ? '#' + hash : '')); await page.waitForSelector('main h1') }
+  const go = async (hash) => { await page.goto(BASE + (hash ? '#' + hash : '')); await page.waitForSelector('main h1'); await loaded() }
+  // The text of a page arrives after its head: wait until nothing says "Cargando…"
+  const loaded = () => page.waitForFunction(() => ![...document.querySelectorAll('main [role="status"]')].some((s) => /Cargando/.test(s.textContent)), null, { timeout: 10000 })
 
   // Home
   await go('')
