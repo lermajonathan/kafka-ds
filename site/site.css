@@ -50,7 +50,7 @@ body { margin: 0; background: var(--kafka-color-bg-page); color: var(--kafka-col
 .main-nav a:hover { border-bottom-color: var(--kafka-color-border-strong); }
 .main-nav a[aria-current='page'] { border-bottom-color: var(--kafka-color-border-brand); }
 .top-tools { display: flex; align-items: center; justify-content: flex-end; gap: var(--kafka-space-12); }
-.main-nav a:focus-visible, .foot-cols a:focus-visible, .foot-top:focus-visible, .l-btn:focus-visible, .landing :is(a, button, input):not(.kafka-focus):focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
+.main-nav a:focus-visible, .foot-cols a:focus-visible, .foot-top:focus-visible, .l-btn:focus-visible, .landing :is(a, button, input):not(.kafka-focus, .live-example *):focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: 2px; }
 .content-wide { outline: none; }
 .content-wide:focus-visible { outline: 2px solid var(--kafka-color-border-focus); outline-offset: -2px; }
 

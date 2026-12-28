@@ -35,6 +35,9 @@ await withBrowser(async (browser) => {
       const f = await page.evaluate(() => {
         const a = document.activeElement
         if (!a || a === document.body || !a.closest('main') || a.tagName === 'IFRAME') return null
+        // Past the last control the focus leaves the page and the browser still names it: each one is measured once.
+        if (a.measured) return null
+        a.measured = true
         // A slider shows its focus on the thumb; a hidden input, on what is drawn next to it or on the box that holds it.
         const thumb = a.matches('input[type=range]')
         const ringed = (e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 && s.opacity !== '0' && b.width > 2 && b.height > 2 }
