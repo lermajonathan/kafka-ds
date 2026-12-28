@@ -17,6 +17,7 @@ if (cols.Semantic && cols.Semantic.modes.join() !== 'Light,Dark,High contrast,Hi
 if (cols.Primitives && cols.Primitives.modes.join() !== 'Value') fail('Primitives has one mode: Value')
 
 for (const [key, { c, v }] of names) {
+  if (/^color\/border\//.test(v.name) && v.scopes.join() !== 'STROKE_COLOR') fail(`${key}: a border colour is a stroke`)
   if (!v.scopes || v.scopes.includes('ALL_SCOPES')) fail(`${key}: scopes must be explicit`)
   if (c.name === 'Primitives' && v.scopes.length) fail(`${key}: primitives are hidden (scopes [])`)
   if (!/^var\(--kafka-[a-z0-9-]+\)$/.test(v.syntax)) fail(`${key}: bad WEB code syntax ${v.syntax}`)

@@ -1,7 +1,7 @@
 const B = 'Components/button/'
 const G = 'Components/button-group/'
 const btn = (t, v) => ({ frame: true, name: 'Button', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', py: B + 'padding-y', radius: B + 'radius', minHeight: 44, minHeightVar: B + 'min-height',
-  fill: v === 'primary' ? B + 'primary/bg' : null, stroke: v === 'outline' ? B + 'outline/border' : null, sw: 1, children: [{ text: t, style: 'UI/Button', fill: B + v + '/fg' }] })
+  fill: v === 'primary' ? B + 'primary/bg' : null, stroke: v === 'outline' ? B + 'outline/border' : B + 'primary/edge', sw: v === 'outline' ? 1 : 2, children: [{ text: t, style: 'UI/Button', fill: B + v + '/fg' }] })
 // Joined: one shape (rounded outside only), one line between the parts, no gaps. Each part has only a right line, except the last.
 const part = (t, children) => ({ frame: true, name: 'Part', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', px: B + 'padding-x', py: B + 'padding-y', minHeight: 44, minHeightVar: B + 'min-height', children, ...{} })
 const label = (t) => [{ text: t, style: 'UI/Button', fill: B + 'outline/fg' }]

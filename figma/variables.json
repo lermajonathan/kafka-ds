@@ -2598,8 +2598,7 @@
           "name": "color/border/on-sunken",
           "type": "COLOR",
           "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
+            "STROKE_COLOR"
           ],
           "syntax": "var(--kafka-color-border-on-sunken)",
           "values": {
@@ -14413,7 +14412,7 @@
           "name": "search-field/status",
           "type": "COLOR",
           "scopes": [
-            "FRAME_FILL",
+            "TEXT_FILL",
             "SHAPE_FILL"
           ],
           "syntax": "var(--kafka-search-field-status)",

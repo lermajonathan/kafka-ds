@@ -23,7 +23,7 @@ for (const d of docs) {
   for (const e of d.examples) if (!e.title || !e.code.includes('<')) fail(`${at}: example ${e.title}`)
   if (!d.props.length && !NO_PROPS_OK.has(d.id)) fail(`${at}: props`)
   if (!d.accessibility.length) fail(`${at}: accessibility`)
-  if (!d.tokens.length && d.id !== 'theme-toggle') fail(`${at}: tokens`)
+  if (!d.tokens.length && !['theme-toggle', 'visually-hidden'].includes(d.id)) fail(`${at}: tokens`)
   for (const t of d.tokens) if (!t.name || !t.value) fail(`${at}: token row`)
 }
 const pq = docs.find((d) => d.id === 'pull-quote')

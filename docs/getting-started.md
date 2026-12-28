@@ -45,13 +45,13 @@ Kafka trae un modo de alto contraste, en claro y en oscuro, que sigue al disposi
 Si quieres que el lector lo elija, añade `showContrast` a `ReadingSettings`. `ThemeProvider` guarda la elección y la aplica, y `useTheme()` da `contrast` y `setContrast`.
 
 ```tsx
-const { theme, setTheme, contrast, setContrast } = useTheme()
+const { mode, setMode, contrast, setContrast } = useTheme()
 const [reading, setReading] = useState(defaultReadingPreferences)
 
 <ReadingSettings
   showContrast
-  value={{ ...reading, theme, contrast }}
-  onChange={(next) => { setReading(next); setTheme(next.theme); setContrast(next.contrast ?? 'system') }}
+  value={{ ...reading, theme: mode, contrast }}
+  onChange={(next) => { setReading(next); setMode(next.theme); setContrast(next.contrast ?? 'system') }}
 />
 ```
 

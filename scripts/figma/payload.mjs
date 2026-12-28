@@ -65,6 +65,8 @@ const FILL_WORDS = new Set(['bg', 'surface', 'fill', 'track', 'thumb', 'rail', '
 function colorScopes(path) {
   const words = path.flatMap((seg) => seg.split('-')).reverse()
   if (path[0] === 'color' && path[1] === 'shadow') return ['EFFECT_COLOR']
+  if (path[0] === 'color' && path[1] === 'border') return ['STROKE_COLOR'] // also `on-sunken`, whose last word names the fill it closes
+  if (path.join('.') === 'search-field.status') return ['TEXT_FILL', 'SHAPE_FILL'] // a line of text, not a status fill
   for (const w of words) {
     if (w === 'shadow') return ['EFFECT_COLOR']
     if (STROKE_WORDS.has(w)) return ['STROKE_COLOR']
