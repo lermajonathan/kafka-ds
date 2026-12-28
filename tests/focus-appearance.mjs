@@ -32,7 +32,9 @@ await withBrowser(async (browser) => {
     const seen = new Set()
     for (let i = 0; i < TABS; i++) {
       await page.keyboard.press('Tab')
-      const f = await page.evaluate(() => {
+      const f = await page.evaluate(async () => {
+        // Even with reduced motion a change takes 0.01 ms, so the ring is read two frames later, once it is drawn.
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
         const a = document.activeElement
         if (!a || a === document.body || !a.closest('main') || a.tagName === 'IFRAME') return null
         // Past the last control the focus leaves the page and the browser still names it: each one is measured once.

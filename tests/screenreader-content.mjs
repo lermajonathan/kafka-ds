@@ -160,6 +160,20 @@ await withBrowser(async (browser) => {
     const marked = await inDom(page, () => [...document.querySelectorAll('[aria-label^="Ver noticia"]')].filter((b) => b.getAttribute('aria-current') || b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-selected') === 'true').length)
     check(marked >= 1, 'news box: the dot of the news being shown is marked as current')
   }
+  // ── Table and VisuallyHidden ─────────────────────────────────────────────────────────────────────────────────
+  {
+    const page = await example(browser, 'table')
+    const tree = await axTree(page)
+    check(named(tree, 'table', 'Sesiones del taller') && named(tree, 'table', 'Ediciones de la novela'), 'table: the caption names the table')
+    check(['Tema', 'Lectura', 'Páginas'].every((n) => named(tree, 'columnheader', n)), 'table: every column has its header')
+    check(named(tree, 'rowheader', 'La voz que cuenta'), 'table: the first cell is the header of its row')
+    check(named(tree, 'region', 'Ediciones de la novela') && !named(tree, 'region', 'Sesiones del taller'), 'table: only the table that scrolls is a region that can take the focus')
+  }
+  {
+    const tree = await axTree(await example(browser, 'visually-hidden'))
+    check(ofRole(tree, 'button').some((b) => /^Notas\s*, 3 sin leer$/.test(b.name)), `visually hidden: the number is heard with its word (${JSON.stringify(ofRole(tree, 'button').map((b) => b.name))})`)
+    check(named(tree, 'heading', 'Etiquetas del texto') && named(tree, 'region', 'Etiquetas del texto'), 'visually hidden: a heading that is not seen still names its region')
+  }
 })
 
 finish()

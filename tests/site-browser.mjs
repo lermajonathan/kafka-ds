@@ -211,7 +211,7 @@ try {
   await go('/components')
   const cat = page.getByRole('searchbox', { name: 'Buscar un componente' })
   const status = page.locator('.c-status[role=status]')
-  const cards = page.locator('[data-catalog] article')
+  const cards = page.locator('[data-catalog] article:not([data-thumb] article)')
   const fams = page.getByRole('navigation', { name: 'Familias' })
   check(await cat.count() === 1, 'catalogue: needs one search field named "Buscar un componente"')
   check((await status.innerText()) === `${N} componentes` && await cards.count() === N, `catalogue: all of them on one page, status was "${await status.innerText()}" with ${await cards.count()} cards`)
@@ -242,9 +242,9 @@ try {
   // Thumbnails are the real components, shown inert, and none is wider than its frame allows
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) } window.scrollTo(0, 0) })
   await page.waitForFunction(() => [...document.querySelectorAll('.c-fit')].every((t) => t.childElementCount > 0), null, { timeout: 10000 }).catch(() => {})
-  const bare = await page.$$eval('[data-catalog] article', (as) => as.filter((a) => !a.querySelector('.c-fit > *')).map((a) => a.querySelector('h3').textContent))
+  const bare = await page.$$eval('[data-catalog] article:not([data-thumb] article)', (as) => as.filter((a) => !a.querySelector('.c-fit > *')).map((a) => a.querySelector('h3').textContent))
   check(bare.length === 0, `catalogue: cards without a miniature: ${bare.join(', ')}`)
-  const unseen = await page.$$eval('[data-catalog] article', (as) => as.filter((a) => { const f = a.querySelector('.c-fit').getBoundingClientRect(); return f.height < 8 || f.width < 8 }).map((a) => a.querySelector('h3').textContent))
+  const unseen = await page.$$eval('[data-catalog] article:not([data-thumb] article)', (as) => as.filter((a) => { const f = a.querySelector('.c-fit').getBoundingClientRect(); return f.height < 8 || f.width < 8 }).map((a) => a.querySelector('h3').textContent))
   check(unseen.length === 0, `catalogue: miniatures with nothing to see: ${unseen.join(', ')}`)
   check(await page.locator('[data-thumb][aria-hidden="true"][inert]').count() === await page.locator('[data-thumb]').count(), 'catalogue: miniatures must be hidden from assistive technology and inert')
   // "/" reaches the search
