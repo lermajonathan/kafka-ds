@@ -24,6 +24,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ### Corregido
 
+- `RadioCard` no dibujaba el punto de la opción elegida ni el anillo de foco: solo cambiaba el borde. Ahora muestra los dos, y el anillo rodea toda la tarjeta.
+- El anillo de foco no se veía sobre fondos de oro en el tema oscuro (`SplitButton`, `ButtonGroup` unido y las tarjetas VIP), se cortaba en `Tabs` y faltaba en los enlaces de `Prose` y de `Author`. Una prueba nueva lo mide con imágenes en cada componente.
 - El peso normal del texto de ayuda en `Field`, `Radio`, `RadioCard`, `CheckboxGroup` y los calendarios, y el radio del foco en `NewsBox`: usaban clases que no existían y no se aplicaban. Una prueba nueva las detecta.
 - Las clases cortas de tipografía (`.kafka-type-reading-body`, `.kafka-type-ui-label`…) no estaban en el CSS publicado, aunque la documentación las usaba. Con ellas recuperan su estilo el título de `ReadingSettings` y el de `Embed`. Las largas siguen funcionando.
 

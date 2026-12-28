@@ -35,14 +35,18 @@ await withBrowser(async (browser) => {
       const f = await page.evaluate(() => {
         const a = document.activeElement
         if (!a || a === document.body || !a.closest('main') || a.tagName === 'IFRAME') return null
-        // A slider shows its focus on the thumb, and a hidden radio on the label drawn next to it.
+        // A slider shows its focus on the thumb; a hidden input, on what is drawn next to it or on the box that holds it.
         const thumb = a.matches('input[type=range]')
-        const shown = a.classList.contains('sr-only') ? a.nextElementSibling ?? a : a
+        const ringed = (e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 && s.opacity !== '0' && b.width > 2 && b.height > 2 }
+        const around = [a, ...(a.matches('input') ? a.parentElement.querySelectorAll('span') : [])]
+        for (let e = a.parentElement; e && !e.matches('main'); e = e.parentElement) around.push(e)
+        const shown = (thumb ? null : around.find(ringed)) ?? (a.classList.contains('sr-only') ? a.nextElementSibling : null) ?? a
         const r = shown.getBoundingClientRect()
+        const lines = [...shown.getClientRects()].reduce((n, b) => n + 2 * (b.width + b.height), 0) // a link can take two lines
         const side = parseFloat(getComputedStyle(a).getPropertyValue('--kafka-slider-thumb-size')) * 16 || 24
         return {
           what: `${a.tagName.toLowerCase()} "${(a.getAttribute('aria-label') ?? shown.textContent ?? '').trim().slice(0, 30)}"`,
-          x: r.x, y: r.y, w: r.width, h: r.height, edge: thumb ? 2 * (side + side) : 2 * (r.width + r.height),
+          x: r.x, y: r.y, w: r.width, h: r.height, edge: thumb ? 2 * (side + side) : lines,
         }
       })
       if (!f || seen.has(f.what) || f.w < 2 || f.h < 2) continue

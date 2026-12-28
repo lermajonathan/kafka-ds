@@ -1130,6 +1130,8 @@ await withBrowser(async (browser) => {
   const rcOn = await rcCard.evaluate((e) => getComputedStyle(e).borderTopColor)
   const rcOff = await rc.locator('label').nth(0).evaluate((e) => getComputedStyle(e).borderTopColor)
   check(rcOn !== rcOff, 'radio card: the selected card has its own border colour')
+  const rcDots = () => rc.locator('.kafka-drawn').evaluateAll((els) => els.map((e) => getComputedStyle(e).display !== 'none').join())
+  check((await rcDots()) === 'false,true,false', `radio card: only the chosen option shows its dot (${await rcDots()})`)
   const rcTabs = await rc.getByRole('radio').evaluateAll((els) => els.filter((e) => !e.disabled && e.tabIndex === 0).length)
   check(rcTabs >= 1, 'radio card: the group is reachable with Tab')
   await rc.getByRole('radio', { name: 'Temporada', exact: true }).focus(); await press('ArrowUp')

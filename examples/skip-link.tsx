@@ -1,4 +1,4 @@
-import { SkipLink } from '../src/components'
+import { Link, SkipLink } from '../src/components'
 import type { Example } from './types'
 
 export const examples: Example[] = [
@@ -11,8 +11,8 @@ export const examples: Example[] = [
         <SkipLink href="#texto-del-ejemplo" />
         <nav aria-label="Menú del ejemplo">
           <ul className="m-0 flex list-none gap-4 p-0">
-            <li><a href="#revista">Revista</a></li>
-            <li><a href="#talleres">Talleres</a></li>
+            <li><Link href="#revista">Revista</Link></li>
+            <li><Link href="#talleres">Talleres</Link></li>
           </ul>
         </nav>
         <div id="texto-del-ejemplo" tabIndex={-1} className="kafka-focus mt-4">El texto empieza aquí.</div>

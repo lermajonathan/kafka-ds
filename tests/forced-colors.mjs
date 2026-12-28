@@ -22,8 +22,9 @@ await withBrowser(async (browser) => {
       const f = await page.evaluate(() => {
         const a = document.activeElement
         if (!a || a === document.body || !a.closest('main') || a.tagName === 'IFRAME') return null
-        // A hidden input shows its focus on the element drawn next to it; a range input, on its thumb.
+        // A hidden input shows its focus on the element drawn next to it or on the box that holds it; a range input, on its thumb.
         const near = [a, ...(a.parentElement?.querySelectorAll('span') ?? [])]
+        for (let e = a.parentElement; e && !e.matches('main'); e = e.parentElement) near.push(e)
         const shows = (el) => { const s = getComputedStyle(el); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 }
         const range = a.matches('input[type=range]') && getComputedStyle(a, '::-webkit-slider-thumb').outlineStyle !== 'none'
         return { what: `${a.tagName.toLowerCase()} "${(a.getAttribute('aria-label') ?? a.textContent ?? '').trim().slice(0, 30)}"`, ok: near.some(shows) || range || a.matches('input[type=range]') }
@@ -59,7 +60,7 @@ await withBrowser(async (browser) => {
   }
   await keeps('switch', '.kafka-switch-thumb')
   await keeps('radio', 'input:checked ~ .kafka-drawn')
-  await keeps('radio-card', 'input:checked ~ .kafka-drawn')
+  await keeps('radio-card', 'label:has(input:checked) .kafka-drawn')
   await keeps('progress', '.kafka-progress-bar')
   await keeps('divider', '.kafka-drawn')
 
