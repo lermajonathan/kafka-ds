@@ -51,7 +51,7 @@ await withBrowser(async (browser) => {
   }
   {
     const tree = await axTree(await example(browser, 'author'))
-    check(ofRole(tree, 'link').length >= 1 && ofRole(tree, 'link').every((l) => l.name && !/Gabriel Rodríguez Gabriel/.test(l.name)), 'author: the link is named with the author once, not twice (image and text)')
+    check(ofRole(tree, 'link').length >= 1 && ofRole(tree, 'link').every((l) => l.name && !/Nora Villalba Nora/.test(l.name)), 'author: the link is named with the author once, not twice (image and text)')
   }
   {
     const page = await example(browser, 'reading-time')

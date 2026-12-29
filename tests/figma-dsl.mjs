@@ -103,8 +103,9 @@ console.log('figma-button-family: ok')
 
 // Avatar shows photos (generated once; hashes are kept in the file so rebuilding keeps them) and a group
 assert.match(master('avatar'), /avatarPhotos/, 'Avatar reads the stored photo hashes')
-assert.match(master('avatar'), /Photo=Medium/, 'Avatar shows photo variants')
-assert.match(master('avatar'), /Group=Photos/, 'Avatar shows a group of photos')
+assert.match(master('avatar'), /content: 'Photo'/, 'Avatar shows photo variants')
+assert.match(master('avatar'), /content: 'Group'/, 'Avatar shows a group of photos')
+assert.match(master('avatar'), /`Size=\$\{[^`]+Shape=\$\{[^`]+Status=\$\{[^`]+Content=\$\{/, 'every Avatar variant names its four properties')
 console.log('figma-avatar: ok')
 
 // CountBadge shows the red tone for notifications

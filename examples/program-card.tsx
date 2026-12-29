@@ -16,7 +16,7 @@ export const examples: Example[] = [
       <div className="max-w-md">
         <ProgramCard
           title="Taller de poesía"
-          subtitle="Con Gabriel Rodríguez"
+          subtitle="Con Nora Villalba"
           cover={{ Icon: IconPen, tone: 'gold' }}
           badges={<Badge tone="success">Inscripciones abiertas</Badge>}
           price="$200.000"

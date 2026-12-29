@@ -28,7 +28,7 @@ No image yet? The card draws a cover from an icon and a tone. The title always s
 <div className="max-w-md">
   <ProgramCard
     title="Taller de poesía"
-    subtitle="Con Gabriel Rodríguez"
+    subtitle="Con Nora Villalba"
     cover={{ Icon: IconPen, tone: 'gold' }}
     badges={<Badge tone="success">Inscripciones abiertas</Badge>}
     price="$200.000"

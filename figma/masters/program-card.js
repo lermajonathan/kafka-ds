@@ -16,7 +16,7 @@ for (const hl of ['None', 'Featured']) {
             { frame: true, name: 'Price', dir: 'HORIZONTAL', align: 'CENTER', px: P + 'price-padding-x', py: P + 'price-padding-y', radius: 'Semantic/radius/pill', fill: P + 'price-bg', children: [{ text: price, style: 'UI/Label', fill: P + 'price-fg' }] }] },
           { frame: true, name: 'Title', dir: 'VERTICAL', gap: 4, px: 8, fillWidth: true, children: [
             { text: 'Taller de poesía', style: 'Reading/Heading SM', fill: P + 'title-fg' },
-            { text: 'Con Gabriel Rodríguez', style: 'UI/Label', fill: P + 'subtitle-fg' }] }] },
+            { text: 'Con Nora Villalba', style: 'UI/Label', fill: P + 'subtitle-fg' }] }] },
         { frame: true, name: 'Body', dir: 'VERTICAL', p: P + 'body-padding', gap: P + 'body-gap', fillWidth: true, children: [
           { text: 'Diez sesiones para escribir, leer en voz alta y revisar tus propios poemas.', style: 'Reading/Body', fill: 'Semantic/color/fg/default', fillWidth: true },
           { frame: true, name: 'Meta', dir: 'HORIZONTAL', align: 'CENTER', gap: P + 'meta-gap', fillWidth: true, children: [

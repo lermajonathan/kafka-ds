@@ -1,10 +1,10 @@
-// Phase B pages of the Figma file (Cover, Getting started, Foundations, Icons, Decisions). Numbers come from the repo; the page code lives in figma/pages/<id>.js.
+// Phase B pages of the Figma file (Cover, Getting started, Foundations, Icons, Decisions, Community previews). Numbers come from the repo; the page code lives in figma/pages/<id>.js.
 // Print one with:  node scripts/figma/print-page.mjs <id>   and paste the result in use_figma.
 import { readFileSync } from 'node:fs'
 import { buildDocs } from './docs.mjs'
 import { buildPayload } from './payload.mjs'
 
-export const PAGES = ['cover', 'getting-started', 'foundations', 'icons', 'decisions']
+export const PAGES = ['cover', 'getting-started', 'foundations', 'icons', 'decisions', 'community']
 
 const leaves = (o) => Object.entries(o).reduce((n, [k, v]) => n + (k.startsWith('$') ? 0 : v && typeof v === 'object' ? ('$value' in v ? 1 : leaves(v)) : 0), 0)
 const countTokens = () => ['primitives', 'semantic', 'components'].reduce((n, f) => n + leaves(JSON.parse(readFileSync(new URL(`../../tokens/${f}.json`, import.meta.url), 'utf8'))), 0)

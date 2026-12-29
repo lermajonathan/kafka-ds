@@ -18,17 +18,20 @@ const mk = async (name, size, square, status, photo) => {
   if (status) dot(c, size, status)
   comps.push(c)
 }
-for (const s of ['sm', 'md', 'lg']) await mk('Size=' + s[0].toUpperCase() + s.slice(1), s, false, null)
-await mk('Shape=Square', 'md', true, null)
-for (const st of ['online', 'away', 'busy', 'offline']) await mk('Status=' + st[0].toUpperCase() + st.slice(1), 'md', false, st)
+// Every variant names every property: Figma leaves a set out of the library when one of its variants lacks a value.
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
+const named = ({ size = 'md', shape = 'Circle', status = 'None', content = 'Initials' }) => `Size=${cap(size)}, Shape=${shape}, Status=${cap(status)}, Content=${content}`
+for (const s of ['sm', 'md', 'lg']) await mk(named({ size: s }), s, false, null)
+await mk(named({ shape: 'Square' }), 'md', true, null)
+for (const st of ['online', 'away', 'busy', 'offline']) await mk(named({ status: st }), 'md', false, st)
 // Photos: three sizes, a square one for organisations, and a photo with presence
-await mk('Photo=Small', 'sm', false, null, 0)
-await mk('Photo=Medium', 'md', false, null, 1)
-await mk('Photo=Large', 'lg', false, null, 2)
-await mk('Photo=Online', 'md', false, 'online', 3)
+await mk(named({ size: 'sm', content: 'Photo' }), 'sm', false, null, 0)
+await mk(named({ content: 'Photo' }), 'md', false, null, 1)
+await mk(named({ size: 'lg', content: 'Photo' }), 'lg', false, null, 2)
+await mk(named({ status: 'online', content: 'Photo' }), 'md', false, 'online', 3)
 // Group: overlapping photos with a +N chip, each with a ring in the page colour
 const ring = (i, size) => ({ frame: true, name: 'Person ' + (i + 1), width: px[size], height: px[size], radius: 'Semantic/radius/pill', stroke: A + 'ring', sw: 2, fill: A + 'bg', children: [] })
-const group = await H.comp({ name: 'Group=Photos', dir: 'HORIZONTAL', align: 'CENTER', children: [ring(0, 'md'), ring(1, 'md'), ring(2, 'md'), { frame: true, name: 'More', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', width: 48, height: 48, radius: 'Semantic/radius/pill', stroke: A + 'ring', sw: 2, fill: A + 'overflow-bg', children: [{ text: '+2', style: 'UI/Label', fill: A + 'overflow-fg' }] }] }, host)
+const group = await H.comp({ name: named({ content: 'Group' }), dir: 'HORIZONTAL', align: 'CENTER', children: [ring(0, 'md'), ring(1, 'md'), ring(2, 'md'), { frame: true, name: 'More', dir: 'HORIZONTAL', align: 'CENTER', justify: 'CENTER', width: 48, height: 48, radius: 'Semantic/radius/pill', stroke: A + 'ring', sw: 2, fill: A + 'overflow-bg', children: [{ text: '+2', style: 'UI/Label', fill: A + 'overflow-fg' }] }] }, host)
 group.itemSpacing = -12
 group.children.slice(0, 3).forEach((n, i) => { const f = photoFill(i); if (f) n.fills = f; n.clipsContent = true })
 comps.push(group)

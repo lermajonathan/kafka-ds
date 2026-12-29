@@ -4,7 +4,7 @@ import { cx, focus } from './shared'
 
 export interface AuthorProps extends HTMLAttributes<HTMLElement> {
   name: string
-  /** Role or tagline, for example "Coordinador de Altazor". */
+  /** Role or tagline, for example "Tallerista de poesía". */
   role?: string
   /** Portrait. If missing, the initials are shown. */
   image?: string

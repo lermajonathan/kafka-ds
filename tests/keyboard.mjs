@@ -221,9 +221,9 @@ await withBrowser(async (browser) => {
   // Author
   await go('author')
   const au = exa('author', 'portrait')
-  check((await au.getByRole('link', { name: 'Gabriel Rodríguez' }).getAttribute('rel')) === 'author', 'author: the name links with rel=author')
+  check((await au.getByRole('link', { name: 'Nora Villalba' }).getAttribute('rel')) === 'author', 'author: the name links with rel=author')
   check((await au.locator('img').getAttribute('alt')) === '', 'author: the portrait is decorative')
-  check((await exa('author', 'initials').locator('[aria-hidden="true"]').textContent()) === 'GR', 'author: initials are hidden from assistive technology')
+  check((await exa('author', 'initials').locator('[aria-hidden="true"]').textContent()) === 'NV', 'author: initials are hidden from assistive technology')
 
   // ReadingTime
   await go('reading-time')
@@ -968,7 +968,7 @@ await withBrowser(async (browser) => {
   const pcard = exa('program-card', 'default').locator('.kafka-card')
   check((await pcard.evaluate((el) => el.tagName)) === 'ARTICLE', 'program card: is an article')
   check((await pcard.getByRole('heading', { level: 3, name: 'Taller de poesía' }).count()) === 1, 'program card: the title is an h3 by default')
-  check((await pcard.getByText('$200.000').count()) === 1 && (await pcard.getByText('Con Gabriel Rodríguez').count()) === 1, 'program card: shows its price and subtitle')
+  check((await pcard.getByText('$200.000').count()) === 1 && (await pcard.getByText('Con Nora Villalba').count()) === 1, 'program card: shows its price and subtitle')
   check((await pcard.getByText('Inscripciones abiertas').count()) === 1, 'program card: badges render on the cover')
   check((await pcard.locator('ul li').count()) === 3, 'program card: lists its details')
   const pcMedia = await pcard.locator('.kafka-program-media').boundingBox()
