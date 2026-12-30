@@ -2,7 +2,9 @@
 // two chapters, a poem and notes, using only tokens.css and print.css (no Tailwind), and checks the result as a printer would.
 //   node tests/print-book.mjs            (KAFKA_BOOK_OUT=file.pdf keeps the PDF)
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { checkGeometry, checkReadingFont, MM_TO_PT, pageMm, renderPdf, reporter, root } from './lib/pdf.mjs'
 
 const r = reporter('Book template')
@@ -34,7 +36,7 @@ checkGeometry(r, pdf, pageMm('a5'))
 checkReadingFont(check, pdf.fonts().map((f) => f.row))
 check(pages >= 6 && pages <= 14, `the sample book should span 6–14 pages, got ${pages}`)
 
-// 2 · No blank pages: a forced recto break may not leave an empty verso in the sample
+// 2 · No blank pages in the sample: its text is measured so both chapters fall on a recto by themselves
 for (let n = 1; n <= pages; n++) check(pageText(n).replace(/\s+/g, '').length > 3, `page ${n} is blank`)
 
 // 3 · Front matter: title page and colophon carry neither running head nor folio
@@ -45,7 +47,7 @@ for (const n of [1, 2]) {
   check(!hasFolio(n), `front matter page ${n} must not carry a folio`)
 }
 
-// 4 · Chapters open on a recto (odd page), with space above the title; the body pages carry head and folio
+// 4 · In the sample, chapters open on a recto (odd page), with space above the title; the body pages carry head and folio
 const ch1 = where('Capítulo primero'), ch2 = where('Capítulo segundo')
 check(ch1 > 2 && ch1 % 2 === 1, `chapter 1 must open on a recto page after the colophon, opened on page ${ch1}`)
 check(ch2 > ch1 && ch2 % 2 === 1, `chapter 2 must open on a recto page, opened on page ${ch2}`)
@@ -66,5 +68,24 @@ check(at('Finis dos') > -1 && at('publicaron las Rimas') > at('Finis dos'), 'cha
 // 6 · The poem stays on one page, whole
 const versePages = ['Volverán las oscuras golondrinas', 'esas... no volverán', 'tu corazón de su profundo sueño'].map(where)
 check(versePages.every((n) => n > 0 && n === versePages[0]), `the poem must sit whole on one page, found on pages ${versePages.join(' / ')}`)
+
+// 7 · Chromium starts a chapter on the next page, odd or even. When it falls on a verso, .kafka-print__blank adds the empty page a printer
+//     expects before it: no running head, no folio, and it still counts in the numbering.
+const longer = `<p>Texto agregado para que el capítulo siguiente caiga en página par. ${'Relleno de la prueba. '.repeat(14)}</p>`
+const variant = async (blank) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kafka-book-'))
+  process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }))
+  const [head, tail] = fs.readFileSync(TEMPLATE, 'utf8').replaceAll('../../src/styles', pathToFileURL(path.join(root, 'src/styles')).href).split('<!-- Capítulo 2 -->')
+  const at = head.indexOf('<section role="doc-endnotes"')
+  const file = path.join(dir, 'book.html')
+  fs.writeFileSync(file, head.slice(0, at) + longer.repeat(4) + head.slice(at) + blank + tail)
+  return renderPdf(file)
+}
+const before = await variant(''), after = await variant('<div class="kafka-print__blank"></div>')
+const verso = before.where('Capítulo segundo'), recto = after.where('Capítulo segundo')
+check(verso % 2 === 0, `the longer sample must push chapter 2 to an even page, opened on page ${verso}`)
+check(recto === verso + 1, `.kafka-print__blank must move chapter 2 from page ${verso} to ${verso + 1}, opened on page ${recto}`)
+check(after.pageText(verso).trim() === '', `the blank page must be empty, without running head or folio, page ${verso} reads "${after.pageText(verso).trim().slice(0, 60)}"`)
+check(after.hasFolio(recto), `the blank page must count in the numbering: page ${recto} has no folio ${recto}`)
 
 r.finish(`${pages} A5 pages, chapters open on pages ${ch1} and ${ch2}, no blank pages, notes close each chapter`)

@@ -157,7 +157,7 @@ function PaperScreen() {
 }
 
 const TEMPLATES = [
-  ['book', 'Libro', 'A5 · portadilla, créditos y capítulos que abren en página impar'],
+  ['book', 'Libro', 'A5 · portadilla, créditos, capítulos en página nueva y notas al cierre'],
   ['magazine', 'Revista', 'A4 · piezas que abren página y prosa a dos columnas'],
   ['sheet', 'Ficha', 'A4 · una sola página, sin cabeza ni folio, con el contacto al pie'],
 ] as const
@@ -183,7 +183,7 @@ function Print() {
       <div className="l-print-text">
         <p className="l-mono l-accent">Módulo de impresión</p>
         <h2 id="impresion-title">Tres plantillas listas para el PDF</h2>
-        <p>Tamaños A5 y A4, sangrado de 3 mm, márgenes de página izquierda y derecha y una rejilla de líneas base. Las notas van al final de cada capítulo.</p>
+        <p>Tamaños A5 y A4, texto de 10,5 pt con 17 pt de interlineado, márgenes de página izquierda y derecha y una rejilla de líneas base. Las notas van al final de cada capítulo.</p>
       </div>
       <ul className="l-templates">
         {TEMPLATES.map(([id, name, text]) => (

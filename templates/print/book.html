@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Un libro de muestra</title>
-<!-- Plantilla de libro de Kafka DS (DDR-KF-005): A5, márgenes interior/exterior, portadilla, créditos, capítulos en página impar,
-     notas al final de cada capítulo (DDR-KF-013). En tu proyecto cambia estas rutas por las de @kafka-ds/tokens: tokens.css, fonts.css y print.css. -->
+<!-- Plantilla de libro de Kafka DS (DDR-KF-005): A5, márgenes interior/exterior, portadilla, créditos, capítulos en página nueva,
+     notas al final de cada capítulo (DDR-KF-013). Si un capítulo cae en página par, pon antes <div class="kafka-print__blank"></div>
+     y pasará a la impar siguiente: Chrome no lo hace solo. El PDF sale al tamaño final, sin sangrado. En tu proyecto cambia estas rutas por las de @kafka-ds/tokens: tokens.css, fonts.css y print.css. -->
 <link rel="stylesheet" href="../../src/styles/tokens.css">
 <link rel="stylesheet" href="../../src/styles/fonts.css">
 <link rel="stylesheet" href="../../src/styles/print.css">
