@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 - El archivo de Figma está en [Figma Community](https://www.figma.com/community/file/1719526412667723941).
 - Los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
+- **Impresión:** `.kafka-print__blank` agrega una página en blanco, sin cabeza ni folio, para que un capítulo que cae en página par pase a la impar.
+- Corregido: el sitio decía que el PDF lleva sangrado y que los capítulos abren siempre en página impar. Sale al tamaño final, y Chrome los abre en la página siguiente.
 
 ## [1.1.0] · 28 dic 2026
 

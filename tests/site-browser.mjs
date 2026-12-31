@@ -68,7 +68,8 @@ try {
   const main = await page.locator('main').innerText()
   check(main.includes(dots(counts.tokens)) && /\b7\s*:\s*1\b/.test(main) && /\b3\b\s+plantillas de impresión/.test(main), 'home: needs the numbers (components, tokens, 3 print templates, 7:1)')
   check(!/DDR|decisiones|roadmap|hoja de ruta/i.test(await page.locator('body').innerText()), 'home: nothing about the decisions or the roadmap is public')
-  check(/10,5\s*pt/.test(main) && /3\s*mm/.test(main), 'home: the print module must state its real measures (10,5 pt, sangrado de 3 mm)')
+  check(/10,5\s*pt/.test(main) && /17\s*pt/.test(main), 'home: the print module must state its real measures (10,5 pt, 17 pt de interlineado)')
+  check(!/sangrado|página impar/i.test(main), 'home: the print module must not promise what the PDF does not have (bleed, chapters forced to an odd page)')
 
   // The specimen's baseline guide sits on the real baseline of the font, not where it looked right once
   const guide = await page.evaluate(() => {
@@ -113,6 +114,19 @@ try {
   check(!/§/.test(await page.locator('main').innerText()), 'home: labels must not carry "§"')
   check(await page.locator('.l-templates a').count() === 0, 'print: the templates show capabilities, they are not links')
   check(await page.locator('.l-templates li').count() === 3, 'print: three templates')
+  // Every drawn page floats on its background: 24 px of air at least, above, below and at the sides
+  const desktop = page.viewportSize()
+  for (const width of [1280, 1200, 1100, 900, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.waitForFunction((w) => document.documentElement.clientWidth === w, width)
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+    const air = await page.locator('.l-sheet').evaluateAll((els) => els.map((el) => {
+      const box = el.getBoundingClientRect(), sheet = el.querySelector('b').getBoundingClientRect()
+      return Math.round(Math.min(sheet.top - box.top, box.bottom - sheet.bottom, sheet.left - box.left, box.right - sheet.right))
+    }))
+    check(air.length === 3 && air.every((px) => px >= 24), `print: at ${width} px each drawn page needs 24 px around it, got ${air.join(', ')}`)
+  }
+  await page.setViewportSize(desktop)
 
   // The "Papel, tinta y oro" band is ink in both themes
   for (const theme of ['light', 'dark']) {

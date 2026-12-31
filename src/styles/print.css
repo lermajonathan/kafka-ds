@@ -347,9 +347,18 @@ html {
   hyphens: manual;
 }
 
-/* A chapter opens on a recto, with space above its title. */
+/* A chapter opens a new page, with space above its title. `right` asks for a recto, but Chromium only breaks the page:
+   when a chapter falls on an even page, put a .kafka-print__blank before it. */
 .kafka-print__chapter {
   break-before: right;
+}
+
+/* An empty page: no running head and no folio, though it counts in the numbering. */
+.kafka-print__blank {
+  page: front;
+  height: 1mm;
+  break-before: page;
+  break-after: page;
 }
 
 .kafka-print__chapter-head {
