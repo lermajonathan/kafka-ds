@@ -114,9 +114,13 @@ html {
   text-align: justify;
 }
 
-/* Book prose: paragraphs are told apart by an indent, not by a gap, so the baseline grid stays unbroken. */
-.kafka-print--book p + p,
-.kafka-print--magazine p + p {
+/* Book prose: paragraphs are told apart by an indent, not by a gap, so the baseline grid stays unbroken. The first one is indented
+   too, under a title or a subheading as well. A paragraph inside a list, a quote or a cell already has a mark of its own.
+   :where() keeps these rules weak: a drop cap, a verse or any class of yours can still take the indent away. */
+.kafka-print--book :where(p, h1, h2, h3, h4, hr, figure, blockquote, ul, ol, table, .kafka-print__chapter-head, .kafka-print__piece-head) + p,
+.kafka-print--magazine :where(p, h1, h2, h3, h4, hr, figure, blockquote, ul, ol, table, .kafka-print__chapter-head, .kafka-print__piece-head) + p,
+.kafka-print--book :where(section, article, .kafka-print__piece-body) > p:where(:first-child),
+.kafka-print--magazine :where(section, article, .kafka-print__piece-body) > p:where(:first-child) {
   text-indent: 1.5em;
 }
 
@@ -140,17 +144,25 @@ html {
   margin-bottom: var(--kafka-typography-print-title-line-height);
 }
 
+/* Subheadings: more air above than below, so that they belong to the text they open. Each one, with its air, adds up to whole lines
+   (an h2 four, an h3 three), and the text after it is back on the grid. */
 .kafka-print h2 {
   font-size: var(--kafka-typography-print-heading-lg-font-size);
   line-height: var(--kafka-typography-print-heading-lg-line-height);
   letter-spacing: var(--kafka-typography-print-heading-lg-letter-spacing);
-  margin-top: var(--kafka-typography-print-heading-lg-line-height);
+  margin-top: calc(var(--kafka-physical-leading-body) * 2);
+  margin-bottom: calc(var(--kafka-physical-leading-body) * 0.5);
 }
 
 .kafka-print h3 {
   font-size: var(--kafka-typography-print-heading-font-size);
   line-height: var(--kafka-typography-print-heading-line-height);
-  margin-top: var(--kafka-typography-print-heading-line-height);
+  margin-top: calc(var(--kafka-physical-leading-body) * 1.5);
+  margin-bottom: calc(var(--kafka-physical-leading-body) * 0.5);
+}
+
+.kafka-print h2 + h3 {
+  margin-top: var(--kafka-physical-leading-body);
 }
 
 .kafka-print figure,
@@ -379,6 +391,7 @@ html {
 
 .kafka-print .kafka-print__chapter-head h2 {
   margin-top: var(--kafka-physical-leading-body);
+  margin-bottom: 0;
 }
 
 /* Verse lines are blocks with a hanging indent, with or without the screen utilities. */

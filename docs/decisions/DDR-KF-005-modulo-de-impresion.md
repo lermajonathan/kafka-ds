@@ -20,3 +20,5 @@ Kafka se definió como "todo lo literario en pantalla, más un módulo secundari
 
 - Literata debe autoalojarse y subconjuntarse con las variantes que usa la impresión.
 - Los componentes de lectura (nota al pie, capitular, verso) necesitan una variante de impresión.
+- **Prosa (2027-01-01):** todos los párrafos de libro y revista llevan sangría de 1,5 em, también el primero. En español conviven esa forma y la de quitarla tras un título; se elige una sola regla. La capitular ocupa el lugar de la sangría.
+- **Subtítulos (2027-01-01):** `h2` con dos líneas arriba y media abajo, `h3` con línea y media arriba y media abajo. Cada uno suma líneas enteras, para que el texto vuelva a la rejilla.

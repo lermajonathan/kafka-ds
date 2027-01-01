@@ -7,6 +7,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 - El archivo de Figma está en [Figma Community](https://www.figma.com/community/file/1719526412667723941).
 - Los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
 - **Impresión:** `.kafka-print__blank` agrega una página en blanco, sin cabeza ni folio, para que un capítulo que cae en página par pase a la impar.
+- **Impresión, sangría en todos los párrafos:** en libro y revista, el primero también la lleva, tras un título, un subtítulo o una cita. Con capitular sigue sin ella, y una clase tuya con `text-indent: 0` la quita. **Cambia la línea donde termina cada renglón de esos párrafos:** revisa la paginación antes de reimprimir.
+- Corregido: en impresión, los subtítulos `h2` y `h3` quedaban pegados a su párrafo. Ahora tienen aire arriba y abajo, y el texto que sigue vuelve a la rejilla.
 - Corregido: el sitio decía que el PDF lleva sangrado y que los capítulos abren siempre en página impar. Sale al tamaño final, y Chrome los abre en la página siguiente.
 
 ## [1.1.0] · 28 dic 2026
