@@ -1,6 +1,6 @@
 # Kafka
 
-> Kafka is a React design system for literature on screen and on paper: 75 components, 1174 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.1.0, MIT.
+> Kafka is a React design system for literature on screen and on paper: 75 components, 1177 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.2.0, MIT.
 
 The interface texts come in Spanish and English. Read the full reference in one file at the first link, or one page per component.
 

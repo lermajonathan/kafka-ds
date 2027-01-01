@@ -859,6 +859,9 @@ export const tokens = {
     "padding-x": "1rem",
     "padding-y": "0.5rem",
     "min-height": "2.75rem",
+    "padding-x-sm": "0.75rem",
+    "padding-y-sm": "0.25rem",
+    "min-height-sm": "2rem",
     "type": {
       "fontFamily": [
         "system-ui",

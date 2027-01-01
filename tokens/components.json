@@ -248,7 +248,7 @@
     }
   },
   "chip": {
-    "$description": "Chip de filtro. Seleccionado = invertido.",
+    "$description": "Chip de filtro. Seleccionado = invertido. El pequeño (`-sm`) mide 32 px (DDR-KF-025).",
     "radius": {
       "$type": "dimension",
       "$value": "{radius.pill}"
@@ -264,6 +264,18 @@
     "min-height": {
       "$type": "dimension",
       "$value": "{size.touch}"
+    },
+    "padding-x-sm": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "padding-y-sm": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "min-height-sm": {
+      "$type": "dimension",
+      "$value": "{space.32}"
     },
     "type": {
       "$type": "typography",

@@ -38,18 +38,39 @@ function Filters() {
 <Filters />
 ```
 
+### Small
+
+`size="sm"` is 32 px high, for a dense bar of filters. Keep `md` (44 px) as the default for anything a thumb hits often.
+
+```tsx
+function SmallFilters() {
+  const [on, setOn] = useState<string[]>(['Novela'])
+  const toggle = (k: string) => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))
+  return (
+    <ButtonGroup label="Filtrar por género">
+      {['Novela', 'Cuento', 'Crónica', 'Ensayo', 'Teatro', 'Infantil', 'Biografía'].map((k) => (
+        <Chip key={k} size="sm" selected={on.includes(k)} onClick={() => toggle(k)}>{k}</Chip>
+      ))}
+    </ButtonGroup>
+  )
+}
+
+<SmallFilters />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `selected` | `boolean` | `false` | Whether the filter is on. A selected chip also shows a check, so it does not depend on colour. |
+| `size` | `'sm' \| 'md'` | `'md'` | `md` is 44 px; `sm` is 32 px, for a dense bar of filters. |
 | `Icon` | `IconType` |  | Icon before the label, shown when the chip is not selected. |
 | …rest | `ButtonHTMLAttributes<HTMLButtonElement>` | | Everything else is passed to the underlying element. |
 
 ## Accessibility
 
 - **State:** `aria-pressed` is announced as "pressed"; a selected chip also shows a check, so it does not depend on colour.
-- **Target:** at least 44 px tall.
+- **Target:** 44 px tall (`md`); `sm` is 32 px and meets the 24 px minimum of WCAG 2.5.8, for dense bars of filters.
 - **Focus ring** and contrast for every state, in both modes.
 - Group several in a `ButtonGroup` with a label.
 
@@ -67,6 +88,9 @@ Component tokens, all aliasing semantic tokens (see [tokens.md](../tokens.md)). 
 | `chip.padding-x` | `{space.16}` |
 | `chip.padding-y` | `{space.8}` |
 | `chip.min-height` | `{size.touch}` |
+| `chip.padding-x-sm` | `{space.12}` |
+| `chip.padding-y-sm` | `{space.4}` |
+| `chip.min-height-sm` | `{space.32}` |
 | `chip.type` | `{typography.ui.label}` |
 | `chip.bg` | `{color.bg.surface}` |
 | `chip.border` | `{color.border.default}` |

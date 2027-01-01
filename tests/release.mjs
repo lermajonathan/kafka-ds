@@ -10,7 +10,7 @@ let passed = 0
 const check = (cond, what) => { if (cond) passed++; else failures.push(what) }
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'))
 const SCOPE = '@kafka-ds'
-const VERSION = '1.1.0'
+const VERSION = '1.2.0'
 
 // 1 · names and versions: the three packages share one scope and one version
 for (const pkg of ['tokens', 'react', 'theme-altazor']) {

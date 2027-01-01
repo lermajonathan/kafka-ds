@@ -10,17 +10,17 @@ Kafka parte de la arquitectura de [Pance](https://github.com/lermajonathan/pance
 
 > **Documentación: [kafka-ds.jonathanlerma.com](https://kafka-ds.jonathanlerma.com/).**
 
-> **Estado: 1.1.0.** Kafka cumple el criterio de «completo» de [DDR-KF-004](docs/decisions/DDR-KF-004-alcance-v1.md) y se publica en npm bajo `@kafka-ds`: `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`. El avance está en el [roadmap](docs/roadmap.md).
+> **Estado: 1.2.0.** Kafka cumple el criterio de «completo» de [DDR-KF-004](docs/decisions/DDR-KF-004-alcance-v1.md) y se publica en npm bajo `@kafka-ds`: `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`. El avance está en el [roadmap](docs/roadmap.md).
 
 ## Qué hay hoy
 
 | | Qué | Dónde |
 |---|---|---|
-| 🎨 | **Tokens**: 1174 en tres niveles (primitivos → semánticos → componentes), formato W3C DTCG, en claro, oscuro y alto contraste | [`tokens/`](tokens) · [referencia](docs/tokens.md) |
+| 🎨 | **Tokens**: 1177 en tres niveles (primitivos → semánticos → componentes), formato W3C DTCG, en claro, oscuro y alto contraste | [`tokens/`](tokens) · [referencia](docs/tokens.md) |
 | 🔤 | **Sets tipográficos**: Literata de fábrica y Fraunces + Inter + Geist Mono opcional, que se cambian con un atributo | [`tokens/font-sets/`](tokens/font-sets) · [DDR-KF-020](docs/decisions/DDR-KF-020-sets-tipograficos.md) |
 | 🖨️ | **Tokens de impresión**: página, sangrado, márgenes, tipografía en puntos y rejilla de líneas base | [`tokens/`](tokens) (`physical.*`, `print.*`) |
 | 🧩 | **Librería React**: `@kafka-ds/react`, con 75 componentes terminados según el criterio de «completo»: lectura, UI esencial, navegación y capas, retroalimentación y superficies | [`src/components/`](src/components) · [documentación](docs/components/README.md) |
-| 📦 | **Paquetes en npm** (1.1.0): `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`, probados instalándolos en un proyecto nuevo | [`packages/`](packages) |
+| 📦 | **Paquetes en npm** (1.2.0): `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor`, probados instalándolos en un proyecto nuevo | [`packages/`](packages) |
 | 🧪 | **Pruebas**: contraste (más de 350 pares en claro, oscuro y alto contraste), estructura de tokens, lint, teclado y ARIA, foco medido con imágenes, colores forzados, axe-core, ejemplos de la documentación, paquetes y diferencia visual | [`tests/`](tests) |
 | 📐 | **Figma**: variables (Primitives, Semantic, Components, Typography), estilos y una página por componente | [Figma Community](https://www.figma.com/community/file/1719526412667723941) · [archivo de trabajo](https://www.figma.com/design/S3WoutgiyT1a5kwahRaKJ2) |
 | 📝 | **Decisiones de diseño** (DDR-KF) | [`docs/decisions/`](docs/decisions) |

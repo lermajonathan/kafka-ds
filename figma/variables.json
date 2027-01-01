@@ -5185,6 +5185,45 @@
           }
         },
         {
+          "name": "chip/padding-x-sm",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-chip-padding-x-sm)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/12"
+            }
+          }
+        },
+        {
+          "name": "chip/padding-y-sm",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "syntax": "var(--kafka-chip-padding-y-sm)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/4"
+            }
+          }
+        },
+        {
+          "name": "chip/min-height-sm",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "syntax": "var(--kafka-chip-min-height-sm)",
+          "values": {
+            "Default": {
+              "alias": "Primitives/space/32"
+            }
+          }
+        },
+        {
           "name": "chip/bg",
           "type": "COLOR",
           "scopes": [

@@ -11,7 +11,7 @@ export default {
   ],
   "accessibility": [
     "**State:** `aria-pressed` is announced as \"pressed\"; a selected chip also shows a check, so it does not depend on colour.",
-    "**Target:** at least 44 px tall.",
+    "**Target:** 44 px tall (`md`); `sm` is 32 px and meets the 24 px minimum of WCAG 2.5.8, for dense bars of filters.",
     "**Focus ring** and contrast for every state, in both modes.",
     "Group several in a `ButtonGroup` with a label."
   ],

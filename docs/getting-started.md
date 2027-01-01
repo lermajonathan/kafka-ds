@@ -2,7 +2,7 @@
 
 Kafka es un sistema de diseño para la literatura en pantalla: tipografía de lectura primero, interfaz accesible después. Tiene tres piezas que se pueden usar por separado: los **tokens** (variables CSS), los **componentes** de React y el **módulo de impresión**.
 
-> **Estado: 1.1.0.** Los paquetes `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` están en npm. También puedes usar Kafka desde el repositorio, como se explica abajo.
+> **Estado: 1.2.0.** Los paquetes `@kafka-ds/tokens`, `@kafka-ds/react` y `@kafka-ds/theme-altazor` están en npm. También puedes usar Kafka desde el repositorio, como se explica abajo.
 
 ## Instalar desde npm
 
