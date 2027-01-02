@@ -8,9 +8,9 @@ Las variables, los estilos y los íconos del archivo de Figma se **generan desde
 
 Modelo: `Primitives` (modo Value, ocultas), `Semantic` (Light, Dark, High contrast, High contrast dark), `Components` (alias a Semantic), `Typography` (un modo por set tipográfico: Literata, Fraunces; familia, tamaño, peso, interlineado y tracking de cada rol). Los estilos de texto se enlazan a `Typography`; sombras y degradados son *estilos*, no variables. Unidades: rem→px, em→porcentaje, ms→número; `ch/mm/pt` se conservan como texto.
 
-Los 1174 tokens no son 1174 variables: 1037 pasan una a una, los 137 de tipografía, sombra y degradado se vuelven estilos, y los 23 roles tipográficos semánticos suman 115 variables en `Typography`. En total, 1152.
+Los 1177 tokens no son 1177 variables: 1040 pasan una a una, los 137 de tipografía, sombra y degradado se vuelven estilos, y los 23 roles tipográficos semánticos suman 115 variables en `Typography`. En total, 1152.
 
-Tests: `pnpm test:figma` (alias, scopes, code syntax, 1152 variables, 33 íconos × 5 pesos).
+Tests: `pnpm test:figma` (alias, scopes, code syntax, 1155 variables, 33 íconos × 5 pesos).
 
 ## Páginas de documentación, patrones y QA
 

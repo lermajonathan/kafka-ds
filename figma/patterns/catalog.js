@@ -4,7 +4,7 @@ const page = await H.mk({ name: 'Catalog page', dir: 'VERTICAL', gap: 32, width:
   { text: 'Talleres', style: 'Reading/Title', fill: 'Semantic/color/fg/default' },
   { frame: true, name: 'Filters', dir: 'HORIZONTAL', gap: 16, align: 'CENTER', wrap: true, children: [
     { inst: 'SegmentedControl', variant: 'Size=Md, Active=Mes' },
-    { inst: 'Chip', variant: 'State=Selected' }, { inst: 'Chip', variant: 'State=Default' }, { inst: 'Chip', variant: 'State=Default' },
+    { inst: 'Chip', variant: 'Size=Md, State=Selected' }, { inst: 'Chip', variant: 'Size=Md, State=Default' }, { inst: 'Chip', variant: 'Size=Md, State=Default' },
     { inst: 'Select', variant: 'State=Default' }] },
   { frame: true, name: 'Results', dir: 'HORIZONTAL', gap: 24, align: 'MIN', children: [
     { frame: true, name: 'Card A', dir: 'VERTICAL', gap: 12, children: [card('Highlight=Featured, Status=Open')] },

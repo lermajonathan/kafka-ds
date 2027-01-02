@@ -33,6 +33,7 @@ const NEW_DDRS = [
   { id: 'DDR-KF-022', slug: 'tabla-busqueda-y-estructura', title: 'Tabla, búsqueda y estructura', status: 'Aceptada · 2026-12-28', body: 'Llegan Table, SearchField, Fieldset, SkipLink y VisuallyHidden, las piezas que un sitio editorial acababa haciendo a mano. Kafka pasa de 70 a 75 componentes.', note: 'Sin cuadrícula de datos ni gráficos: Kafka es para leer.' },
   { id: 'DDR-KF-023', slug: 'sitio-un-solo-lugar', title: 'El sitio: un solo lugar', status: 'Aceptada · 2026-12-28', body: 'Una sola página de componentes con filtro y buscador, fichas por pestañas y una referencia visual de tokens con el contraste medido.', note: 'Cambia la portada de DDR-KF-019.' },
   { id: 'DDR-KF-024', slug: 'referencia-para-agentes', title: 'Referencia para agentes de código', status: 'Aceptada · 2026-12-28', body: 'llms.txt, llms-full.txt y una skill, generados desde la misma fuente que la documentación, para que un agente busque los nombres en vez de inventarlos.', note: 'Sin servidor MCP por ahora.' },
+  { id: 'DDR-KF-025', slug: 'chip-pequeno', title: 'Chip pequeño', status: 'Aceptada · 2027-01-01', body: 'Chip gana un tamaño de 32 px para barras con muchos filtros. El de 44 px sigue siendo el de fábrica.', note: 'Cumple WCAG 2.5.8 (24 px), no nuestra regla de 44.' },
 ]
 
 // Type specs per role and font set, and how many variables each collection has: both read from the payload that fills the file.

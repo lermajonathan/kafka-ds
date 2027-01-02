@@ -1,8 +1,8 @@
 # Kafka: full reference
 
-> Kafka is a React design system for literature on screen and on paper: 75 components, 1174 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.1.0, MIT.
+> Kafka is a React design system for literature on screen and on paper: 75 components, 1177 design tokens, WCAG 2.2 AA, light, dark and high contrast, two free font sets and a print module. Packages: @kafka-ds/react and @kafka-ds/tokens, version 1.2.0, MIT.
 
-Generated from the source of version 1.1.0. Index: https://kafka-ds.jonathanlerma.com/llms.txt
+Generated from the source of version 1.2.0. Index: https://kafka-ds.jonathanlerma.com/llms.txt
 
 ## Rules
 
@@ -997,18 +997,39 @@ function Filters() {
 <Filters />
 ```
 
+##### Small
+
+`size="sm"` is 32 px high, for a dense bar of filters. Keep `md` (44 px) as the default for anything a thumb hits often.
+
+```tsx
+function SmallFilters() {
+  const [on, setOn] = useState<string[]>(['Novela'])
+  const toggle = (k: string) => setOn((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]))
+  return (
+    <ButtonGroup label="Filtrar por género">
+      {['Novela', 'Cuento', 'Crónica', 'Ensayo', 'Teatro', 'Infantil', 'Biografía'].map((k) => (
+        <Chip key={k} size="sm" selected={on.includes(k)} onClick={() => toggle(k)}>{k}</Chip>
+      ))}
+    </ButtonGroup>
+  )
+}
+
+<SmallFilters />
+```
+
 #### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `selected` | `boolean` | `false` | Whether the filter is on. A selected chip also shows a check, so it does not depend on colour. |
+| `size` | `'sm' \| 'md'` | `'md'` | `md` is 44 px; `sm` is 32 px, for a dense bar of filters. |
 | `Icon` | `IconType` |  | Icon before the label, shown when the chip is not selected. |
 | …rest | `ButtonHTMLAttributes<HTMLButtonElement>` | | Everything else is passed to the underlying element. |
 
 #### Accessibility
 
 - **State:** `aria-pressed` is announced as "pressed"; a selected chip also shows a check, so it does not depend on colour.
-- **Target:** at least 44 px tall.
+- **Target:** 44 px tall (`md`); `sm` is 32 px and meets the 24 px minimum of WCAG 2.5.8, for dense bars of filters.
 - **Focus ring** and contrast for every state, in both modes.
 - Group several in a `ButtonGroup` with a label.
 
@@ -5425,7 +5446,7 @@ What each component reads. Override one to change one component.
 - `article.*`: 5 tokens
 - `button.*`: 28 tokens
 - `badge.*`: 22 tokens
-- `chip.*`: 11 tokens
+- `chip.*`: 14 tokens
 - `card.*`: 10 tokens
 - `vip.*`: 8 tokens
 - `news.*`: 23 tokens

@@ -486,6 +486,9 @@
   --kafka-chip-padding-x: var(--kafka-space-16);
   --kafka-chip-padding-y: var(--kafka-space-8);
   --kafka-chip-min-height: var(--kafka-size-touch);
+  --kafka-chip-padding-x-sm: var(--kafka-space-12);
+  --kafka-chip-padding-y-sm: var(--kafka-space-4);
+  --kafka-chip-min-height-sm: var(--kafka-space-32);
   --kafka-chip-type-font-family: var(--kafka-typography-ui-label-font-family);
   --kafka-chip-type-font-size: var(--kafka-typography-ui-label-font-size);
   --kafka-chip-type-font-weight: var(--kafka-typography-ui-label-font-weight);

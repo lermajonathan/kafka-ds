@@ -81,7 +81,7 @@ await view(1, 'Components', `KAFKA · ${DATA.components} COMPONENTES`, 'Hechos p
     box({ name: 'Lectura', width: 447, p: 28, gap: 20, children: [label('LECTURA'), inst('PullQuote', 'Attribution=Yes', { fillW: true }), inst('Footnote', 'Kind=Notes', { fillW: true }), inst('Author', 'Bio=No')] }),
     box({ name: 'Navegación', width: 447, p: 28, gap: 20, children: [label('NAVEGACIÓN'), inst('Breadcrumbs', 'Depth=3'), inst('Pagination', 'Page=First')] })]), 1.08)
   await scaled(st, col('Formularios', [
-    box({ name: 'Acciones', width: 447, p: 28, gap: 20, children: [label('ACCIONES'), { frame: true, name: 'Row', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Button', 'Variant=Primary, State=Default'), inst('SplitButton', 'Variant=Soft')] }, { frame: true, name: 'Row', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Chip', 'State=Selected'), inst('Chip', 'State=Default'), inst('Badge', 'Tone=Success')] }] }),
+    box({ name: 'Acciones', width: 447, p: 28, gap: 20, children: [label('ACCIONES'), { frame: true, name: 'Row', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Button', 'Variant=Primary, State=Default'), inst('SplitButton', 'Variant=Soft')] }, { frame: true, name: 'Row', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Chip', 'Size=Md, State=Selected'), inst('Chip', 'Size=Md, State=Default'), inst('Badge', 'Tone=Success')] }] }),
     box({ name: 'Formularios', width: 447, p: 28, gap: 20, children: [label('FORMULARIOS'), inst('SearchField', 'State=Results', { fillW: true }), inst('RadioCardGroup', 'State=Selected', { fillW: true }), inst('Switch', 'State=On')] })]), 1.08)
   await scaled(st, col('Datos', [
     box({ name: 'Datos', width: 616, p: 28, gap: 20, children: [label('DATOS'), inst('Table', 'Caption=Visible', { fillW: true })] }),
@@ -113,7 +113,7 @@ await view(3, 'Four modes', 'KAFKA · CUATRO MODOS', 'Claro, oscuro y alto contr
       label(name), { text: 'Un lugar para leer', style: 'Reading/Heading MD', fillWidth: true },
       { text: 'La medida justa, el contraste medido y la letra a tu gusto.', style: 'Reading/Body', fill: S + 'fg/soft', fillWidth: true },
       inst('Field', 'State=Hint', { fillW: true }), inst('RadioCardGroup', 'State=Selected', { fillW: true }), inst('Switch', 'State=On', { fillW: true }),
-      { frame: true, name: 'Actions', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Button', 'Variant=Primary, State=Default'), inst('Chip', 'State=Selected')] }] }, 1.1, SEM, mode)
+      { frame: true, name: 'Actions', dir: 'HORIZONTAL', gap: 12, align: 'CENTER', children: [inst('Button', 'Variant=Primary, State=Default'), inst('Chip', 'Size=Md, State=Selected')] }] }, 1.1, SEM, mode)
   }
 })
 

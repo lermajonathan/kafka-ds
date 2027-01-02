@@ -2,12 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Los paquetes `@kafka-ds/*` comparten versión y siguen [versionado semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [1.2.0] · 1 ene 2027
 
-- El archivo de Figma está en [Figma Community](https://www.figma.com/community/file/1719526412667723941).
-- Los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
+- **Chip pequeño:** `<Chip size="sm">` mide 32 px, para barras con muchos filtros. El de 44 px sigue siendo el de fábrica. Tokens `chip.min-height-sm`, `chip.padding-x-sm` y `chip.padding-y-sm`.
 - **Impresión:** `.kafka-print__blank` agrega una página en blanco, sin cabeza ni folio, para que un capítulo que cae en página par pase a la impar.
 - **Impresión, sangría en todos los párrafos:** en libro y revista, el primero también la lleva, tras un título, un subtítulo o una cita. Con capitular sigue sin ella, y una clase tuya con `text-indent: 0` la quita. **Cambia la línea donde termina cada renglón de esos párrafos:** revisa la paginación antes de reimprimir.
+- El archivo de Figma está en [Figma Community](https://www.figma.com/community/file/1719526412667723941), y los ejemplos de `Author` y `ProgramCard` usan una persona inventada.
 - Corregido: en impresión, los subtítulos `h2` y `h3` quedaban pegados a su párrafo. Ahora tienen aire arriba y abajo, y el texto que sigue vuelve a la rejilla.
 - Corregido: el sitio decía que el PDF lleva sangrado y que los capítulos abren siempre en página impar. Sale al tamaño final, y Chrome los abre en la página siguiente.
 

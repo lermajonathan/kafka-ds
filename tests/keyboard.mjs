@@ -310,6 +310,20 @@ await withBrowser(async (browser) => {
   await press('Enter')
   check((await chips.nth(1).getAttribute('aria-pressed')) === 'false', 'chip: Enter toggles it back')
 
+  // Small chip (DDR-KF-025): 32 px wherever it is used, over the 24 px minimum, and a toggle like the other
+  const smallChips = exa('chip', 'small').getByRole('button')
+  const smallCount = await smallChips.count()
+  check(smallCount >= 4, `chip small: the example shows a bar of filters (got ${smallCount})`)
+  for (let i = 0; i < smallCount; i++) {
+    const { height } = await smallChips.nth(i).boundingBox()
+    check(Math.abs(height - 32) <= 0.5, `chip small: chip ${i} is 32px tall, chosen or not (got ${height})`)
+  }
+  if (smallCount > 1) {
+    await smallChips.nth(1).focus(); await press('Space')
+    check((await smallChips.nth(1).getAttribute('aria-pressed')) === 'true', 'chip small: Space toggles it')
+    check((await smallChips.nth(1).locator('svg').count()) === 1, 'chip small: a selected chip keeps its check')
+  }
+
   // Field + Input
   await go('field')
   const emailInput = page.getByLabel(/Correo electrónico/)

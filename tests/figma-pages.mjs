@@ -15,8 +15,8 @@ assert.equal(d.components, 75)
 assert.equal(d.families.reduce((n, f) => n + f.count, 0), d.components, 'families add up to the components')
 assert.ok(d.families.every((f) => f.note), 'every family has a note')
 
-// DDR 013…024 are added to the Decisions page, with their own text
-assert.deepEqual(d.newDdrs.map((x) => x.id), ['DDR-KF-013', 'DDR-KF-014', 'DDR-KF-015', 'DDR-KF-016', 'DDR-KF-017', 'DDR-KF-018', 'DDR-KF-019', 'DDR-KF-020', 'DDR-KF-021', 'DDR-KF-022', 'DDR-KF-023', 'DDR-KF-024'])
+// DDR 013…025 are added to the Decisions page, with their own text
+assert.deepEqual(d.newDdrs.map((x) => x.id), ['DDR-KF-013', 'DDR-KF-014', 'DDR-KF-015', 'DDR-KF-016', 'DDR-KF-017', 'DDR-KF-018', 'DDR-KF-019', 'DDR-KF-020', 'DDR-KF-021', 'DDR-KF-022', 'DDR-KF-023', 'DDR-KF-024', 'DDR-KF-025'])
 for (const x of d.newDdrs) {
   for (const k of ['title', 'status', 'body', 'note']) assert.ok(x[k], x.id + ' needs ' + k)
   assert.ok(existsSync(new URL(`../docs/decisions/${x.id}-${x.slug}.md`, import.meta.url)), x.id + ' exists in docs/decisions')

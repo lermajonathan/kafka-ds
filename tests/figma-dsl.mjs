@@ -101,6 +101,15 @@ assert.ok(/const G = 'Components\/button-group\/'/.test(master('split-button')) 
 assert.doesNotMatch(master('split-button'), /name: 'Main'[\s\S]*stroke: outline/, 'the SplitButton parts do not carry their own outer borders')
 console.log('figma-button-family: ok')
 
+// Chip comes in the two sizes of the code, and whoever places one names both properties
+assert.match(master('chip'), /'Size=' \+ size \+ ', ' \+ state/, 'every Chip variant names its size and its state')
+assert.match(master('chip'), /min-height-sm/, 'the small Chip reads its own height token')
+for (const f of ['patterns/catalog', 'pages/community']) {
+  const src = readFileSync(new URL(`../figma/${f}.js`, import.meta.url), 'utf8')
+  assert.doesNotMatch(src, /'Chip',(?: variant:)? 'State=/, f + ': a Chip is placed without its size')
+}
+console.log('figma-chip: ok')
+
 // Avatar shows photos (generated once; hashes are kept in the file so rebuilding keeps them) and a group
 assert.match(master('avatar'), /avatarPhotos/, 'Avatar reads the stored photo hashes')
 assert.match(master('avatar'), /content: 'Photo'/, 'Avatar shows photo variants')
